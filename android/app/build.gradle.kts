@@ -153,6 +153,16 @@ android {
             keyAlias = signingProp("keyAlias", "VSCODROID_KEY_ALIAS", "vscodroid")
             keyPassword = signingProp("keyPassword", "VSCODROID_KEY_PASSWORD")
         }
+        // A fixed key for debug builds. Without it every CI run signs with a
+        // freshly made one, and Android refuses to update the installed app.
+        // A debug key with a published password: it never signs a release.
+        getByName("debug") {
+            storeFile = file("debug-pocode.p12")
+            storeType = "pkcs12"
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     defaultConfig {
