@@ -1908,7 +1908,7 @@ internal fun FirstRunSetup.createWelcomeProjectImpl() {
     val welcomeFile = File(projectsDir, "README.md")
     if (!welcomeFile.exists()) {
         val content = """
-            # Welcome to VSCodroid
+            # Welcome to Pocode
 
             This is your default projects directory. Create folders here to start coding.
 
@@ -1918,11 +1918,37 @@ internal fun FirstRunSetup.createWelcomeProjectImpl() {
             The same directory is `~/projects` in the terminal, which is where
             new terminals start.
 
+            ## Quick start
+
+            1. In the Explorer, create a new folder for your project.
+            2. Open the terminal and run `cd my-project` to go there.
+            3. Write your code in the editor, then run it from the terminal with
+               `node app.js` or `python3 app.py`.
+
+            ## Tips
+
             **Command Palette**: Ctrl+Shift+P opens it. Tap Ctrl on the key row
             above the keyboard, then Shift, then press P.
 
+            **Key row**: Tab, Esc, Ctrl, Alt, Shift and more sit above the keyboard,
+            for the keys a phone keyboard does not have.
+
             **Terminal**: Node.js, Python, Git and Bash are bundled and ready to
             use. Run `node -v` or `python3 -V` to check.
+
+            **Git**: clone a repository with `git clone <url>` inside `~/projects`.
+
+            **Extensions**: open the Extensions view to install themes, language
+            support and formatters from the Open VSX registry.
+
+            ## Keep going
+
+            Every expert once wrote a first line that did not run. Start small,
+            ship often, and fix what breaks. One small project a week beats one
+            perfect project that never gets built. A phone in your pocket is
+            enough to make something real.
+
+            Happy coding with Pocode.
         """.trimIndent() + "\n"
         // Same shape as the ssh config beside it, and for the same reason,
         // though the consequence here is only cosmetic: writeText truncates
