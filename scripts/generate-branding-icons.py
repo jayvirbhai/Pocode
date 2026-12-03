@@ -29,7 +29,7 @@ FOREGROUND = ROOT / "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foregro
 OUT_DIR = ROOT / "branding/server"
 
 # res/drawable/ic_launcher_background.xml
-BACKGROUND = (0xFF, 0xFF, 0xFF, 0xFF)
+BACKGROUND = (0x0F, 0x11, 0x15, 0xFF)
 
 ADAPTIVE_CANVAS_DP = 108
 ADAPTIVE_VISIBLE_DP = 72
