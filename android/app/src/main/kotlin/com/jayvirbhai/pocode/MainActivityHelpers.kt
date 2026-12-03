@@ -1146,7 +1146,7 @@ internal fun loadingPageHtml(background: Int, message: String): String {
     return """<html><head><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"></head>
            <body style="background:${"#%06x".format(background and 0xFFFFFF)};color:${if (light) "#616161" else "#aaa"};font-family:sans-serif;
            display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">
-           <div style="text-align:center"><h2 style="color:${if (light) "#333" else "#ccc"};">VSCodroid</h2>
+           <div style="text-align:center"><h2 style="color:${if (light) "#333" else "#ccc"};">Pocode</h2>
            <p>${escapeHtml(message)}</p></div></body></html>"""
 }
 

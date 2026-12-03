@@ -205,7 +205,7 @@ class LoginShellFilesAtomicityTest {
 
         invoke("createWelcomeProject")
 
-        assertTrue(welcome.readText().contains("# Welcome to VSCodroid"))
+        assertTrue(welcome.readText().contains("# Welcome to Pocode"))
     }
 
     /**
@@ -233,7 +233,7 @@ class LoginShellFilesAtomicityTest {
         blocker.close()
         invoke("createWelcomeProject")
         val delivered = welcome.readText()
-        assertTrue(delivered.startsWith("# Welcome to VSCodroid\n"))
+        assertTrue(delivered.startsWith("# Welcome to Pocode\n"))
         assertTrue(delivered.contains("`${welcome.parentFile!!.absolutePath}/`"))
         invoke("createWelcomeProject")
         assertEquals(delivered, welcome.readText())
