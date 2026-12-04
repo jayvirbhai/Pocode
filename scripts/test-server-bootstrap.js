@@ -35,7 +35,7 @@ const DNS_PROXY_JS = path.join(ASSETS, 'dns-proxy.js');
 const PROCESS_MONITOR_JS = path.join(ASSETS, 'process-monitor.js');
 const PLATFORM_FIX_JS = path.join(ASSETS, 'platform-fix.js');
 const PROCESS_MANAGER = path.resolve(
-    __dirname, '../android/app/src/main/kotlin/com/jayvirbhai/pocode/service/ProcessManager.kt',
+    __dirname, '../android/app/src/main/kotlin/com/pocode/service/ProcessManager.kt',
 );
 
 /**
@@ -202,7 +202,7 @@ const SECONDARY_SIDE_BAR = 'workbench.secondarySideBar.defaultVisibility';
 // The object the app gives the page to post its colour to, read from the Kotlin
 // side, so that a page script posting under another name fails here.
 const PAGE_COLOR_OBJECT = (() => {
-    const kotlin = path.resolve(__dirname, '../android/app/src/main/kotlin/com/jayvirbhai/pocode/webview/VSCodroidWebView.kt');
+    const kotlin = path.resolve(__dirname, '../android/app/src/main/kotlin/com/pocode/webview/VSCodroidWebView.kt');
     const found = /internal const val PAGE_COLOR_OBJECT = "([^"]+)"/.exec(fs.readFileSync(kotlin, 'utf8'));
     assert.ok(found, 'PAGE_COLOR_OBJECT is gone from VSCodroidWebView.kt, so nothing says what the page posts to');
     return found[1];
@@ -588,7 +588,7 @@ async function processMonitorSurvivesTheBootstrap() {
         fs.writeFileSync(path.join(procDir, 'stat'), `${pid} (node) S 1 ${'0 '.repeat(9)}7 3\n`);
     };
 
-    const NODE = '/data/data/com.vscodroid/lib/arm64/libnode.so';
+    const NODE = '/data/data/com.pocode/lib/arm64/libnode.so';
     writeFakeProc(4001, [
         NODE, `--require=${dir}/process-monitor.js`,
         `${dir}/vscode-reh/out/server-main.js`, '--host', '127.0.0.1',
@@ -667,7 +667,7 @@ async function processMonitorSurvivesTheBootstrap() {
         await until(() => !alive(bootstrap.pid), 'the bootstrap to exit after SIGKILL');
         assert.ok(alive(childPid), 'the editor server did not survive bootstrap SIGKILL');
 
-        writeFakeProc(4002, ['/data/data/com.vscodroid/lib/arm64/libbash.so', '-l']);
+        writeFakeProc(4002, ['/data/data/com.pocode/lib/arm64/libbash.so', '-l']);
         let updated = null;
         await until(() => {
             try {
@@ -2219,11 +2219,11 @@ async function exitingBootstrapPreservesReplacementNote() {
         return { ...result, output: `${result.stdout || ''}${result.stderr || ''}` };
     };
 
-    const once = bootAs('com.vscodroid.debug');
+    const once = bootAs('com.pocode.debug');
     assert.strictEqual(once.status, 0, `a start with a callback page should boot cleanly:\n${once.output}`);
     const first = fs.readFileSync(pagePath, 'utf8');
     assert.ok(
-        first.includes("#Intent;scheme=vscodroid;package=com.vscodroid.debug;end'"),
+        first.includes("#Intent;scheme=vscodroid;package=com.pocode.debug;end'"),
         `the callback intent is not pinned to the package, so any app declaring the scheme is offered the sign-in:\n${first}`,
     );
     // The per-run secret this page used to carry is gone: /callback is answered
@@ -2233,7 +2233,7 @@ async function exitingBootstrapPreservesReplacementNote() {
     // but the package.
     assert.ok(!/nonce/i.test(first), `the callback page carries a secret again:\n${first}`);
 
-    const twice = bootAs('com.vscodroid.debug');
+    const twice = bootAs('com.pocode.debug');
     assert.strictEqual(twice.status, 0, `a second start should boot cleanly:\n${twice.output}`);
     const second = fs.readFileSync(pagePath, 'utf8');
     assert.strictEqual((second.match(/package=/g) || []).length, 1, `a second start stacked the package:\n${second}`);

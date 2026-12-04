@@ -132,7 +132,7 @@ case "$*" in
         else
             printf 'Success\n'
         fi ;;
-    'shell pm clear com.vscodroid.debug') printf 'Success\n' ;;
+    'shell pm clear com.pocode.debug') printf 'Success\n' ;;
     *) printf 'Unexpected stub call: %s\n' "$*" >&2; exit 97 ;;
 esac
 '''
@@ -161,7 +161,7 @@ def device_setup(source, root):
 set -uo pipefail
 ROOT_DIR="$PWD"
 APK_PATH="$PWD/app.apk"
-PKG=com.vscodroid.debug
+PKG=com.pocode.debug
 DEVICE=""
 [ "$SCENARIO" = selected-device ] && DEVICE=fixture-device
 PASS=0 FAIL=0 SKIP=0 FAILURES=""
@@ -203,11 +203,11 @@ if [ "$SCENARIO" = skip-install ]; then SKIP_BUILD=false; SKIP_INSTALL=true; fi
 LAUNCH_ADB = '''#!/bin/bash
 printf '%s\n' "$*" >> "$CALL_LOG"
 case "$*" in
-    'shell am force-stop com.vscodroid.debug'|'shell am start -n com.vscodroid.debug/com.vscodroid.SplashActivity') exit 0 ;;
+    'shell am force-stop com.pocode.debug'|'shell am start -n com.pocode.debug/com.pocode.SplashActivity') exit 0 ;;
     'shell uiautomator dump /sdcard/ui.xml') exit 0 ;;
     'shell cat /sdcard/ui.xml') printf '<hierarchy rotation="0"></hierarchy>\n' ;;
-    'shell run-as com.vscodroid.debug id -u') printf '10123\n' ;;
-    'shell cmd package list packages -U com.vscodroid.debug'|'shell pm list packages -U com.vscodroid.debug') printf 'package:com.vscodroid.debug uid:10123\n' ;;
+    'shell run-as com.pocode.debug id -u') printf '10123\n' ;;
+    'shell cmd package list packages -U com.pocode.debug'|'shell pm list packages -U com.pocode.debug') printf 'package:com.pocode.debug uid:10123\n' ;;
     'shell ps -A'|'shell ps -A -o UID,ARGS')
         if [ "$*" = 'shell ps -A' ]; then
             printf 'USER PID PPID VSZ RSS WCHAN ADDR S NAME\n'
@@ -244,7 +244,7 @@ def device_launch(source, root):
         case.mkdir()
         observed = run(["/bin/bash", str(source)], case,
                        {"PATH": str(bin_dir) + ":/usr/bin:/bin", "ADB": str(bin_dir / "adb"),
-                        "PKG": "com.vscodroid.debug", "SCENARIO": label,
+                        "PKG": "com.pocode.debug", "SCENARIO": label,
                         "CALL_LOG": str(case / "calls.txt")})
         observed["calls"] = (case / "calls.txt").read_text().splitlines()
         cases[label] = observed
@@ -376,12 +376,12 @@ class MaintenanceScriptsTest(unittest.TestCase):
         results.mkdir()
         report = results / "TEST-fixture.xml"
         packs = [
-            ("com.vscodroid.setup.ToolchainCppPackTest", name) for name in (
+            ("com.pocode.setup.ToolchainCppPackTest", name) for name in (
                 "the manifest the script writes asks for what the manager honours()",
                 "installing it makes every command name resolve to a program and starts nothing by hand()",
                 "uninstalling it leaves no file of its own behind()",
             )
-        ] + [("com.vscodroid.setup.ToolchainRegistryTest$CatalogTest",
+        ] + [("com.pocode.setup.ToolchainRegistryTest$CatalogTest",
               "no recorded size is under the tree its pack ships()")]
 
         def check(cases, allowed=False, skipped=None):
@@ -1418,11 +1418,11 @@ fail() { printf 'FAIL %s: %s\\n' "$1" "$2"; exit 1; }
                 case.mkdir()
                 write(case / "adb", '''#!/bin/bash
 case "$*" in
-    'shell run-as com.vscodroid.debug grep -c '*)
+    'shell run-as com.pocode.debug grep -c '*)
         case "$SCENARIO" in nonempty) printf '1\n' ;; missing|unreadable) exit 1 ;; *) printf '0\n'; exit 1 ;; esac ;;
-    'shell run-as com.vscodroid.debug wc -c '*)
+    'shell run-as com.pocode.debug wc -c '*)
         case "$SCENARIO" in missing|unreadable) exit 1 ;; corrupt-recorded-empty) printf '4 cert.pem\n' ;; *) printf '0 cert.pem\n' ;; esac ;;
-    'shell run-as com.vscodroid.debug cat '*)
+    'shell run-as com.pocode.debug cat '*)
         case "$SCENARIO" in recorded-empty|corrupt-recorded-empty) printf '%s\n' "$RECORDED_CA_FINGERPRINT" ;; *) exit 1 ;; esac ;;
     'shell ls '*) printf 'root-one\nroot-two\n' ;;
     *) printf 'Unexpected stub call: %s\n' "$*" >&2; exit 97 ;;
@@ -1431,7 +1431,7 @@ esac
                 preamble = '''#!/bin/bash
 set -uo pipefail
 ADB="$PWD/adb"
-PKG=com.vscodroid.debug
+PKG=com.pocode.debug
 PASS=0 FAIL=0 SKIP=0 FAILURES=""
 RED="" GREEN="" YELLOW="" RESET=""
 '''
@@ -1628,7 +1628,7 @@ esac
                 script = root / "scripts" / "package-toolchains.sh"
                 script.parent.mkdir()
                 shutil.copy(SOURCE / "scripts" / "package-toolchains.sh", script)
-                write(root / "android/app/src/main/kotlin/com/jayvirbhai/pocode/setup/ToolchainRegistry.kt",
+                write(root / "android/app/src/main/kotlin/com/pocode/setup/ToolchainRegistry.kt",
                       registry % (estimated, download))
                 assets = root / "android" / "toolchain_ruby" / "src" / "main" / "assets"
                 write(assets / "toolchain_ruby.json", '{"version": "1"}')
@@ -1772,7 +1772,7 @@ esac
                 script = root / "scripts" / "check-size-claims.py"
                 script.parent.mkdir()
                 shutil.copy(SOURCE / "scripts" / "check-size-claims.py", script)
-                kotlin = root / "android/app/src/main/kotlin/com/jayvirbhai/pocode/setup"
+                kotlin = root / "android/app/src/main/kotlin/com/pocode/setup"
                 write(kotlin / "ToolchainRegistry.kt", registry_text if registry_text is not None else registry())
                 write(kotlin / "ToolchainManager.kt", manager)
                 write(kotlin / "FirstRunSetup.kt", setup)
@@ -2148,7 +2148,7 @@ class BuildAndDeviceScriptsTest(unittest.TestCase):
         cases = {
             # A longer name beside the shell is not the shell.
             "longer-name": (b"pre\0/data/data/com.termux/files/usr/bin/sha256sum\0post", 0),
-            "user-zero": (b"/data/user/0/com.vscodroid/files/usr/bin/sh\0", 1),
+            "user-zero": (b"/data/user/0/com.pocode/files/usr/bin/sh\0", 1),
             "user-ten": (b"exec('/data/user/10/com.example/files/usr/bin/sh')", 1),
             "control": (termux + b"\0", 1),
         }
@@ -2185,7 +2185,7 @@ class BuildAndDeviceScriptsTest(unittest.TestCase):
                 0,
             ),
             "termux-ssh": (b"pre\0" + termux_ssh + b"\0post", 1),
-            "user-zero": (b"pre\0/data/user/0/com.vscodroid/files/usr/bin/ssh\0post", 1),
+            "user-zero": (b"pre\0/data/user/0/com.pocode/files/usr/bin/ssh\0post", 1),
             "user-de": (b"pre\0/data/user_de/0/com.example/files/usr/bin/ssh\0post", 1),
         }
         for label, (body, status) in cases.items():
@@ -2223,7 +2223,7 @@ class BuildAndDeviceScriptsTest(unittest.TestCase):
         self.assertEqual(1, dup_res["status"], dup_res)
 
         mixed = self.root / "libmixed.so"
-        mixed.write_bytes(expected_new + b"mid\0/data/user/0/com.vscodroid/files/usr/bin/ssh\0post")
+        mixed.write_bytes(expected_new + b"mid\0/data/user/0/com.pocode/files/usr/bin/ssh\0post")
         mixed_res = run([sys.executable, "-I", str(script), str(mixed)], self.root)
         self.assertEqual(1, mixed_res["status"], mixed_res)
 
@@ -2385,7 +2385,7 @@ exit 0
 set -uo pipefail
 ROOT_DIR={json.dumps(str(SOURCE))}
 ADB="$PWD/adb"
-PKG=com.vscodroid.debug
+PKG=com.pocode.debug
 VERBOSE=false
 SERVER_PORT=""
 PASS=0 FAIL=0 SKIP=0 FAILURES=""
@@ -2406,9 +2406,9 @@ RED="" GREEN="" YELLOW="" RESET=""
         header = "USER PID PPID VSZ RSS WCHAN ADDR S NAME"
         app = "u0_a123 {} 1 1000 100 0 0 S {}"
         others = [app.format(9, "/system/bin/surfaceflinger")]
-        ours = [app.format(10, "com.vscodroid.debug")] + [
-            app.format(11 + n, "/data/app/~~x==/com.vscodroid.debug-y==/lib/arm64/libnode.so") for n in range(3)]
-        many = ours + [app.format(20 + n, "/data/user/0/com.vscodroid.debug/files/usr/bin/bash") for n in range(8)]
+        ours = [app.format(10, "com.pocode.debug")] + [
+            app.format(11 + n, "/data/app/~~x==/com.pocode.debug-y==/lib/arm64/libnode.so") for n in range(3)]
+        many = ours + [app.format(20 + n, "/data/user/0/com.pocode.debug/files/usr/bin/bash") for n in range(8)]
         for label, listing, verdict in (("ours", [header] + others + ours, "PASS"),
                                         ("none", [header] + others, "FAIL"),
                                         ("silent", [], "SKIP"),
@@ -2418,7 +2418,7 @@ RED="" GREEN="" YELLOW="" RESET=""
                 case.mkdir()
                 write(case / "listing", "".join(line + "\n" for line in listing))
                 write(case / "adb", '#!/bin/bash\n[ "$*" = "shell ps -A" ] || exit 97\ncat "$LISTING"\n', True)
-                script = ('#!/bin/bash\nset -uo pipefail\nADB="$PWD/adb"\nPKG=com.vscodroid.debug\n'
+                script = ('#!/bin/bash\nset -uo pipefail\nADB="$PWD/adb"\nPKG=com.pocode.debug\n'
                           'VERBOSE=false\nPASS=0 FAIL=0 SKIP=0 FAILURES=""\nRED="" GREEN="" YELLOW="" RESET=""\n'
                           + functions + "\n" + phase)
                 write(case / "count.sh", script)
@@ -2440,13 +2440,13 @@ RED="" GREEN="" YELLOW="" RESET=""
         """device-test.sh with the files its self-check reads, at their paths."""
         root = self.root / label
         for rel in ("scripts/device-test.sh", "scripts/build-native-addons.sh", "scripts/download-npm.sh",
-                    "android/app/src/main/kotlin/com/jayvirbhai/pocode/setup/ToolchainRegistry.kt",
-                    "android/app/src/main/kotlin/com/jayvirbhai/pocode/setup/ToolchainManager.kt",
-                    "android/app/src/main/kotlin/com/jayvirbhai/pocode/setup/FirstRunSetup.kt",
-                    "android/app/src/main/kotlin/com/jayvirbhai/pocode/util/Environment.kt",
-                    "android/app/src/main/kotlin/com/jayvirbhai/pocode/SplashActivity.kt",
-                    "android/app/src/main/kotlin/com/jayvirbhai/pocode/service/ProcessManager.kt",
-                    "android/app/src/main/kotlin/com/jayvirbhai/pocode/service/NodeService.kt"):
+                    "android/app/src/main/kotlin/com/pocode/setup/ToolchainRegistry.kt",
+                    "android/app/src/main/kotlin/com/pocode/setup/ToolchainManager.kt",
+                    "android/app/src/main/kotlin/com/pocode/setup/FirstRunSetup.kt",
+                    "android/app/src/main/kotlin/com/pocode/util/Environment.kt",
+                    "android/app/src/main/kotlin/com/pocode/SplashActivity.kt",
+                    "android/app/src/main/kotlin/com/pocode/service/ProcessManager.kt",
+                    "android/app/src/main/kotlin/com/pocode/service/NodeService.kt"):
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             body = (SOURCE / rel).read_text(encoding="utf-8")
             if rewrite and rel.endswith(rewrite[0]):

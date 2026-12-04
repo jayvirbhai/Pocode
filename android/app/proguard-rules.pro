@@ -16,13 +16,13 @@
 # ----------------------------------------------------------------------------
 # All classes in the bridge package are accessed reflectively from the WebView.
 # Keep class names and all public members intact.
--keep class com.jayvirbhai.pocode.bridge.** { *; }
+-keep class com.pocode.bridge.** { *; }
 
 # ----------------------------------------------------------------------------
 # Application class
 # ----------------------------------------------------------------------------
 # Referenced by name in AndroidManifest.xml.
--keep class com.jayvirbhai.pocode.VSCodroidApp { *; }
+-keep class com.pocode.VSCodroidApp { *; }
 
 # ----------------------------------------------------------------------------
 # Exception type names that reach the user
@@ -35,7 +35,7 @@
 # added later is legible without anyone remembering this file. -keepnames, so
 # unused classes are still removed and only the name is pinned; members stay
 # renameable because none of them is ever printed.
--keepnames class com.jayvirbhai.pocode.** extends java.lang.Throwable
+-keepnames class com.pocode.** extends java.lang.Throwable
 
 # ----------------------------------------------------------------------------
 # WebKit

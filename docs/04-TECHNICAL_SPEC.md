@@ -9,7 +9,7 @@
 > branding in `branding/` before the gulp build; release and local builds fetch the published
 > result with `scripts/fetch-vscode-oss.sh`. Where this document summarises a mechanism, the
 > mechanism itself lives in `scripts/build-vscode-oss.sh`, `patches/`, and the Kotlin under
-> `android/app/src/main/kotlin/com/vscodroid/`. `CONTRIBUTING.md` is the prose kept current
+> `android/app/src/main/kotlin/com/pocode/`. `CONTRIBUTING.md` is the prose kept current
 > alongside it.
 
 ---
@@ -254,11 +254,11 @@ own prefix and every session dies with "no suitable socket path".
 ```kotlin
 // app/build.gradle.kts
 android {
-    namespace = "com.vscodroid"
+    namespace = "com.pocode"
     compileSdk = 37             // compile-time only; what the platform applies is targetSdk
 
     defaultConfig {
-        applicationId = "com.vscodroid"
+        applicationId = "com.pocode"
         minSdk = 29
         targetSdk = 36
         versionCode = 23            // moves every release; read build.gradle.kts, never this block
@@ -297,7 +297,7 @@ android {
 
 ```mermaid
 flowchart TD
-  ROOT["com.vscodroid/"] --> APP["app/"]
+  ROOT["com.pocode/"] --> APP["app/"]
   APP --> A1["VSCodroidApp.kt (Application class)"]
   APP --> A2["MainActivity.kt (Main activity with WebView)"]
   APP --> A3["SplashActivity.kt (First-run setup)"]

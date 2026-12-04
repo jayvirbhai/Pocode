@@ -10,7 +10,7 @@ const { newestExtensionDir } = require('./lib/bundled-extension');
 
 const extension = path.join(newestExtensionDir('vscodroid.vscodroid-saf-bridge-'), 'extension.js');
 const source = fs.readFileSync(extension, 'utf8');
-const home = '/data/user/0/com.vscodroid/files/home';
+const home = '/data/user/0/com.pocode/files/home';
 
 async function run(code, { language = 'javascript', file = '/work/a.js', scheme = 'file', dirty = false,
     saved = true, schedule, read, choose, save, installed = '[{"name":"java"},{"name":"ruby"},{"name":"cpp"}]', readError, locale = 'en' } = {}) {

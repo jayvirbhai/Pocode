@@ -10,7 +10,7 @@
 > vanilla Code - OSS, built from the MIT `microsoft/vscode` source by `scripts/build-vscode-oss.sh`
 > with the unified diffs in `patches/` applied before the build; release and local builds fetch the
 > result with `scripts/fetch-vscode-oss.sh`. Where this document and the code disagree, the code
-> wins: read those scripts and the sources under `android/app/src/main/kotlin/com/vscodroid/`, and
+> wins: read those scripts and the sources under `android/app/src/main/kotlin/com/pocode/`, and
 > verify against them.
 
 ---
@@ -499,7 +499,7 @@ reinstall moves `nativeLibraryDir` and dangles it.
 
 ```mermaid
 flowchart TD
-  A["/data/data/com.vscodroid/"] --> B["files/"]
+  A["/data/data/com.pocode/"] --> B["files/"]
   B --> B1["home/ ($HOME)"]
   B1 --> B1a[".vscodroid/ (VS Code data folder)"]
   B1a --> B1a1["extensions/ (installed extensions)"]
@@ -528,7 +528,7 @@ flowchart TD
   D --> D1["webview/"]
   D --> D2["tmp/ ($TMPDIR, $TMUX_TMPDIR)"]
   D --> D3["pycache/ ($PYTHONPYCACHEPREFIX, Python bytecode)"]
-  E["/storage/emulated/0/Android/data/com.vscodroid/files/"] --> E1["projects/ (kept only by an install that already had it)"]
+  E["/storage/emulated/0/Android/data/com.pocode/files/"] --> E1["projects/ (kept only by an install that already had it)"]
 ```
 
 **The default workspace is `filesDir/projects` on a new install.** `Environment.getProjectsDir`

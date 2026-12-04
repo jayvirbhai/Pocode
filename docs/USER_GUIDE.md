@@ -24,7 +24,7 @@ A practical guide to using VSCodroid, the full VS Code IDE running natively on y
 
 ### What Happens on First Open
 
-1. **Install**. Download from the [Play Store](https://play.google.com/store/apps/details?id=com.vscodroid) or [GitHub Releases](https://github.com/rmyndharis/VSCodroid/releases). The core download is roughly 210 MB (the APK on GitHub Releases is 217 MB), and you need about 800 MB free for the extraction that follows.
+1. **Install**. Download from the [Play Store](https://play.google.com/store/apps/details?id=com.pocode) or [GitHub Releases](https://github.com/rmyndharis/VSCodroid/releases). The core download is roughly 210 MB (the APK on GitHub Releases is 217 MB), and you need about 800 MB free for the extraction that follows.
 2. **Binary extraction**. On first launch, VSCodroid extracts bundled tools (Node.js, Python, Git, Bash, and others) to internal storage. About 603 MB of files are unpacked, one file at a time behind a progress bar, so allow minutes rather than seconds on a slower device. They occupy more than that on disk, because the filesystem allocates every file and directory in whole blocks, and setup counts that allocation and adds a small margin: the ~800 MB above is what it insists on having free before it will start. It happens on the first launch and again after every app update or reinstall, because extraction follows the installed package's version and update timestamp rather than only what is already unpacked. An update needs far less free space than a fresh install (the app credits what it already holds, so roughly 230 MB for a complete tree rather than 800 MB), but it does re-copy the files and it does take minutes. A first run that is interrupted and retried with the same installed package is the one case that does not start over: files already the right size are left alone.
 3. **Language Picker**. A prompt asks "What do you code in?" with options for Ruby, Java and C/C++. It comes back at each launch until you answer it with Continue or Skip (a Continue that chose something counts once its downloads have ended, so if the app ends before they finish, the picker comes back at the next launch), and your answer is not final: touch and hold the app icon and pick **Manage toolchains** to add or remove them later. Whatever you select downloads there on the setup screen, one at a time; a download that fails is skipped and the rest continue. Skip goes straight to the editor.
 4. **Ready**. The VS Code editor loads with terminal, file explorer, and all bundled tools available immediately.
@@ -390,7 +390,7 @@ held"). It is spoken again each time you swipe to another page, which is the onl
 announcement that the keys under your finger have changed.
 
 The keys on each page are defined in
-`android/app/src/main/kotlin/com/vscodroid/keyboard/KeyPageConfig.kt`, and the
+`android/app/src/main/kotlin/com/pocode/keyboard/KeyPageConfig.kt`, and the
 trackpad's gears in `TrackpadGesture.kt` beside it.
 
 ### Common Keyboard Shortcuts
@@ -499,7 +499,7 @@ work:
 
 That covers the app's own storage, and nothing else. An install from before
 1.2.0 whose projects folder is still on shared storage, under
-`Android/data/com.vscodroid/files/projects` (see [Storage](#storage)), keeps
+`Android/data/com.pocode/files/projects` (see [Storage](#storage)), keeps
 that folder, and a program or a Git hook stored there still cannot run. A
 folder under `~` that is not `~/projects` is under the app's own storage on
 such an install, and this works there.
@@ -1794,7 +1794,7 @@ If the app shows a blank screen after opening:
 > On a new install `~/projects/` is inside the app's internal storage, which
 > Clear Data wipes along with everything else, and nothing is backed up. An
 > install from before 1.2.0 that already had a projects directory in the app's
-> area of shared storage (`Android/data/com.vscodroid/files/projects`) keeps
+> area of shared storage (`Android/data/com.pocode/files/projects`) keeps
 > using it, and Clear Data wipes that too. New installs stopped using that
 > location because shared storage cannot hold a symbolic link, so `npm install`
 > failed there on the first package that ships an executable.
@@ -1806,13 +1806,13 @@ editor still works, and on a blank screen it does not:
 projects: internal storage is not exposed over USB or MTP, and `adb pull` cannot
 read it from a release build. What is left:
 
-- A debug build is readable with `adb shell run-as com.vscodroid.debug`, and its
+- A debug build is readable with `adb shell run-as com.pocode.debug`, and its
   projects can be copied out from there. The release builds refuse `run-as`.
 - An install that still keeps its projects on shared storage can be read as
   before, with USB debugging on:
 
   ```
-  adb pull /storage/emulated/0/Android/data/com.vscodroid/files/projects
+  adb pull /storage/emulated/0/Android/data/com.pocode/files/projects
   ```
 
   Some devices also expose that path over MTP when plugged in.

@@ -164,7 +164,7 @@ without an embedded signing public key fall back to HTTPS-pinned SHA-256 verific
 | HTTPS delivery      | For non-Play installs, each ZIP is checked against the sha256 the release publishes in `toolchains.sha256` beside it, before anything is extracted. Redirects stay on HTTPS and allowed GitHub release hosts, and a ZIP the manifest does not name is refused rather than installed unverified |
 | Manifest signing    | `ToolchainManifestVerifier` verifies a detached ECDSA P-256 (`SHA256withECDSA`) signature in `toolchains.sha256.sig` over the exact raw bytes of `toolchains.sha256`, failing closed with `ToolchainFailure.DIGEST` on missing, truncated, oversized, or invalid signatures once `TOOLCHAIN_MANIFEST_PUBLIC_KEY_SPKI_BASE64` is provisioned. `release.yml` signs, self-verifies, and checks key parity with the embedded SPKI when `TOOLCHAIN_SIGNING_KEY_PEM` is set; unprovisioned builds without an embedded key fall back to HTTPS-pinned SHA-256 verification |
 | User-initiated only | Toolchains only downloaded when user selects them in Language Picker or on the Toolchains screen |
-| App-private storage | Toolchains extracted to /data/data/com.vscodroid/, inaccessible to other apps  |
+| App-private storage | Toolchains extracted to /data/data/com.pocode/, inaccessible to other apps  |
 | Sideload integrity  | GitHub Releases APKs include SHA256 checksums for verification                 |
 
 ### 3.6 Backup Security
@@ -344,7 +344,7 @@ Two locations, and the difference matters to a user rather than only to a reader
 
 | Tree                                                                | Where                                                                        |
 | ------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Settings, secrets, the server tree, bundled runtimes, installed toolchains, and the mirrors of folders opened through SAF | App-private internal storage, `/data/data/com.vscodroid/`. No other app can read it |
+| Settings, secrets, the server tree, bundled runtimes, installed toolchains, and the mirrors of folders opened through SAF | App-private internal storage, `/data/data/com.pocode/`. No other app can read it |
 | The default workspace, `projects/`                                  | Internal storage, `filesDir/projects`, on a new install. An install that already has `getExternalFilesDir(null)/projects` keeps it (`Environment.getProjectsDir`): shared storage cannot hold a symbolic link, which is what broke `npm install` there, but moving an existing install's files behind the user's back is not a fix |
 
 Android 11 closed `Android/data` to other apps and to the system Files app, so from that release an

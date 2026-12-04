@@ -11,7 +11,7 @@
 > with `git apply`, and release and local builds fetch the built server with
 > `scripts/fetch-vscode-oss.sh`. The former `scripts/download-vscode-server.sh` path is absent,
 > so where the plan below names it, read the code instead: `scripts/build-vscode-oss.sh`, `patches/`, and
-> the Kotlin under `android/app/src/main/kotlin/com/vscodroid/`. `CONTRIBUTING.md` is the prose
+> the Kotlin under `android/app/src/main/kotlin/com/pocode/`. `CONTRIBUTING.md` is the prose
 > kept current alongside it.
 >
 > Note also that the `docker build ... toolchains/` step below cannot run: `toolchains/` is a gitignored download work dir holding no Dockerfile and no build scripts. Most bundled binaries come from Termux packages, via `scripts/download-*.sh`. The exceptions are `libldmusl.so`, Alpine's musl loader (`scripts/download-musl-loader.sh`), `libripgrep.so`, copied out of the server tree by `scripts/fetch-vscode-oss.sh`, and four built here with the NDK: `libexec-trampoline.so`, `libclaude-launch.so`, `libseccomp-shim.so` and `libmove-noreplace.so` (`jniLibProducers` in `android/app/build.gradle.kts` names the script behind each binary).
@@ -281,7 +281,7 @@ android/
 │   └── src/
 │       └── main/
 │           ├── AndroidManifest.xml     (permissions, services, activities)
-│           ├── kotlin/com/vscodroid/
+│           ├── kotlin/com/pocode/
 │           │   ├── VSCodroidApp.kt     (Application class)
 │           │   └── MainActivity.kt     (WebView host, placeholder)
 │           ├── res/
@@ -301,10 +301,10 @@ android/
 2. Configure `app/build.gradle.kts`:
    ```kotlin
    android {
-       namespace = "com.vscodroid"
+       namespace = "com.pocode"
        compileSdk = 36
        defaultConfig {
-           applicationId = "com.vscodroid"
+           applicationId = "com.pocode"
            minSdk = 33
            targetSdk = 36
            versionCode = 1
@@ -371,7 +371,7 @@ toolchains/
        --dest-cpu=arm64 --dest-os=android --cross-compiling \
        --partly-static --with-intl=small-icu --openssl-no-asm \
        --without-inspector --without-node-snapshot --shared-zlib \
-       --prefix=/data/data/com.vscodroid/files/usr
+       --prefix=/data/data/com.pocode/files/usr
      ```
    - Start build: `make -j$(nproc)`
 
@@ -438,7 +438,7 @@ toolchains/
 **Files to create / modify**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 ├── service/
 │   └── ProcessManager.kt       (Node.js process lifecycle)
 ├── util/
@@ -514,7 +514,7 @@ android/app/src/main/kotlin/com/vscodroid/
 **Files to modify**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 ├── MainActivity.kt              (add WebView configuration + loadUrl)
 └── webview/
     ├── VSCodroidWebView.kt      (WebView settings configuration)
@@ -565,7 +565,7 @@ android/app/src/main/kotlin/com/vscodroid/
 **Files to create / modify**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 ├── service/
 │   └── NodeService.kt           (Foreground Service)
 ├── MainActivity.kt              (bind to service)
@@ -777,7 +777,7 @@ android/app/src/main/assets/
 ├── vscode-reh/                  (from M1-T1 build output)
 └── server.js                    (bootstrap script, replaces test-server.js)
 
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 ├── service/
 │   ├── NodeService.kt           (update to launch VS Code server)
 │   └── ProcessManager.kt        (update server launch command)
@@ -797,10 +797,10 @@ android/app/src/main/kotlin/com/vscodroid/
      ```json
      {
        "terminal.integrated.profiles.linux": {
-         "bash": { "path": "/data/data/com.vscodroid/files/usr/bin/bash" }
+         "bash": { "path": "/data/data/com.pocode/files/usr/bin/bash" }
        },
        "terminal.integrated.defaultProfile.linux": "bash",
-       "git.path": "/data/data/com.vscodroid/files/usr/bin/git"
+       "git.path": "/data/data/com.pocode/files/usr/bin/git"
      }
      ```
 
@@ -895,7 +895,7 @@ toolchains/
 3. Configure and build:
    ```bash
    ./configure --host=aarch64-linux-android \
-     --prefix=/data/data/com.vscodroid/files/usr \
+     --prefix=/data/data/com.pocode/files/usr \
      ac_cv_fread_reads_directories=no ac_cv_snprintf_returns_bogus=no
    make -j$(nproc) NO_GETTEXT=YesPlease NO_TCLTK=YesPlease
    ```
@@ -957,7 +957,7 @@ toolchains/
 **Files to modify**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 └── util/
     └── Environment.kt              (add SHELL, TERMINFO, etc.)
 
@@ -1003,7 +1003,7 @@ patches/vscodroid/
 **Files to modify**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 └── util/
     └── Environment.kt              (add GIT_EXEC_PATH)
 ```
@@ -1071,7 +1071,7 @@ test/
 └── extensions/                 (test VSIX files)
 
 android/app/src/androidTest/    (instrumented tests)
-└── kotlin/com/vscodroid/
+└── kotlin/com/pocode/
     ├── NodeLaunchTest.kt
     ├── WebViewLoadTest.kt
     ├── TerminalTest.kt
@@ -1147,7 +1147,7 @@ flowchart TD
 **Files to create**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 └── keyboard/
     ├── ExtraKeyRow.kt              (ViewPager2-based multi-page key row)
     ├── ExtraKeyButton.kt           (individual key button with long-press popup)
@@ -1223,7 +1223,7 @@ android/app/src/main/res/
 **Files to modify**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 ├── MainActivity.kt              (soft input mode)
 └── webview/
     └── VSCodroidWebView.kt      (viewport handling)
@@ -1255,7 +1255,7 @@ patches/vscodroid/
 **Files to create / modify**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 ├── bridge/
 │   ├── AndroidBridge.kt            (bridge with security model)
 │   ├── ClipboardBridge.kt          (clipboard methods)
@@ -1334,7 +1334,7 @@ android/app/src/main/
 **Files to modify**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 └── keyboard/
     ├── ExtraKeyRow.kt              (add contentDescription)
     └── ExtraKeyButton.kt           (add contentDescription)
@@ -1369,7 +1369,7 @@ android/app/src/main/res/
 ```
 android/app/src/main/
 ├── AndroidManifest.xml             (intent filter for code files)
-└── kotlin/com/vscodroid/
+└── kotlin/com/pocode/
     ├── MainActivity.kt             (intent handling, crash recovery)
     └── webview/
         └── VSCodroidWebViewClient.kt  (onRenderProcessGone)
@@ -1510,7 +1510,7 @@ scripts/
 **Files to modify**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 └── setup/
     └── FirstRunSetup.kt            (createNpmWrappers function)
 ```
@@ -1590,7 +1590,7 @@ android/app/src/main/assets/
 **Files to create / modify**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 ├── SplashActivity.kt               (first-run progress screen)
 └── setup/
     └── FirstRunSetup.kt            (update: extraction + welcome project)
@@ -1672,7 +1672,7 @@ flowchart TD
 **Files to create**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 └── util/
     ├── CrashReporter.kt            (in-app crash capture)
     └── Logger.kt                   (debug logging with tag filtering)
@@ -1719,7 +1719,7 @@ android/app/src/main/kotlin/com/vscodroid/
 # numbered unified diffs in patches/, applied with git apply by
 # scripts/build-vscode-oss.sh before the Code - OSS build.
 
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 └── MainActivity.kt                 (onTrimMemory handling)
 ```
 
@@ -1771,7 +1771,7 @@ android/app/src/main/kotlin/com/vscodroid/
 **Files to create / modify**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 └── service/
     └── PhantomProcessMonitor.kt    (process count tracking)
 ```
@@ -1800,7 +1800,7 @@ android/app/src/main/kotlin/com/vscodroid/
 **Files to create**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 └── setup/
     └── StorageManager.kt           (track storage per component)
 ```
@@ -1828,7 +1828,7 @@ android/app/src/main/kotlin/com/vscodroid/
 **Files to create / modify**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 └── bridge/
     └── AndroidBridge.kt            (add startGitHubOAuth)
 
@@ -1860,7 +1860,7 @@ patches/vscodroid/
 **Files to create**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 └── storage/
     ├── SafStorageManager.kt        (SAF document tree handling)
     └── SafSyncEngine.kt            (bidirectional sync)
@@ -1997,7 +1997,7 @@ The files above are what the two patches change; the plan named four others that
 **Files to create**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 └── setup/
     └── ToolchainManager.kt         (asset pack management)
 ```
@@ -2088,7 +2088,7 @@ android/settings.gradle.kts         (register asset pack modules)
 **Files to create**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 ├── ToolchainActivity.kt                (settings screen for toolchain management)
 └── setup/
     └── ToolchainPickerAdapter.kt       (shared adapter: PICKER + MANAGER modes)
@@ -2234,7 +2234,7 @@ flowchart TD
 **Files to create / modify**:
 
 ```
-android/app/src/main/kotlin/com/vscodroid/
+android/app/src/main/kotlin/com/pocode/
 └── bridge/
     └── SshKeyBridge.kt             (SSH key generation + management)
 ```
