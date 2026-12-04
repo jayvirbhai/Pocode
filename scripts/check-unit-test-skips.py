@@ -8,12 +8,12 @@ import xml.etree.ElementTree as ET
 
 
 PACK_SKIPS = {
-    ("com.jayvirbhai.pocode.setup.ToolchainCppPackTest", name) for name in (
+    ("com.pocode.setup.ToolchainCppPackTest", name) for name in (
         "the manifest the script writes asks for what the manager honours()",
         "installing it makes every command name resolve to a program and starts nothing by hand()",
         "uninstalling it leaves no file of its own behind()",
     )
-} | {("com.jayvirbhai.pocode.setup.ToolchainRegistryTest$CatalogTest",
+} | {("com.pocode.setup.ToolchainRegistryTest$CatalogTest",
       "no recorded size is under the tree its pack ships()")}
 
 

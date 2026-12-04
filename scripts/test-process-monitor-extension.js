@@ -870,7 +870,7 @@ process.on('unhandledRejection', recordUnhandled);
 // What platform-fix.js leaves on the extension host's global: its own reading of the setting and the file it
 // reads it from. Absent where the shim is not loaded, as in every activation before these cases.
 const ENGINE_GATE = Symbol.for('vscodroid.engineGate');
-const SETTINGS_FILE = '/data/user/0/com.jayvirbhai.pocode/files/home/.vscodroid/data/Machine/settings.json';
+const SETTINGS_FILE = '/data/user/0/com.pocode/files/home/.vscodroid/data/Machine/settings.json';
 async function antigravityOffer({ installed, runEngine, answer, installLater = false, state = new Map(), refuseWrite = null, locale = 'en', gateReads = undefined, turnedOffLater = false }) {
     if (gateReads === undefined) delete globalThis[ENGINE_GATE];
     else globalThis[ENGINE_GATE] = { engineTurnedOn: () => gateReads, settingsFile: SETTINGS_FILE };

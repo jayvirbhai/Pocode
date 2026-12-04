@@ -161,7 +161,7 @@ function diskFixture(fixture) {
     });
     return { client, errors };
 }
-const filesRoot = '/data/user/0/com.jayvirbhai.pocode/files';
+const filesRoot = '/data/user/0/com.pocode/files';
 const memberB = `${filesRoot}/saf-mirrors/bbbbbbbbbbbb`;
 const remote = uriPath => new Uri('vscode-remote', 'localhost', uriPath);
 const settle = () => new Promise(resolve => setImmediate(resolve));

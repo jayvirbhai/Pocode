@@ -26,7 +26,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const ROOT = path.join(__dirname, '..', 'android/app/src/main/kotlin/com/jayvirbhai/pocode');
+const ROOT = path.join(__dirname, '..', 'android/app/src/main/kotlin/com/pocode');
 
 /** The raw string in `setupModifierInterceptor()`, with its two Kotlin interpolations filled. */
 function extractInterceptor() {

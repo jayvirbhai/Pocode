@@ -192,7 +192,7 @@ VSCodroid/
 ├── android/                          # Android application (Gradle project)
 │   ├── app/
 │   │   ├── src/main/
-│   │   │   ├── kotlin/com/vscodroid/  # Kotlin source code
+│   │   │   ├── kotlin/com/pocode/  # Kotlin source code
 │   │   │   │   ├── MainActivity.kt       # Main activity, WebView setup, JS bridge
 │   │   │   │   ├── SplashActivity.kt     # First-run extraction, toolchain picker
 │   │   │   │   ├── ToolchainActivity.kt  # Toolchains screen (launcher long-press shortcut)
@@ -323,7 +323,7 @@ checkouts differed.
 | `patch-ssh-program.py` | Repoints `_PATH_SSH_PROGRAM` in bundled OpenSSH helpers (`libscp.so` and `libsftp.so`) from Termux's hardcoded `/data/data/com.termux/files/usr/bin/ssh` to NUL-padded `ssh`, preserving ELF byte offsets while making `execvp()` resolve `usr/bin/ssh` via `PATH`. Called by `download-termux-tools.sh`; `--check <dir>` is run by `verifyBundledSshProgramPaths` at packaging time | the file, rewritten in place; or exit status under `--check` |
 | `patch-sysroot-paths.py` | Rewrites the two inline functions in the C/C++ pack's sysroot headers that name Termux's directories: `tmpfile()` in `stdio.h`, which returned NULL for every program because it created its file under another application's data directory, and the `pw_dir` and `pw_shell` that `pwd.h` writes into every `struct passwd`. They now read `TMPDIR`, `HOME` and `SHELL`. Called by `download-cpp.sh`; fails the build unless each block appears exactly once. `P_tmpdir` and `_PATH_TMP` are left alone, because a macro cannot read the environment where a program pastes it into a string | exit status |
 | `verify-android-elf.py` | Checks a binary can load on Android: aarch64, no unbundled dependency, 16 KB-aligned segments. Called by every script that installs a binary (the Termux, Node, Python, musl and toolchain downloads, the native-addon and shim builds, and `fetch-vscode-oss.sh` for ripgrep), each on the one file it just placed. `--dir` checks a whole directory instead, which is how the `verifyBundledBinaries` Gradle task re-examines all of `jniLibs/` at packaging time, including binaries restored from a cache that no download step re-ran. `--tree` checks alignment and PT_INTERP for every aarch64 ELF under a tree, which is how the `verifyPackagedAlignment` Gradle task covers all of `assets/` at packaging time | exit status |
-| `verify-r8-keeps.py` | Parses `AndroidManifest.xml`, `@JavascriptInterface` bridge methods under `bridge/`, `VSCodroidApp`, and every `com.vscodroid` `Throwable` subclass, and verifies against R8's `seeds.txt` and `mapping.txt` that none of them was stripped or renamed during release minification. Run by `r8.yml` after `:app:optimizeReleaseResources` and by `device-e2e.yml`'s optional release smoke check; `--self-test` runs synthetic regression cases offline | exit status |
+| `verify-r8-keeps.py` | Parses `AndroidManifest.xml`, `@JavascriptInterface` bridge methods under `bridge/`, `VSCodroidApp`, and every `com.pocode` `Throwable` subclass, and verifies against R8's `seeds.txt` and `mapping.txt` that none of them was stripped or renamed during release minification. Run by `r8.yml` after `:app:optimizeReleaseResources` and by `device-e2e.yml`'s optional release smoke check; `--self-test` runs synthetic regression cases offline | exit status |
 | `verify-termux-index.sh` | Checks the Termux package index against the repository's signed `InRelease` before any digest is read out of it, so the filenames and checksums the download scripts trust rest on a signature rather than on one host. Called by every script above and below that reads the index; needs `gpg`. A cached index that has fallen behind is refetched once rather than refused, since callers keep one for an hour and upstream publishes daily. The signed file also has to name the repository the caller is reading packages from, since one key signs all of Termux's. A run that accepts a downloaded `InRelease` keeps it beside the index it covers, and `TERMUX_OFFLINE=1` verifies against that stored copy instead of downloading one. The stored copy is re-checked in full, signature, pinned fingerprint, repository and age alike, and the refetch above is switched off, since it would replace the index while its signature stayed the stored one | exit status |
 | `lib/termux-packages.sh` | Sourced, never run. The index fetch, the signature check, package resolution and the per-`.deb` digest check, shared by the six download scripts that source it: `download-termux-tools.sh`, `download-python.sh`, `download-ruby.sh`, `download-java.sh`, `download-cpp.sh` and `download-codex.sh`. Each of those carried its own copy, so a correction to any of it had to be made once per script and was worth nothing until it had been. What a caller still owns is its package list, where the files go, and which of them are checked as ELF objects. `build-wheelhouse.py` also sources it, through `bash -c`, for `termux_fetch_index` alone, so the digest it compares a `.deb` against is anchored to Termux's signature. ⚠️ `download-node.sh` deliberately keeps its own: it resolves one package and writes its record after the ELF gate rather than at resolve time | functions, no output of its own |
 | `lib/bundled-extension.js` | Required, never run. Finds the newest directory of a bundled extension under `assets/extensions` by parsed version, so a self-check that loads an extension keeps working after the version bump every change to that extension requires, and throws when none matches rather than letting a check examine nothing. Loaded by six of the `scripts/test-*.js` | none |
@@ -622,7 +622,7 @@ looking for that, and say which one you found.
 cd android && ./gradlew assembleDebug
 ```
 
-Output: `android/app/build/outputs/apk/debug/app-debug.apk` (debug package name: `com.vscodroid.debug`)
+Output: `android/app/build/outputs/apk/debug/app-debug.apk` (debug package name: `com.pocode.debug`)
 
 ### Unit Tests
 
@@ -697,10 +697,10 @@ Two consequences of the push triggers. Most of this history landed straight on `
 ```bash
 # Build and install (clears app data to ensure clean state)
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-adb shell pm clear com.vscodroid.debug
+adb shell pm clear com.pocode.debug
 
 # Launch via SplashActivity (required after clearing data for first-run extraction)
-adb shell am start -n com.vscodroid.debug/com.vscodroid.SplashActivity
+adb shell am start -n com.pocode.debug/com.pocode.SplashActivity
 ```
 
 **Important:** After clearing app data or a fresh install, you must launch via `SplashActivity` (not `MainActivity`) so that first-run asset extraction runs.
@@ -723,7 +723,7 @@ Then open `chrome://inspect` in Chrome. Note: the CDP WebSocket connection must 
 ./scripts/deploy.sh
 ```
 
-This builds the debug APK (Gradle is incremental, so an unchanged tree costs seconds; `SKIP_BUILD=1` installs whatever is on disk, for an APK fetched from CI), installs it and launches SplashActivity. With more than one device attached it refuses unless `ANDROID_SERIAL` names one. It does not clear app data, but `adb install -r` moves the package's `lastUpdateTime`, which `FirstRunSetup.setupIsStale()` compares, so the next SplashActivity launch runs setup again over the existing data; use the `pm clear` above for a clean state. It starts `com.vscodroid.debug`, which is what `assembleDebug` produces; set `PKG` to launch another package. SplashActivity rather than MainActivity, because MainActivity skips the repairs SplashActivity runs on every launch; when setup is stale, `MainActivity.handOffToSetup()` sends the launch back to SplashActivity anyway.
+This builds the debug APK (Gradle is incremental, so an unchanged tree costs seconds; `SKIP_BUILD=1` installs whatever is on disk, for an APK fetched from CI), installs it and launches SplashActivity. With more than one device attached it refuses unless `ANDROID_SERIAL` names one. It does not clear app data, but `adb install -r` moves the package's `lastUpdateTime`, which `FirstRunSetup.setupIsStale()` compares, so the next SplashActivity launch runs setup again over the existing data; use the `pm clear` above for a clean state. It starts `com.pocode.debug`, which is what `assembleDebug` produces; set `PKG` to launch another package. SplashActivity rather than MainActivity, because MainActivity skips the repairs SplashActivity runs on every launch; when setup is stale, `MainActivity.handOffToSetup()` sends the launch back to SplashActivity anyway.
 
 ### What to Test
 
@@ -744,10 +744,10 @@ After deploying, verify these core flows:
 adb logcat -s VSCodroid.MainActivity VSCodroid.NodeService VSCodroid.ProcessManager VSCodroid.ToolchainManager
 
 # Everything the app process writes
-adb logcat --pid=$(adb shell pidof com.vscodroid.debug)
+adb logcat --pid=$(adb shell pidof com.pocode.debug)
 
 # Memory
-adb shell dumpsys meminfo com.vscodroid.debug
+adb shell dumpsys meminfo com.pocode.debug
 
 # The Node process the server runs in
 adb shell ps -A | grep libnode
@@ -763,7 +763,7 @@ writes itself, in the directory `ProcessManager` hands it as `--logsPath`
 (`Environment.getLogsDir`):
 
 ```bash
-adb shell run-as com.vscodroid.debug ls files/home/.vscodroid/data/logs
+adb shell run-as com.pocode.debug ls files/home/.vscodroid/data/logs
 ```
 
 Those `[node]` lines come from a reader `ProcessManager` attaches to the process it spawned. A server it adopted instead has no such process behind it and produces none. Adoption is what happens when the app process is killed and the editor server it forked survives: the editor listens on a private Unix socket of its own (`files/e-<hash>.sock`), not on the port, which belonged to the dead process's `EditorGateway`, so the next start binds the port again and points it at that socket once the survivor has answered `/version` and the run proof. A successful adoption writes no line of its own, so in a post-crash session read `Server ready after ...ms` and `Server is ready on port NNNN` with no `[node]` lines around them as an adopted server rather than a dead one.
@@ -777,7 +777,7 @@ is a server to probe:
 
 ```bash
 # The port again, when the log line is gone
-adb shell run-as com.vscodroid.debug cat files/server/editor-server.pid
+adb shell run-as com.pocode.debug cat files/server/editor-server.pid
 
 adb forward tcp:$PORT tcp:$PORT
 curl -s -o /dev/null -w '%{http_code}\n' "http://127.0.0.1:$PORT/version"
@@ -842,7 +842,7 @@ python3 "$SCRIPT_DIR/verify-android-elf.py" "$JNI_DIR/libtool.so"
 
 ### 2. Register the binary in FirstRunSetup.kt and in the build
 
-A tool started by name needs a link in `usr/bin`. `setupToolSymlinks()` in `android/app/src/main/kotlin/com/vscodroid/setup/FirstRunSetup.kt` makes one for each entry of its `tools` map, on every launch, because the native library directory moves with every reinstall. Add the command and its file name to that map:
+A tool started by name needs a link in `usr/bin`. `setupToolSymlinks()` in `android/app/src/main/kotlin/com/pocode/setup/FirstRunSetup.kt` makes one for each entry of its `tools` map, on every launch, because the native library directory moves with every reinstall. Add the command and its file name to that map:
 
 ```kotlin
 val tools = mapOf(

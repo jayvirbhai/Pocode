@@ -7,7 +7,7 @@
 R8 failing is caught by Gradle; R8 succeeding while stripping or renaming a
 reflectively invoked member is silent until the minified APK runs on a device.
 This script parses AndroidManifest.xml, the @JavascriptInterface bridge
-methods, VSCodroidApp, and every Throwable subclass under com.jayvirbhai.pocode, then
+methods, VSCodroidApp, and every Throwable subclass under com.pocode, then
 verifies against R8's seeds.txt and mapping.txt that every expected class and
 bridge method survived unstripped and unrenamed.
 """
@@ -26,8 +26,8 @@ import xml.etree.ElementTree as ET
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_MAPPING_DIR = REPO_ROOT / "android/app/build/outputs/mapping/release"
 DEFAULT_MANIFEST = REPO_ROOT / "android/app/src/main/AndroidManifest.xml"
-DEFAULT_KOTLIN_ROOT = REPO_ROOT / "android/app/src/main/kotlin/com/jayvirbhai/pocode"
-APP_NAMESPACE = "com.jayvirbhai.pocode"
+DEFAULT_KOTLIN_ROOT = REPO_ROOT / "android/app/src/main/kotlin/com/pocode"
+APP_NAMESPACE = "com.pocode"
 ANDROID_NS = "{http://schemas.android.com/apk/res/android}"
 
 ANNOTATION_LINE = re.compile(r"^[ \t]*@(?:android\.webkit\.)?JavascriptInterface\b", re.M)
@@ -308,7 +308,7 @@ def parse_bridge_methods(kotlin_root: pathlib.Path) -> tuple[dict[str, set[str]]
 
 
 def parse_throwable_subclasses(kotlin_root: pathlib.Path) -> list[str]:
-    """Collect every com.jayvirbhai.pocode Throwable/Exception/Error subclass in Kotlin sources."""
+    """Collect every com.pocode Throwable/Exception/Error subclass in Kotlin sources."""
     found: set[str] = set()
     for kt_file in sorted(kotlin_root.rglob("*.kt")):
         clean = strip_kotlin_non_code(kt_file.read_text(encoding="utf-8"))
@@ -416,7 +416,7 @@ def verify(
 
     app_fqcn, components = parse_manifest_components(manifest_path)
     if app_fqcn != f"{APP_NAMESPACE}.VSCodroidApp":
-        report(False, "AndroidManifest.xml declares com.jayvirbhai.pocode.VSCodroidApp",
+        report(False, "AndroidManifest.xml declares com.pocode.VSCodroidApp",
                f"found {app_fqcn!r}")
     else:
         ok, why = class_kept_unrenamed(app_fqcn, seed_classes, class_map)
@@ -467,7 +467,7 @@ def verify(
 
     throwables = parse_throwable_subclasses(kotlin_root)
     if not throwables:
-        report(False, "com.jayvirbhai.pocode Throwable subclasses discovered", "found 0 subclasses")
+        report(False, "com.pocode Throwable subclasses discovered", "found 0 subclasses")
     else:
         bad_throwables: list[str] = []
         for cls in throwables:
@@ -476,9 +476,9 @@ def verify(
                 bad_throwables.append(f"{cls}: {why}")
         if bad_throwables:
             for item in bad_throwables:
-                report(False, "com.jayvirbhai.pocode Throwable subclass kept unrenamed", item)
+                report(False, "com.pocode Throwable subclass kept unrenamed", item)
         else:
-            report(True, f"all {len(throwables)} com.jayvirbhai.pocode Throwable subclasses kept unrenamed")
+            report(True, f"all {len(throwables)} com.pocode Throwable subclasses kept unrenamed")
 
     return 1 if failed else 0
 
@@ -487,7 +487,7 @@ def self_test() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         root = pathlib.Path(tmp)
         manifest = root / "AndroidManifest.xml"
-        kotlin = root / "kotlin/com/jayvirbhai/pocode"
+        kotlin = root / "kotlin/com/pocode"
         mapping_dir = root / "mapping"
         (kotlin / "bridge").mkdir(parents=True)
         (kotlin / "setup").mkdir(parents=True)
@@ -505,7 +505,7 @@ def self_test() -> int:
             encoding="utf-8",
         )
         (kotlin / "bridge/AndroidBridge.kt").write_text(
-            'package com.jayvirbhai.pocode.bridge\n'
+            'package com.pocode.bridge\n'
             'class AndroidBridge(\n'
             '    private val onBack: () -> Boolean = { false },\n'
             '    private val onAnswer: (String, Boolean) -> Unit = { _, _ -> },\n'
@@ -520,7 +520,7 @@ def self_test() -> int:
             encoding="utf-8",
         )
         (kotlin / "setup/ErrorsFixture.kt").write_text(
-            'package com.jayvirbhai.pocode.setup\n'
+            'package com.pocode.setup\n'
             'import java.io.IOException\n'
             'class Outer {\n'
             '    private class NestedFailure(msg: String) : IOException(msg)\n'
@@ -534,28 +534,28 @@ def self_test() -> int:
         )
 
         good_seeds = "\n".join([
-            "com.jayvirbhai.pocode.VSCodroidApp",
-            "com.jayvirbhai.pocode.MainActivity",
-            "com.jayvirbhai.pocode.service.NodeService",
-            "com.jayvirbhai.pocode.storage.FixtureProvider",
-            "com.jayvirbhai.pocode.bridge.AndroidBridge",
-            "com.jayvirbhai.pocode.bridge.AndroidBridge: boolean copyToClipboard(java.lang.String,java.lang.String)",
-            "com.jayvirbhai.pocode.bridge.AndroidBridge: void openFolder(java.lang.String)",
-            "com.jayvirbhai.pocode.setup.Outer$NestedFailure",
-            "com.jayvirbhai.pocode.setup.TopFailure",
+            "com.pocode.VSCodroidApp",
+            "com.pocode.MainActivity",
+            "com.pocode.service.NodeService",
+            "com.pocode.storage.FixtureProvider",
+            "com.pocode.bridge.AndroidBridge",
+            "com.pocode.bridge.AndroidBridge: boolean copyToClipboard(java.lang.String,java.lang.String)",
+            "com.pocode.bridge.AndroidBridge: void openFolder(java.lang.String)",
+            "com.pocode.setup.Outer$NestedFailure",
+            "com.pocode.setup.TopFailure",
         ]) + "\n"
         good_mapping = "\n".join([
-            "com.jayvirbhai.pocode.VSCodroidApp -> com.jayvirbhai.pocode.VSCodroidApp:",
+            "com.pocode.VSCodroidApp -> com.pocode.VSCodroidApp:",
             '# {"id":"sourceFile","fileName":"VSCodroidApp.kt"}',
-            "com.jayvirbhai.pocode.MainActivity -> com.jayvirbhai.pocode.MainActivity:",
-            "com.jayvirbhai.pocode.service.NodeService -> com.jayvirbhai.pocode.service.NodeService:",
-            "com.jayvirbhai.pocode.storage.FixtureProvider -> com.jayvirbhai.pocode.storage.FixtureProvider:",
-            "com.jayvirbhai.pocode.bridge.AndroidBridge -> com.jayvirbhai.pocode.bridge.AndroidBridge:",
+            "com.pocode.MainActivity -> com.pocode.MainActivity:",
+            "com.pocode.service.NodeService -> com.pocode.service.NodeService:",
+            "com.pocode.storage.FixtureProvider -> com.pocode.storage.FixtureProvider:",
+            "com.pocode.bridge.AndroidBridge -> com.pocode.bridge.AndroidBridge:",
             '# {"id":"sourceFile","fileName":"AndroidBridge.kt"}',
             "    1:5:boolean copyToClipboard(java.lang.String,java.lang.String):10:14 -> copyToClipboard",
             "    6:9:void openFolder(java.lang.String):20:23 -> openFolder",
-            "com.jayvirbhai.pocode.setup.Outer$NestedFailure -> com.jayvirbhai.pocode.setup.Outer$NestedFailure:",
-            "com.jayvirbhai.pocode.setup.TopFailure -> com.jayvirbhai.pocode.setup.TopFailure:",
+            "com.pocode.setup.Outer$NestedFailure -> com.pocode.setup.Outer$NestedFailure:",
+            "com.pocode.setup.TopFailure -> com.pocode.setup.TopFailure:",
         ]) + "\n"
 
         def run_case(seeds: str, mapping: str) -> tuple[int, str]:
@@ -579,7 +579,7 @@ def self_test() -> int:
         cases = [
             (
                 "missing @JavascriptInterface seed",
-                good_seeds.replace("com.jayvirbhai.pocode.bridge.AndroidBridge: void openFolder(java.lang.String)\n", ""),
+                good_seeds.replace("com.pocode.bridge.AndroidBridge: void openFolder(java.lang.String)\n", ""),
                 good_mapping,
                 "AndroidBridge.openFolder",
             ),
@@ -601,7 +601,7 @@ def self_test() -> int:
             ),
             (
                 "missing manifest service seed",
-                good_seeds.replace("com.jayvirbhai.pocode.service.NodeService\n", ""),
+                good_seeds.replace("com.pocode.service.NodeService\n", ""),
                 good_mapping,
                 "NodeService",
             ),
@@ -609,8 +609,8 @@ def self_test() -> int:
                 "renamed VSCodroidApp",
                 good_seeds,
                 good_mapping.replace(
-                    "com.jayvirbhai.pocode.VSCodroidApp -> com.jayvirbhai.pocode.VSCodroidApp:",
-                    "com.jayvirbhai.pocode.VSCodroidApp -> x0:",
+                    "com.pocode.VSCodroidApp -> com.pocode.VSCodroidApp:",
+                    "com.pocode.VSCodroidApp -> x0:",
                 ),
                 "VSCodroidApp",
             ),
@@ -618,8 +618,8 @@ def self_test() -> int:
                 "renamed Throwable subclass",
                 good_seeds,
                 good_mapping.replace(
-                    "com.jayvirbhai.pocode.setup.TopFailure -> com.jayvirbhai.pocode.setup.TopFailure:",
-                    "com.jayvirbhai.pocode.setup.TopFailure -> oo:",
+                    "com.pocode.setup.TopFailure -> com.pocode.setup.TopFailure:",
+                    "com.pocode.setup.TopFailure -> oo:",
                 ),
                 "TopFailure",
             ),
@@ -627,8 +627,8 @@ def self_test() -> int:
                 "stripped nested Throwable subclass",
                 good_seeds,
                 good_mapping.replace(
-                    "com.jayvirbhai.pocode.setup.Outer$NestedFailure -> com.jayvirbhai.pocode.setup.Outer$NestedFailure:",
-                    "com.jayvirbhai.pocode.setup.Outer$NestedFailure -> R8$$REMOVED$$CLASS$$1:",
+                    "com.pocode.setup.Outer$NestedFailure -> com.pocode.setup.Outer$NestedFailure:",
+                    "com.pocode.setup.Outer$NestedFailure -> R8$$REMOVED$$CLASS$$1:",
                 ),
                 "Outer$NestedFailure",
             ),

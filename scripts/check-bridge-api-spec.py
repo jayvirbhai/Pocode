@@ -102,7 +102,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BRIDGE = ROOT / "android/app/src/main/kotlin/com/jayvirbhai/pocode/bridge/AndroidBridge.kt"
+BRIDGE = ROOT / "android/app/src/main/kotlin/com/pocode/bridge/AndroidBridge.kt"
 SPEC = ROOT / "docs/05-API_SPEC.md"
 
 ANNOTATION = "@JavascriptInterface"

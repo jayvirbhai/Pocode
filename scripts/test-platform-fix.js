@@ -538,7 +538,7 @@ for (const [label, call, conditions] of [
     ['a directory', [path.join(REAL_DATA, 'files/home'), TOOL_ARGS, SPAWN_OPTIONS]],
     ['a FIFO, which a plain open waits on', [FIFO, TOOL_ARGS, SPAWN_OPTIONS]],
     ['an interpreter entry past 4096 bytes', [OVERSIZED, TOOL_ARGS, SPAWN_OPTIONS]],
-    ['a process that has the terminal interceptor', [ENGINE, TOOL_ARGS, SPAWN_OPTIONS], { preload: '/data/user/0/com.jayvirbhai.pocode/files/usr/lib/libtermux-exec.so' }],
+    ['a process that has the terminal interceptor', [ENGINE, TOOL_ARGS, SPAWN_OPTIONS], { preload: '/data/user/0/com.pocode/files/usr/lib/libtermux-exec.so' }],
     ['no data directory in the environment, from a directory that holds the engine', [ENGINE, TOOL_ARGS, SPAWN_OPTIONS], { dataDir: null, cwd: REAL_DATA }],
     ['an empty data directory in the environment, from a directory that holds the engine', [ENGINE, TOOL_ARGS, SPAWN_OPTIONS], { dataDir: '', cwd: REAL_DATA }],
 ]) {
@@ -1808,7 +1808,7 @@ for (const [label, how, call, want] of [
 // The token is the extension's own as a flag only for an engine older than 1.5.2, and then the call's own
 // environment carries the same value (ANTIGRAVITY_SERVER_CSRF_TOKEN, which it always sets); a current engine
 // gets the environment alone.
-const FOLDERS = ['--add-dir=/data/user/0/com.jayvirbhai.pocode/files/projects/a', '--add-dir=/data/user/0/com.jayvirbhai.pocode/files/projects/b c'];
+const FOLDERS = ['--add-dir=/data/user/0/com.pocode/files/projects/a', '--add-dir=/data/user/0/com.pocode/files/projects/b c'];
 const EXTENSION_ARGS = ['--hub', '--hub-port=41000', '--app_data_dir=antigravity', '--csrf_token=0123abcd', ...FOLDERS];
 const CURRENT_ENGINE_ARGS = ['--hub', '--hub-port=41000', '--app_data_dir=antigravity', ...FOLDERS];
 const withToken = (value) => ({ ...SPAWN_OPTIONS, env: { PATH: '/usr/bin', ANTIGRAVITY_SERVER_CSRF_TOKEN: value } });

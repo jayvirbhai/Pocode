@@ -116,7 +116,7 @@ abstract class BundleNoticesTask : DefaultTask() {
 
 // One list, read by the task registration and by NoticesTest, so the two cannot
 // name different documents. The names the app opens are kept beside it:
-// com.jayvirbhai.pocode.util.Notices lists the same six, and NoticesTest compares
+// com.pocode.util.Notices lists the same six, and NoticesTest compares
 // the lists, so a rename here fails the build rather than emptying the
 // dialog on a device.
 val noticeDocuments = listOf(
@@ -129,7 +129,7 @@ val noticeDocuments = listOf(
 )
 
 android {
-    namespace = "com.jayvirbhai.pocode"
+    namespace = "com.pocode"
     // Compile against the newest platform, which the androidx libraries this app
     // uses now require. Compile-time only: what the platform applies to a running
     // app is decided by targetSdk below, and that is deliberately not moved here.
@@ -166,7 +166,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.jayvirbhai.pocode"
+        applicationId = "com.pocode"
         minSdk = 29
         // Held at 36 on purpose, and lint's OldTargetApi is answered rather than
         // ignored. Targeting 37 blocks local network access by default, so a dev
