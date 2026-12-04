@@ -522,7 +522,7 @@ async function main() {
     // here from the sources that decide each part. Moving either directory then
     // fails here, where it would otherwise bring the warning back on every page
     // load with nothing to show for it.
-    const FILES = '/data/user/0/com.vscodroid/files';
+    const FILES = '/data/user/0/com.jayvirbhai.pocode/files';
     const environment = fs.readFileSync(ENVIRONMENT_KT, 'utf8');
     const filesSubdir = (fn) => {
         const found = new RegExp(
@@ -573,12 +573,12 @@ async function main() {
     const notes = folder('/storage/emulated/0/Documents/notes');
     const openedFolders = [
         notes,
-        folder('/storage/emulated/0/Android/data/com.vscodroid/files/projects/app'),
-        folder('/storage/1A2B-3C4D/Android/data/com.vscodroid/files/card'),
-        folder('/storage/self/primary/Android/data/com.vscodroid/files/self'),
-        folder('/storage/emulated/0/android/data/com.vscodroid/files/lower'),
-        folder('/data/user/0/com.vscodroid/files/saf-mirrors/8e440ff38c8e'),
-        folder('/data/user/0/com.vscodroid/files/home/projects/site'),
+        folder('/storage/emulated/0/Android/data/com.jayvirbhai.pocode/files/projects/app'),
+        folder('/storage/1A2B-3C4D/Android/data/com.jayvirbhai.pocode/files/card'),
+        folder('/storage/self/primary/Android/data/com.jayvirbhai.pocode/files/self'),
+        folder('/storage/emulated/0/android/data/com.jayvirbhai.pocode/files/lower'),
+        folder('/data/user/0/com.jayvirbhai.pocode/files/saf-mirrors/8e440ff38c8e'),
+        folder('/data/user/0/com.jayvirbhai.pocode/files/home/projects/site'),
         folder('/storagebox/drafts'),
         // Not volumes: the parents of the primary storage's own spellings.
         folder('/storage/emulated'),
@@ -593,7 +593,7 @@ async function main() {
     serverNote = JSON.stringify({ pid: 4242, port: 13337, runId: RUN_KEY, socketPath: `${FILES}/e-1c6a.sock` });
 
     // A page with no folder on shared storage, the usual case, reads nothing.
-    await pageLoad([folder('/data/user/0/com.vscodroid/files/home/projects/site')]);
+    await pageLoad([folder('/data/user/0/com.jayvirbhai.pocode/files/home/projects/site')]);
     assert.deepStrictEqual(
         [fileReads, warnings], [[], []],
         'a page load with no shared-storage folder read a file or warned: ' +
@@ -1626,7 +1626,7 @@ async function main() {
     const app = tab(`${COPY}/src/app.js`);
     await namedPageLoad({
         folders: onCopy,
-        tabs: [app, readme, tab('/data/user/0/com.vscodroid/files/home/projects/x.js'), { input: {}, isDirty: false }],
+        tabs: [app, readme, tab('/data/user/0/com.jayvirbhai.pocode/files/home/projects/x.js'), { input: {}, isDirty: false }],
         active: app,
         docs: [{ isDirty: false }],
     });

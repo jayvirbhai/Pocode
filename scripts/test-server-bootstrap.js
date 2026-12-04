@@ -588,7 +588,7 @@ async function processMonitorSurvivesTheBootstrap() {
         fs.writeFileSync(path.join(procDir, 'stat'), `${pid} (node) S 1 ${'0 '.repeat(9)}7 3\n`);
     };
 
-    const NODE = '/data/data/com.vscodroid/lib/arm64/libnode.so';
+    const NODE = '/data/data/com.jayvirbhai.pocode/lib/arm64/libnode.so';
     writeFakeProc(4001, [
         NODE, `--require=${dir}/process-monitor.js`,
         `${dir}/vscode-reh/out/server-main.js`, '--host', '127.0.0.1',
@@ -667,7 +667,7 @@ async function processMonitorSurvivesTheBootstrap() {
         await until(() => !alive(bootstrap.pid), 'the bootstrap to exit after SIGKILL');
         assert.ok(alive(childPid), 'the editor server did not survive bootstrap SIGKILL');
 
-        writeFakeProc(4002, ['/data/data/com.vscodroid/lib/arm64/libbash.so', '-l']);
+        writeFakeProc(4002, ['/data/data/com.jayvirbhai.pocode/lib/arm64/libbash.so', '-l']);
         let updated = null;
         await until(() => {
             try {
@@ -2219,11 +2219,11 @@ async function exitingBootstrapPreservesReplacementNote() {
         return { ...result, output: `${result.stdout || ''}${result.stderr || ''}` };
     };
 
-    const once = bootAs('com.vscodroid.debug');
+    const once = bootAs('com.jayvirbhai.pocode.debug');
     assert.strictEqual(once.status, 0, `a start with a callback page should boot cleanly:\n${once.output}`);
     const first = fs.readFileSync(pagePath, 'utf8');
     assert.ok(
-        first.includes("#Intent;scheme=vscodroid;package=com.vscodroid.debug;end'"),
+        first.includes("#Intent;scheme=vscodroid;package=com.jayvirbhai.pocode.debug;end'"),
         `the callback intent is not pinned to the package, so any app declaring the scheme is offered the sign-in:\n${first}`,
     );
     // The per-run secret this page used to carry is gone: /callback is answered
@@ -2233,7 +2233,7 @@ async function exitingBootstrapPreservesReplacementNote() {
     // but the package.
     assert.ok(!/nonce/i.test(first), `the callback page carries a secret again:\n${first}`);
 
-    const twice = bootAs('com.vscodroid.debug');
+    const twice = bootAs('com.jayvirbhai.pocode.debug');
     assert.strictEqual(twice.status, 0, `a second start should boot cleanly:\n${twice.output}`);
     const second = fs.readFileSync(pagePath, 'utf8');
     assert.strictEqual((second.match(/package=/g) || []).length, 1, `a second start stacked the package:\n${second}`);
