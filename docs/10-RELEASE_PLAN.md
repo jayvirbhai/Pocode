@@ -477,7 +477,7 @@ with no section naming the version a user installed.
    c. After each half, this prints nothing, and `adb logcat -d -b crash` holds
       no com.pocode entry:
       uid=$(adb shell pm list packages -U com.pocode |
-        sed -n 's/^package:com\.vscodroid uid://p')
+        sed -n 's/^package:com\.pocode uid://p')
       adb logcat -d --uid="$uid" | grep -v FeatureFlagsImplExport | grep -E \
         -e 'FATAL EXCEPTION|(Launch|Resume)-time refresh of' \
         -e 'NoClassDefFoundError|ClassNotFoundException|AbstractMethodError' \
