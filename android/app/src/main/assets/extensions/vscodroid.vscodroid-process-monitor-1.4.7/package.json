@@ -23,7 +23,7 @@
       }
     ],
     "configuration": {
-      "title": "VSCodroid",
+      "title": "Pocode",
       "properties": {
         "vscodroid.server.heapCeilingMb": {
           "type": [
