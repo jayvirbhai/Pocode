@@ -72,7 +72,7 @@ class ExtensionCallbackTest {
     fun `the scheme and host are matched case-insensitively while rejecting whitespace`() {
         assertTrue(isExtensionCallback("Pocode", "callback"))
         assertTrue(isExtensionCallback("pocode", "Callback"))
-        assertTrue(isExtensionCallback("VSCODROID", "CALLBACK"))
+        assertTrue(isExtensionCallback("POCODE", "CALLBACK"))
         assertFalse(isExtensionCallback("pocode ", "callback"))
         assertFalse(isExtensionCallback("pocode", " callback"))
     }
