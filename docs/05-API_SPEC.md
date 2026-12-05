@@ -73,7 +73,7 @@ the caller's origin, so a bridge method has nothing to compare.
 `product.json` carries no `webEndpointUrlTemplate`, so the workbench starts the web
 extension host in a same-origin iframe and logs a warning saying so. The BroadcastChannel
 relay of §2.4 is scoped by origin, so every installed Open VSX web extension shares that
-one channel, and the relay reads the token out of `window.__vscodroid` on the same origin,
+one channel, and the relay reads the token out of `window.__pocode` on the same origin,
 which anything posting to the channel can read too. The token therefore bounds the page
 against other origins, not one caller on the page against another; the relay's KDoc in
 `MainActivity.injectBridgeRelay` works that consequence through command by command, and it
@@ -82,7 +82,7 @@ is why `listSshKeys` no longer answers with a key's comment and why a forced
 
 1. **Per-session token**: `SecurityManager` generates 32 random bytes at construction
    (`SecurityManager.generateToken`, in `bridge/`, not a `security/` package).
-   `MainActivity.injectBridgeToken()` writes it to `window.__vscodroid.authToken`
+   `MainActivity.injectBridgeToken()` writes it to `window.__pocode.authToken`
    after the page loads.
 2. **Every method, not a chosen subset**: all `@JavascriptInterface` methods take the
    token and validate it before doing anything, returning without acting on refusal
@@ -99,7 +99,7 @@ is why `listSshKeys` no longer answers with a key's comment and why a forced
    `removeToolchain(name, authToken)` and `cancelToolchainInstall(name, authToken)`.
    Read the signature before calling; the position is not a convention you can rely on.
 3. **No URL filtering beyond one address.** `openExternalUrl()` refuses this app's
-   own `vscodroid://callback` before arming anything (§2.4) and hands every other
+   own `pocode://callback` before arming anything (§2.4) and hands every other
    URL to the platform: any scheme, any host, including one that is wrong. This is
    a development tool, and a developer opening `http://192.168.1.5:3000`, a custom
    scheme, or a typo is doing something ordinary; the app is not the right place to
@@ -119,7 +119,7 @@ These methods are called from Kotlin via `evaluateJavascript()`:
 
 #### Key Injection
 
-There is no `window.__vscodroid.injectKey`, and this block described one until it
+There is no `window.__pocode.injectKey`, and this block described one until it
 was checked. The page is not asked to inject anything: `KeyInjector.injectKey` is
 Kotlin, and it delivers the press itself, by one of three routes.
 
@@ -165,15 +165,15 @@ is defined inside the same script, not on the page.
 
 ```typescript
 // Fired from MainActivity.onTrimMemory
-window.__vscodroid.onLowMemory(level: number); // Android trim-memory level
+window.__pocode.onLowMemory(level: number); // Android trim-memory level
 ```
 
 It is one of three hooks Kotlin calls on the page, and each consumer is one
 `MainActivity` injects rather than one the workbench provides; this one comes from
 `injectMemoryPressureHandler`. The other two are
-`window.__vscodroidBridgeReply(id, ok, payload)`, defined by `injectBridgeRelay` and
+`window.__pocodeBridgeReply(id, ok, payload)`, defined by `injectBridgeRelay` and
 called by `answerBridgeCommand` to post a late answer against its `replyId` (§2.4),
-and `window.__vscodroidDownload.send` and `.release`, defined by
+and `window.__pocodeDownload.send` and `.release`, defined by
 `injectDownloadCapture` and called from `DownloadHost.requestBytes` and
 `releaseBytes` to ask the page for a download's bytes or to have it let go of one
 (Saving a Download).
@@ -202,7 +202,7 @@ reversed and a truthiness test reads backwards in the other direction. Empty is 
 for five methods either: `getDeviceInfo` refuses with `"{}"`, and
 `getRecentFolders`, `listSshKeys`, `getAvailableToolchains` and `getInstalledToolchains`
 with `"[]"`, and both are non-empty strings, so truthy until parsed. Read the token from
-`window.__vscodroid.authToken`, which MainActivity sets once the bridge is installed.
+`window.__pocode.authToken`, which MainActivity sets once the bridge is installed.
 `BridgeTokenUniformityTest` enumerates the methods by reflection and fails if one is
 added without the check, so this holds for the class rather than for the list below.
 
@@ -321,7 +321,7 @@ fun openExternalUrl(url: String, authToken: String): String  // note: token LAST
 // which the relay forwards to the user unchanged. Three reasons exist: the
 // session token was stale, no installed app took the intent, or Android refused
 // the launch outright, which is what a `file://` URL gets. One destination is
-// judged before anything else happens: this app's own `vscodroid://callback`
+// judged before anything else happens: this app's own `pocode://callback`
 // (`isExtensionCallback`) is refused, with the third sentence naming its
 // scheme, and refused before any request id is armed. Its VIEW filter is
 // exported, so launching it would deliver a sign-in payload of the caller's
@@ -532,7 +532,7 @@ fun getDeviceInfo(authToken: String): String
 //   "android": 36,
 //   "api": 36,
 //   "manufacturer": "Google",
-//   "vscodroid_version": "1.6.0",
+//   "pocode_version": "1.6.0",
 //   "screen_width": 1080,
 //   "screen_height": 2400,
 //   "screen_density": 2.625,
@@ -555,7 +555,7 @@ fun getThemeMode(authToken: String): String
 
 #### Page Colour
 
-One more object reaches the page outside `AndroidBridge`: `vscodroidPageColor`, which
+One more object reaches the page outside `AndroidBridge`: `pocodePageColor`, which
 `addPageColorListener` in `PocodeWebView.kt` adds with
 `WebViewCompat.addWebMessageListener` before the first load, for every origin. The page
 script `server.js` adds to the workbench page (`INITIAL_THEME_MARKER`) posts it the colour
@@ -587,15 +587,15 @@ sequenceDiagram
   K->>C: CustomTabsIntent.launchUrl (https to a non-loopback host, a plain VIEW intent otherwise)
   C->>P: user login + consent
   P-->>C: redirect to the workbench callback page
-  C-->>K: VIEW intent, vscodroid://callback?data=ENCODED_JSON
+  C-->>K: VIEW intent, pocode://callback?data=ENCODED_JSON
   K->>K: gate: size, workbenchLoaded, armedAt(id), callbackSecretMatches(...), authCallbackIsExpected(...)
   K-->>W: evaluateJavascript, writes vscode-web.url-callbacks[id]
 ```
 
-The scheme is `vscodroid://callback`, not `vscodroid://oauth/<provider>`, and the
+The scheme is `pocode://callback`, not `pocode://oauth/<provider>`, and the
 payload is a single `data` parameter carrying the workbench's own JSON. Kotlin
 reads two things out of it: the request `id` (`callbackRequestId`) and the
-`vscodroid-nonce` parameter of `uri.query` (`callbackNonce`), which
+`pocode-nonce` parameter of `uri.query` (`callbackNonce`), which
 `callbackUriJson` removes before the address is relayed, because that secret is
 between this app and the browser and is not the extension's. No provider, code or
 state is parsed on the Kotlin side.
@@ -604,7 +604,7 @@ The exported `BROWSABLE` intent filter can be invoked by any app or web page. Th
 
 Patch 0019 registers each real callback id and minted nonce through `registerAuthCallback` before returning its URI. The native registry accepts canonical positive ids, exactly 32 lowercase hexadecimal nonce and document-id characters, the current document generation and a valid bridge token. Repeating the same registration is harmless; a conflicting nonce or document identity is refused. The method is not exposed through the extension command relay.
 
-Requests created before token injection remain in a private provider queue. Native token injection sets the document generation and dispatches `vscodroid-bridge-ready`; the provider synchronously flushes its own queued identities. Native readiness is accepted only after the JavaScript completion marker confirms that generation and successful registration. A page that answered with a failed registration keeps its editor scripts (key row, touch fixes, relay, clipboard and download capture) but is not marked ready, so it receives no sign-in return; a page that did not answer for the document gets no scripts at all. The source document must be the owned top-level HTTP workbench at the configured loopback port and root path. Completion from a replaced WebView or document is ignored.
+Requests created before token injection remain in a private provider queue. Native token injection sets the document generation and dispatches `pocode-bridge-ready`; the provider synchronously flushes its own queued identities. Native readiness is accepted only after the JavaScript completion marker confirms that generation and successful registration. A page that answered with a failed registration keeps its editor scripts (key row, touch fixes, relay, clipboard and download capture) but is not marked ready, so it receives no sign-in return; a page that did not answer for the document gets no scripts at all. The source document must be the owned top-level HTTP workbench at the configured loopback port and root path. Completion from a replaced WebView or document is ignored.
 
 A main-frame auth navigation before readiness waits in a queue of at most 32 URLs with one fixed 30-second deadline. Successful bootstrap drains only matching registered requests. Failed bootstrap, timeout, page failure or replacement clears the queue without opening a browser. Subframes cannot enqueue auth launches. Ordinary external links keep their existing behavior.
 
@@ -961,7 +961,7 @@ liveness check; HTTP success alone does not establish readiness.
 
 Before publishing the private connection token, `probeReadiness()` also requires
 the current spawn's listening announcement and a fresh response from
-`/vscodroid-server-proof/<challenge>`. The response must be the HMAC-SHA256 of the
+`/pocode-server-proof/<challenge>`. The response must be the HMAC-SHA256 of the
 challenge under that run's private identity. An adopted server additionally needs
 a matching packaged commit and a current process-ownership record. The readiness
 epoch must remain current through the probes and token read, so a concurrent stop
@@ -1050,7 +1050,7 @@ Two things a reader editing this needs, both of which the old rendering hid:
 ```
 Install:
   1. Download .vsix from Open VSX
-  2. Extract to ~/.vscodroid/extensions/{publisher}.{name}-{version}/
+  2. Extract to ~/.pocode/extensions/{publisher}.{name}-{version}/
   3. Read package.json for activation events
   4. Register with Extension Host
 
@@ -1077,7 +1077,7 @@ part of the server build, not of `assets/extensions/`, and nothing in this repos
 lists them; count them with
 `ls android/app/src/main/assets/vscode-reh/extensions/`.
 
-**2. `assets/extensions/`**: nine directories, extracted to `~/.vscodroid/extensions/`
+**2. `assets/extensions/`**: nine directories, extracted to `~/.pocode/extensions/`
 during setup:
 
 ```mermaid
@@ -1088,23 +1088,23 @@ flowchart TD
   T --> T3["ms-python.python"]
   T --> T4["dbaeumer.vscode-eslint"]
   T --> T5["bradlc.vscode-tailwindcss"]
-  O --> O1["vscodroid.vscodroid-saf-bridge (the 14 Pocode: commands)"]
-  O --> O2["vscodroid.vscodroid-welcome (Get Started walkthrough)"]
-  O --> O3["vscodroid.vscodroid-process-monitor"]
-  O --> O4["vscodroid.vscodroid-serve-network (LAN address of a dev server on this device)"]
-  O --> O5["vscodroid.vscodroid-editor-menus (Select All in the editor context menu, no code)"]
+  O --> O1["pocode.pocode-saf-bridge (the 14 Pocode: commands)"]
+  O --> O2["pocode.pocode-welcome (Get Started walkthrough)"]
+  O --> O3["pocode.pocode-process-monitor"]
+  O --> O4["pocode.pocode-serve-network (LAN address of a dev server on this device)"]
+  O --> O5["pocode.pocode-editor-menus (Select All in the editor context menu, no code)"]
 ```
 
 ⚠️ **`git ls-files` answers a different question than `ls` here, and the gap is
 deliberate.** `.gitignore` ignores `assets/extensions/*` and un-ignores only
-`vscodroid.vscodroid-*/`, because this project's own extensions are source and the rest
+`pocode.pocode-*/`, because this project's own extensions are source and the rest
 are downloads. So a worktree shows **five** directories and a built tree shows **nine**:
 the four Open VSX ones are fetched by `scripts/download-extensions.sh`, whose
 `EXTENSIONS` array is the tracked, authoritative list of what a build pulls. Read that
-array plus the five `vscodroid.*` directories; do not enumerate this set from git.
+array plus the five `pocode.*` directories; do not enumerate this set from git.
 
 The version is part of each directory name, and that is load-bearing, though not
-because of extraction. `bundledDirsToExtract` re-unpacks every `vscodroid.*` directory
+because of extraction. `bundledDirsToExtract` re-unpacks every `pocode.*` directory
 on each setup run, so edited code does reach an existing install; a fetched one is
 unpacked only when its directory is absent or was left half-finished, and not when the
 user removed it or the default profile already lists a gallery install or a newer copy of
@@ -1163,10 +1163,10 @@ interface Toolchain {
 
 ### 6.2 Package Manager CLI API
 
-> ⚠️ **Proposed. This CLI does not exist.** There is no `vscodroid` executable and no
+> ⚠️ **Proposed. This CLI does not exist.** There is no `pocode` executable and no
 > package-manager script: `assets/usr/` contains `lib` and `share` and **no `bin`
 > directory at all**, and nothing in `jniLibs/arm64-v8a/` is named for it. Every
-> occurrence of `vscodroid pkg` in this repository is in a document.
+> occurrence of `pocode pkg` in this repository is in a document.
 >
 > Checked against a built tree rather than a worktree, with a control: `libnode.so`
 > resolves on the same path, so the absence below is a real absence and not a missing
@@ -1174,7 +1174,7 @@ interface Toolchain {
 > arrive through `ToolchainManager`, not through this.
 
 ```bash
-vscodroid pkg <command> [args]
+pocode pkg <command> [args]
 
 Commands:
   search <query>    Search packages (queries Termux repo index)
@@ -1213,7 +1213,7 @@ Exit codes:
 > single crash is still recovered from silently. Repeated ones are not: three inside sixty
 > seconds (`CRASH_LOOP_WINDOW_MS`, `CRASH_LOOP_CRASHES`) are recovered as before, and a
 > fourth rebuilds the view without reloading the editor and puts up a page saying so, whose
-> only control (`vscodroid://reload-editor`) loads the editor again and clears the record.
+> only control (`pocode://reload-editor`) loads the editor again and clears the record.
 > The server is untouched throughout, which is why that control is not the retry the
 > server-gave-up page carries.
 >

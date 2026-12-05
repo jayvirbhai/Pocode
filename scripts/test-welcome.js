@@ -27,7 +27,7 @@ const path = require('path');
 const Module = require('module');
 const { newestExtensionDir } = require('./lib/bundled-extension');
 
-const EXTENSION_DIR = newestExtensionDir('vscodroid.vscodroid-welcome-');
+const EXTENSION_DIR = newestExtensionDir('pocode.pocode-welcome-');
 const EXTENSION = path.join(EXTENSION_DIR, 'extension.js');
 const MANIFEST = JSON.parse(
     fs.readFileSync(path.join(EXTENSION_DIR, 'package.json'), 'utf8'),
@@ -36,8 +36,8 @@ const MANIFEST = JSON.parse(
 // The user's key and the device fact the extension falls back to. Named once
 // because the stub, the cases and the manifest check all have to spell them the
 // same way, and a typo in any one of them reads as a feature that is off.
-const AUTO_HIDE = 'vscodroid.layout.autoHideSideBar';
-const COMPACT = 'vscodroid.layout.compactScreen';
+const AUTO_HIDE = 'pocode.layout.autoHideSideBar';
+const COMPACT = 'pocode.layout.compactScreen';
 
 // The extension waits this long before opening the walkthrough, so nothing can
 // be asserted until it has elapsed. Read from the file rather than written out
@@ -46,7 +46,7 @@ const COMPACT = 'vscodroid.layout.compactScreen';
 const DELAY_MS = Number(/\}, (\d+)\);/.exec(fs.readFileSync(EXTENSION, 'utf8'))[1]);
 assert.ok(DELAY_MS > 0, 'the walkthrough delay was not found in the extension');
 
-const MARKER = '.vscodroid_welcome_shown';
+const MARKER = '.pocode_welcome_shown';
 
 // The extension requires 'vscode', which exists only inside the workbench.
 // Resolved to a stub instead, the way scripts/test-process-monitor-extension.js
@@ -163,7 +163,7 @@ async function activate(home, commandFor, {
     extension.deactivate();
     return {
         marker: fs.existsSync(path.join(home, MARKER)),
-        aligned: workspaceState.get('vscodroid.secondarySideBar.aligned') === true,
+        aligned: workspaceState.get('pocode.secondarySideBar.aligned') === true,
         ran: ran.slice(),
         listened,
         onOpen: afterOpen,
@@ -192,7 +192,7 @@ const rejects = () => Promise.reject(new Error('no such command'));
 const resolves = () => Promise.resolve();
 
 async function main() {
-    const base = fs.mkdtempSync(path.join(os.tmpdir(), 'vscodroid-welcome-'));
+    const base = fs.mkdtempSync(path.join(os.tmpdir(), 'pocode-welcome-'));
     try {
         const broken = await activate(fs.mkdtempSync(path.join(base, 'broken-')), rejects);
         assert.ok(
@@ -479,8 +479,8 @@ async function main() {
         // back to the workbench instead of swallowing it. Both halves are
         // asserted, because a `.catch(() => {})` satisfies the second alone.
         await activate(fs.mkdtempSync(path.join(base, 'palette-')), rejects);
-        const open = registered.get('vscodroid.welcome.open');
-        assert.ok(open, 'the extension no longer registers vscodroid.welcome.open');
+        const open = registered.get('pocode.welcome.open');
+        assert.ok(open, 'the extension no longer registers pocode.welcome.open');
         await assert.rejects(
             async () => open(),
             'the palette command swallowed the failure of the walkthrough it exists to open, so ' +

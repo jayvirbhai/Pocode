@@ -140,7 +140,7 @@ class EditorOriginOwnershipTest {
         val uri = mockk<Uri>(relaxed = true)
         every { uri.host } returns "127.0.0.1"
         every { uri.port } returns server.localPort
-        every { uri.path } returns "/_vscodroid/secret-key"
+        every { uri.path } returns "/_pocode/secret-key"
         val request = mockk<WebResourceRequest>(relaxed = true)
         every { request.url } returns uri
         every { request.method } returns "POST"
@@ -183,7 +183,7 @@ class EditorOriginOwnershipTest {
         val uri = mockk<Uri>(relaxed = true)
         every { uri.host } returns "127.0.0.1"
         every { uri.port } returns port
-        every { uri.path } returns "/_vscodroid/secret-key"
+        every { uri.path } returns "/_pocode/secret-key"
         val request = mockk<WebResourceRequest>(relaxed = true)
         every { request.url } returns uri
         every { request.method } returns "POST"

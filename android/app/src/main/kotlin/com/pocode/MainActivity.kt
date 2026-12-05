@@ -132,7 +132,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
             // A keyboard the person put away is not one to answer yes for: the hold of the editor answer ends with it.
             endTextEditorHold()
             webView?.evaluateJavascript(
-                "if (window.__vscodroidKeyboardDismissed) window.__vscodroidKeyboardDismissed();",
+                "if (window.__pocodeKeyboardDismissed) window.__pocodeKeyboardDismissed();",
                 null,
             )
         },
@@ -140,7 +140,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         onExplicitDismissed = { ageMs ->
             endTextEditorHold()
             val gestureAtMs = System.currentTimeMillis() - ageMs
-            webView?.evaluateJavascript("window.__vscodroidKeyboardDismissed && window.__vscodroidKeyboardDismissed(true, $gestureAtMs);", null)
+            webView?.evaluateJavascript("window.__pocodeKeyboardDismissed && window.__pocodeKeyboardDismissed(true, $gestureAtMs);", null)
         },
     )
 
@@ -688,8 +688,8 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
             // user was left with an empty file wearing the name they chose and
             // no message either way.
             val script = "(function() {" +
-                "  if (!window.__vscodroidDownload) return false;" +
-                "  return window.__vscodroidDownload.send(" +
+                "  if (!window.__pocodeDownload) return false;" +
+                "  return window.__pocodeDownload.send(" +
                 "${JSONObject.quote(url)}, ${JSONObject.quote(requestId)});" +
                 "})()"
             webView?.evaluateJavascript(script) { answer ->
@@ -708,7 +708,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
          */
         override fun releaseBytes(url: String) {
             val script = "(function() {" +
-                "  var d = window.__vscodroidDownload;" +
+                "  var d = window.__pocodeDownload;" +
                 "  if (d) d.release(${JSONObject.quote(url)});" +
                 "})()"
             runOnUiThread { webView?.evaluateJavascript(script, null) }
@@ -1150,7 +1150,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      * callback opens in the browser while the workbench runs in this WebView, and
      * Android is free to kill an app whose screen the browser has taken; a phone
      * under memory pressure signing into an extension is a routine way to get
-     * there. The returning `vscodroid://callback` then builds a *new*
+     * there. The returning `pocode://callback` then builds a *new*
      * `MainActivity`, whose `onCreate` never looked at `intent.data`;
      * `SplashActivity.launchMain()` even forwards the data along, and it was
      * dropped on arrival.
@@ -1542,8 +1542,8 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
             targetView.evaluateJavascript(
                 """
                 (function() {
-                    if (typeof window.__vscodroidFinishCompositionOnTurn !== 'function') return false;
-                    return window.__vscodroidFinishCompositionOnTurn($start);
+                    if (typeof window.__pocodeFinishCompositionOnTurn !== 'function') return false;
+                    return window.__pocodeFinishCompositionOnTurn($start);
                 })();
                 """.trimIndent(),
             ) { editable ->
@@ -1591,7 +1591,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         if (pressure == PRESSURE_NONE) return
         Logger.w(tag, "Memory pressure: $pressure (trim level $level)")
         webView?.evaluateJavascript(
-            "window.__vscodroid?.onLowMemory?.($level)", null
+            "window.__pocode?.onLowMemory?.($level)", null
         )
     }
 
@@ -1615,7 +1615,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      * of the name would be evaluated as script in our own page's realm.
      */
     private fun answerBridgeCommand(id: String, ok: Boolean, payload: String) {
-        val script = "if (window.__vscodroidBridgeReply) window.__vscodroidBridgeReply(" +
+        val script = "if (window.__pocodeBridgeReply) window.__pocodeBridgeReply(" +
             "${JSONObject.quote(id)}, $ok, ${JSONObject.quote(payload)})"
         webView?.evaluateJavascript(script, null)
     }
@@ -2068,7 +2068,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         // is up, which is the one state where moving focus resizes the window.
         // The keyboard guard holds the keyboard down again once it has gone.
         extraKeyRow?.onImeVisibilityChanged = { visible ->
-            webView?.evaluateJavascript("window.__vscodroidImeVisible = $visible;", null)
+            webView?.evaluateJavascript("window.__pocodeImeVisible = $visible;", null)
             if (visible) keyboardDismissal.shown()
             if (!visible) keyboardDismissal.hidden()
         }
@@ -3718,7 +3718,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      * VS Code's callback.html writes auth tokens to localStorage, but on Android
      * the callback opens in Chrome while the workbench runs in WebView: separate
      * localStorage domains. This method receives the token data via deep link
-     * (vscodroid://callback?data=ENCODED_JSON) and injects it into the WebView's
+     * (pocode://callback?data=ENCODED_JSON) and injects it into the WebView's
      * localStorage so the workbench can pick it up.
      *
      * The payload is read once, here, and what goes into the page is the result
@@ -3772,9 +3772,9 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
             targetView.evaluateJavascript("""
             (function() {
                 try {
-                    if (window.__vscodroidCallbackDocumentId !== $quotedDocumentId) return false;
+                    if (window.__pocodeCallbackDocumentId !== $quotedDocumentId) return false;
                     if (window !== window.top || location.origin !== $origin || location.pathname !== '/' ||
-                        (window.__vscodroid || {}).pageGeneration !== $generation) return false;
+                        (window.__pocode || {}).pageGeneration !== $generation) return false;
                     var key = $key;
                     var value = $value;
                     localStorage.setItem(key, value);
@@ -3822,7 +3822,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         private const val APP_NAVIGATION_WINDOW_MS = 10_000L
 
         /** The preferences file `PortFinder` and `SplashActivity` already use. */
-        private const val WORKSPACE_PREFS = "vscodroid"
+        private const val WORKSPACE_PREFS = "pocode"
 
         /** The workspace to reopen when there is no page left to read one from. */
         private const val KEY_LAST_FOLDER = "last_workspace_folder"
@@ -3857,7 +3857,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
          * about it, an older build reading a preferences file this one wrote
          * included, filters it out through the `exists` it already applies.
          */
-        private const val NO_FOLDER = "vscodroid:closed"
+        private const val NO_FOLDER = "pocode:closed"
 
         /**
          * The control on the renderer-crash page, recognised by [bootstrapClient].
@@ -3868,7 +3868,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
          * is up: [recreateWebView] clears `bridgeInitialized` and the refusal path
          * never reaches `loadVSCode`, so the real client is not installed.
          */
-        private const val RELOAD_URL = "vscodroid://reload-editor"
+        private const val RELOAD_URL = "pocode://reload-editor"
 
         /**
          * How much of `server.log` the server-gave-up page shows.

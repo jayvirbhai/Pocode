@@ -118,7 +118,7 @@ class PackReleaseOutcomeTest {
         every { context.packageManager } returns packageManager
         every { context.packageName } returns "com.pocode"
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
         clearPackClaims()
     }
 
@@ -153,7 +153,7 @@ class PackReleaseOutcomeTest {
 
     /** Records [names] as installed, which is what `getInstalledToolchains` reads. */
     private fun recordInstalled(vararg names: String) {
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             names.joinToString(",", "[", "]") { """{"name":"$it","version":"1"}""" }
         )
     }
@@ -198,7 +198,7 @@ class PackReleaseOutcomeTest {
     /** Refuse the real atomic writer's temporary-file open for the install record. */
     private fun blockTheRecordWrite() {
         mockkStatic(Files::class)
-        blockAtomicWritesTo(File(filesDir, "home/.vscodroid/toolchains.json"))
+        blockAtomicWritesTo(File(filesDir, "home/.pocode/toolchains.json"))
     }
 
     /**
@@ -371,7 +371,7 @@ class PackReleaseOutcomeTest {
             "the removal was refused while Play deleted its pack copy",
         )
         assertFalse(
-            File(filesDir, "home/.vscodroid/toolchains.json").readText().contains("\"java\""),
+            File(filesDir, "home/.pocode/toolchains.json").readText().contains("\"java\""),
             "the record still names the toolchain",
         )
     }
@@ -398,7 +398,7 @@ class PackReleaseOutcomeTest {
 
             assertTrue(answered.await(10, TimeUnit.SECONDS), "the declined removal said nothing")
             assertEquals(listOf(AssetPackStatus.UNKNOWN), reported)
-            assertTrue(File(filesDir, "home/.vscodroid/toolchains.json").readText().contains("\"java\""))
+            assertTrue(File(filesDir, "home/.pocode/toolchains.json").readText().contains("\"java\""))
         } finally {
             installsInFlight.remove("toolchain_java")
         }

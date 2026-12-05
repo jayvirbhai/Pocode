@@ -402,7 +402,7 @@ class FirstRunEditorDefaultsTest {
         val updated = settingsWithLayoutDefaults(existing, compactScreen = true)
 
         assertTrue(
-            updated != null && updated.contains(""""vscodroid.layout.compactScreen": true"""),
+            updated != null && updated.contains(""""pocode.layout.compactScreen": true"""),
             "the welcome extension has nothing to read, so the side bar stays open over " +
                 "the file the user just opened:\n$updated",
         )
@@ -413,7 +413,7 @@ class FirstRunEditorDefaultsTest {
         val updated = settingsWithLayoutDefaults("{}", compactScreen = false)
 
         assertTrue(
-            updated != null && updated.contains(""""vscodroid.layout.compactScreen": false"""),
+            updated != null && updated.contains(""""pocode.layout.compactScreen": false"""),
             "a tablet was given the phone's answer, so its file tree closes on every file " +
                 "it opens, on a screen with room for both:\n$updated",
         )
@@ -423,14 +423,14 @@ class FirstRunEditorDefaultsTest {
     fun `a stale device fact is corrected, not left`() {
         val stale = """
             {
-                "vscodroid.layout.compactScreen": true
+                "pocode.layout.compactScreen": true
             }
         """.trimIndent()
 
         val updated = settingsWithLayoutDefaults(stale, compactScreen = false)
 
         assertTrue(
-            updated != null && updated.contains(""""vscodroid.layout.compactScreen": false"""),
+            updated != null && updated.contains(""""pocode.layout.compactScreen": false"""),
             "the file still describes a phone on a device that is not one. This is the " +
                 "one key here that is not the user's, so leaving it as found is the " +
                 "wrong kindness:\n$updated",
@@ -441,8 +441,8 @@ class FirstRunEditorDefaultsTest {
     fun `a user's own answer is never written here`() {
         val chosen = """
             {
-                "vscodroid.layout.compactScreen": true,
-                "vscodroid.layout.autoHideSideBar": false
+                "pocode.layout.compactScreen": true,
+                "pocode.layout.autoHideSideBar": false
             }
         """.trimIndent()
 
@@ -474,7 +474,7 @@ class FirstRunEditorDefaultsTest {
     @Test
     fun `the bundled welcome extension corrects the stored layout`() {
         val welcome = File("src/main/assets/extensions")
-            .listFiles { f -> f.isDirectory && f.name.startsWith("vscodroid.vscodroid-welcome-") }
+            .listFiles { f -> f.isDirectory && f.name.startsWith("pocode.pocode-welcome-") }
             ?.singleOrNull()
         check(welcome != null) {
             "no single bundled welcome extension under src/main/assets/extensions; this test " +
@@ -525,12 +525,12 @@ class FirstRunEditorDefaultsTest {
         // own settings file; and an extension that reads only one of them either
         // ignores the user or ignores the screen.
         assertTrue(
-            source.contains("'vscodroid.layout.autoHideSideBar'"),
+            source.contains("'pocode.layout.autoHideSideBar'"),
             "the extension no longer reads the user's own key, so a preference set in " +
                 "Settings decides nothing and the screen decides everything",
         )
         assertTrue(
-            source.contains("'vscodroid.layout.compactScreen'"),
+            source.contains("'pocode.layout.compactScreen'"),
             "the extension no longer reads the device fact, so a phone with no " +
                 "preference set keeps the side bar open over every file it opens",
         )
@@ -610,12 +610,12 @@ class FirstRunEditorDefaultsTest {
         "editor.fontSize",
         "diffEditor.wordWrap",
         "terminal.integrated.shellIntegration.enabled",
-        "vscodroid.layout.autoHideSideBar",
+        "pocode.layout.autoHideSideBar",
     )
 
     private fun welcomeManifest(): String {
         val welcome = File("src/main/assets/extensions")
-            .listFiles { f -> f.isDirectory && f.name.startsWith("vscodroid.vscodroid-welcome-") }
+            .listFiles { f -> f.isDirectory && f.name.startsWith("pocode.pocode-welcome-") }
             ?.singleOrNull()
         check(welcome != null) {
             "no single bundled welcome extension under src/main/assets/extensions; this " +

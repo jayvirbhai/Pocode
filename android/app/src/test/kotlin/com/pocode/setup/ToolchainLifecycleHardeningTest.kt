@@ -73,8 +73,8 @@ class ToolchainLifecycleHardeningTest {
     private val reports: MutableList<Pair<Int, ToolchainFailure?>> =
         Collections.synchronizedList(mutableListOf())
     private val removalCompletions = Collections.synchronizedList(mutableListOf<() -> Unit>())
-    private val stateFile get() = File(filesDir, "home/.vscodroid/toolchains.json")
-    private val envFile get() = File(filesDir, "home/.vscodroid/toolchain-env.sh")
+    private val stateFile get() = File(filesDir, "home/.pocode/toolchains.json")
+    private val envFile get() = File(filesDir, "home/.pocode/toolchain-env.sh")
 
     private var savedPublicKeySpki: ByteArray? = null
     private var savedRequireSigned: Boolean = false
@@ -252,10 +252,10 @@ class ToolchainLifecycleHardeningTest {
         Files.exists(File(filesDir, rel).toPath(), LinkOption.NOFOLLOW_LINKS)
 
     private fun installMarkerFile(pack: String) =
-        File(filesDir, "home/.vscodroid/toolchain-installing/$pack.json")
+        File(filesDir, "home/.pocode/toolchain-installing/$pack.json")
 
     private fun releaseMarkerFile(pack: String) =
-        File(filesDir, "home/.vscodroid/toolchain-uninstalled/$pack")
+        File(filesDir, "home/.pocode/toolchain-uninstalled/$pack")
 
     private fun ioExecutorOf(m: ToolchainManager): ExecutorService =
         ToolchainManager::class.java.getDeclaredField("ioExecutor")
@@ -1214,7 +1214,7 @@ class ToolchainLifecycleHardeningTest {
             assertNull(markerMethod.invoke(checker, badPack), "packReleaseMarker accepted '$badPack'")
         }
         markMethod.invoke(checker, "../escape")
-        assertFalse(File(filesDir, "home/.vscodroid/escape").exists(), "invalid pack name wrote outside marker dir")
+        assertFalse(File(filesDir, "home/.pocode/escape").exists(), "invalid pack name wrote outside marker dir")
     }
 
     @Test

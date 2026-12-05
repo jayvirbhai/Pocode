@@ -187,7 +187,7 @@ internal fun plainTextPageScript(): String =
     """.trimIndent()
 
 /** The object the workbench page posts its background colour to; see [addPageColorListener]. */
-internal const val PAGE_COLOR_OBJECT = "vscodroidPageColor"
+internal const val PAGE_COLOR_OBJECT = "pocodePageColor"
 
 /**
  * Hands each colour the workbench page paints itself with to [onColor], after
@@ -250,7 +250,7 @@ internal fun pageColorFromMessage(
  * The preferences file MainActivity, SplashActivity, PortFinder, NodeService and
  * ProcessManager share.
  */
-private const val PAGE_COLOR_PREFS = "vscodroid"
+private const val PAGE_COLOR_PREFS = "pocode"
 
 private const val KEY_PAGE_COLOR = "page_color"
 

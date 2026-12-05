@@ -20,10 +20,10 @@ import java.net.URL
  */
 object ServerReadyHelper {
 
-    // FirstRunSetup uses "vscodroid_setup" for setup_version
-    private const val SETUP_PREFS = "vscodroid_setup"
-    // SplashActivity uses "vscodroid" for toolchain_picker_shown
-    private const val APP_PREFS = "vscodroid"
+    // FirstRunSetup uses "pocode_setup" for setup_version
+    private const val SETUP_PREFS = "pocode_setup"
+    // SplashActivity uses "pocode" for toolchain_picker_shown
+    private const val APP_PREFS = "pocode"
     private const val KEY_SETUP_VERSION = "setup_version"
 
     /**
@@ -48,9 +48,9 @@ object ServerReadyHelper {
      * first-run setup already done and jumps straight to [com.pocode.MainActivity].
      *
      * Writes to both prefs files to match how the production code uses them:
-     * - `vscodroid_setup` for the version and package timestamp identity
+     * - `pocode_setup` for the version and package timestamp identity
      *   (read by [com.pocode.setup.FirstRunSetup])
-     * - `vscodroid` for `toolchain_picker_shown` (read by [com.pocode.SplashActivity])
+     * - `pocode` for `toolchain_picker_shown` (read by [com.pocode.SplashActivity])
      *
      * All identity fields match a completed setup so this helper also skips the
      * one-time timestamp initialization required for legacy completion records.

@@ -57,7 +57,7 @@ class RetiredToolchainTest {
         every { context.filesDir } returns filesDir
         every { context.cacheDir } returns File(filesDir, "cache")
         every { context.packageName } returns "com.pocode"
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     @AfterEach
@@ -66,11 +66,11 @@ class RetiredToolchainTest {
     private fun manager() = ToolchainManager(context)
 
     private fun writeState(json: String) {
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
         stateFile().writeText(json)
     }
 
-    private fun stateFile() = File(filesDir, "home/.vscodroid/toolchains.json")
+    private fun stateFile() = File(filesDir, "home/.pocode/toolchains.json")
 
     private fun sweep(m: ToolchainManager) {
         val method = ToolchainManager::class.java

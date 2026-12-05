@@ -175,7 +175,7 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
 <meta name="description" content="{html.escape(page["description"])}">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0e1116">
-<link rel="icon" href="assets/vscodroid.png" type="image/png">
+<link rel="icon" href="assets/pocode.png" type="image/png">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js" defer></script>
@@ -187,7 +187,7 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="./">
-      <img src="assets/vscodroid.png" alt="" width="128" height="128">
+      <img src="assets/pocode.png" alt="" width="128" height="128">
       Pocode
     </a>
     <nav class="site-nav" aria-label="Main">
@@ -210,7 +210,7 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
     <div class="footer-grid">
       <div>
         <a class="brand" href="./">
-          <img src="assets/vscodroid.png" alt="" width="128" height="128">
+          <img src="assets/pocode.png" alt="" width="128" height="128">
           Pocode
         </a>
       </div>

@@ -16,7 +16,7 @@ internal class AtomicWriteFailure : AutoCloseable {
 /** Fail the real writer's temporary open after the fixture registers Files as a static mock. */
 internal fun blockAtomicWritesTo(dest: File): AtomicWriteFailure {
     val parent = dest.absoluteFile.parentFile.toPath().normalize()
-    val prefix = ".vscodroid-${Integer.toUnsignedString(dest.name.hashCode(), 16)}-"
+    val prefix = ".pocode-${Integer.toUnsignedString(dest.name.hashCode(), 16)}-"
     val failure = AtomicWriteFailure()
     every {
         Files.newOutputStream(match {

@@ -68,7 +68,7 @@ class SafReopenDataPreservationTest : SafInitialSyncTestBase() {
     @ValueSource(strings = ["absent", "unsupported"])
     fun `a newer device document retains an existing copy without usable history`(history: String) {
         localAt("UNIQUE", DEVICE_TIME)
-        if (history == "unsupported") record.writeText("#vscodroid-saf-sync 99\nnotes.txt\t$DEVICE_TIME\t6")
+        if (history == "unsupported") record.writeText("#pocode-saf-sync 99\nnotes.txt\t$DEVICE_TIME\t6")
         deviceTree(mapOf("root" to listOf(Child("notes.txt", contents = "DEVICE", modified = DEVICE_TIME + 1000))))
 
         sync()

@@ -229,7 +229,7 @@ These plans cover risks that did not yet have dedicated sections above.
 >    Chromium renderer all sit outside it, and what ends the process is Android's low-memory
 >    killer, which does not read flags.
 >
-> The user override (`vscodroid.server.heapCeilingMb`, NFR-RES-07a) narrows the mitigation
+> The user override (`pocode.server.heapCeilingMb`, NFR-RES-07a) narrows the mitigation
 > further: on a device where it is set, the app no longer bounds this number on the user's
 > behalf. The compensating control is that the value disables itself after three `SIGKILL`s and
 > the user is told which setting was turned off. That over-reacts on purpose. The app cannot

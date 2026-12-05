@@ -645,7 +645,7 @@ for (const tag of ['INPUT', 'TEXTAREA']) {
         // The terminal's textarea: focusable, with no EditContext, so nothing is lent to it.
         const terminal = { tagName: 'TEXTAREA', classList: { contains: () => false } };
         document.activeElement = startOnTerminal ? terminal : host;
-        window.__vscodroid = {};
+        window.__pocode = {};
         const event = function (type, init) { return { type, ...init }; };
         // The workbench's side of a chord, as far as the editor's focus goes. The
         // first key of a chord switches its IME off, and the editor answers by
@@ -717,7 +717,7 @@ for (const tag of ['INPUT', 'TEXTAREA']) {
             },
             // What ExtraKeyRow pushes, all three flags at once.
             latch(mods = {}) {
-                const m = window.__vscodroid;
+                const m = window.__pocode;
                 m.ctrl = !!mods.ctrl; m.alt = !!mods.alt; m.shift = !!mods.shift;
                 page.flush();
             },
@@ -760,7 +760,7 @@ for (const tag of ['INPUT', 'TEXTAREA']) {
                 if (intoFrame) document.activeElement = { tagName: 'IFRAME', classList: { contains: () => false } };
                 for (const l of window.listeners.slice()) if (l.type === 'blur' && !l.capture) l.fn.call(window, { type: 'blur', target: window });
             },
-            mods: () => window.__vscodroid,
+            mods: () => window.__pocode,
         };
         return page;
     }

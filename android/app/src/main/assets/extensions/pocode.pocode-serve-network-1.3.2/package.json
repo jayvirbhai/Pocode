@@ -1,0 +1,24 @@
+{
+  "name": "pocode-serve-network",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "1.3.2",
+  "publisher": "pocode",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "l10n": "./l10n",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pocode.serveOnNetwork",
+        "title": "%command.serveOnNetwork%"
+      }
+    ]
+  }
+}

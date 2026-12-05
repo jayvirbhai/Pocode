@@ -91,7 +91,7 @@ class ToolchainLogRedactionTest {
         every { context.packageManager } returns packageManager
         every { context.packageName } returns "com.pocode"
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     @AfterEach

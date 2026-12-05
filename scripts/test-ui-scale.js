@@ -80,13 +80,13 @@ function extract(declaration, mustMention) {
     return js.split(DOLLAR_ESCAPE).join('$');
 }
 
-const SCRIPT = extract('internal fun uiScaleScript()', "'vscodroid.uiScale'");
+const SCRIPT = extract('internal fun uiScaleScript()', "'pocode.uiScale'");
 const RELAY = extract('internal fun MainActivity.injectBridgeRelay()', 'setUiScale');
 
 /** The workbench page's own viewport element in Code - OSS 1.139.1 (workbench.html). */
 const WORKBENCH_VIEWPORT =
     'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no';
-const KEY = 'vscodroid.uiScale';
+const KEY = 'pocode.uiScale';
 
 /** The keys of a viewport `content`, as a map. */
 function keys(content) {
@@ -139,9 +139,9 @@ function newPage(options) {
         observers,
         get content() { return viewport && viewport.content; },
         get watching() { return observers.some((o) => o.connected); },
-        get hook() { return page.win.__vscodroidUiScale; },
+        get hook() { return page.win.__pocodeUiScale; },
         get queuedFrames() { return frames.length; },
-        state: () => plain(page.win.__vscodroidUiScale.state()),
+        state: () => plain(page.win.__pocodeUiScale.state()),
         /** The parser inserting the nodes before the element, with mutations to report. */
         parseHead() { for (const o of observers.slice()) if (o.connected) o.fn([], o); },
         /** The parser inserting the element, and the observers told of it. */
@@ -367,7 +367,7 @@ for (const stored of ['abc', '0', '-1', '']) {
 const vscodeCalls = { info: [], warning: [], error: [], picks: [] };
 let pick = () => undefined;
 let uiLocale = 'en';
-const safBridgeDir = newestExtensionDir('vscodroid.vscodroid-saf-bridge-');
+const safBridgeDir = newestExtensionDir('pocode.pocode-saf-bridge-');
 function uiTranslate(message, ...args) {
     let text = message;
     if (uiLocale !== 'en') {
@@ -430,17 +430,17 @@ async function main() {
     Object.assign(page.win, {
         AndroidBridge: {},
         BroadcastChannel,
-        __vscodroid: { authToken: 'test-token' },
+        __pocode: { authToken: 'test-token' },
     });
     vm.runInContext(RELAY, page.win);
 
-    require(path.join(newestExtensionDir('vscodroid.vscodroid-saf-bridge-'), 'extension.js')).activate({
+    require(path.join(newestExtensionDir('pocode.pocode-saf-bridge-'), 'extension.js')).activate({
         subscriptions: [],
         extensionUri: { path: '/ext' },
         globalState: { get: (k, d) => d, update: async () => {} },
     });
-    const uiScale = commands.get('vscodroid.uiScale');
-    assert.ok(uiScale, 'the bundled extension no longer registers vscodroid.uiScale');
+    const uiScale = commands.get('pocode.uiScale');
+    assert.ok(uiScale, 'the bundled extension no longer registers pocode.uiScale');
 
     /** Runs the command with `choose` picking from the quick pick, drawing frames as asked. */
     async function run(choose) {
@@ -519,7 +519,7 @@ async function main() {
 
     // Any script on the origin can post here. A size this screen is not offered
     // is refused by the page, which answers with the size in force.
-    const raw = new BroadcastChannel('vscodroid-bridge');
+    const raw = new BroadcastChannel('pocode-bridge');
     const answers = [];
     raw.onmessage = (e) => { if (e.data && e.data.id === 'raw') answers.push(e.data); };
     raw.postMessage({ cmd: 'setUiScale', id: 'raw', scale: 1.5 });
@@ -531,14 +531,14 @@ async function main() {
 
     // A WebView that cannot run document-start scripts leaves no hook, and the
     // command says what to do about it.
-    const hook = page.win.__vscodroidUiScale;
+    const hook = page.win.__pocodeUiScale;
     // Cleared rather than deleted: a property the context defined survives a delete
     // from outside it.
-    page.win.__vscodroidUiScale = undefined;
+    page.win.__pocodeUiScale = undefined;
     r = await run(() => assert.fail('the quick pick opened with no hook to answer it'));
     assert.ok(r.error.length === 1 && /Android System WebView/.test(r.error[0]) && r.picks.length === 0,
         'with no hook in the page the command did not say why: ' + JSON.stringify(r));
-    page.win.__vscodroidUiScale = hook;
+    page.win.__pocodeUiScale = hook;
 
     // Non-English locale rendering: picker labels, confirmation, and narrow-screen notice.
     {

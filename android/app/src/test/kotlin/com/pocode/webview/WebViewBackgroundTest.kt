@@ -87,7 +87,7 @@ class WebViewBackgroundTest {
         every { Logger.debugEnabled } returns false
         every { webView.context } returns context
         every { context.getColor(R.color.colorBackground) } returns WINDOW
-        every { context.getSharedPreferences("vscodroid", Context.MODE_PRIVATE) } returns prefs
+        every { context.getSharedPreferences("pocode", Context.MODE_PRIVATE) } returns prefs
         // Nothing kept: the default asked for is the answer.
         every { prefs.getInt("page_color", any()) } answers { secondArg() }
     }

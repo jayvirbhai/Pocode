@@ -152,20 +152,20 @@
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.Pocode">
 
-            <!-- Extension callback relay: vscodroid://callback?data=... -->
+            <!-- Extension callback relay: pocode://callback?data=... -->
             <!-- Bridges localStorage gap between Chrome (callback.html) and WebView -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="vscodroid" android:host="callback" />
+                <data android:scheme="pocode" android:host="callback" />
             </intent-filter>
 
             <!-- No VIEW filter for file:// or content:// here, and that is deliberate.
                  Two of them used to advertise this app for about twenty source-file
                  extensions, and nothing ever opened one: handleIntent() called
-                 window.__vscodroid.onFileOpen, which has had no consumer since the
+                 window.__pocode.onFileOpen, which has had no consumer since the
                  initial commit. Choosing Pocode from "Open with" brought up the
                  editor on the default folder with no file, no message and nothing in
                  the log to attach to a bug report.

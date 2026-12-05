@@ -212,12 +212,12 @@ repeat, `versionCode` is an identity Play enforces and may not.
 # In CI (release.yml), failing the job if the secret decodes to nothing:
 printf '%s' "$KEYSTORE_BASE64" | base64 -d > android/keystore.jks
 
-# The secrets reach Gradle as the VSCODROID_* variables signingProp() in
+# The secrets reach Gradle as the POCODE_* variables signingProp() in
 # app/build.gradle.kts reads; the runner has no android/signing.properties.
-export VSCODROID_KEYSTORE_FILE="$GITHUB_WORKSPACE/android/keystore.jks"
-export VSCODROID_KEYSTORE_PASSWORD="$KEYSTORE_PASSWORD"
-export VSCODROID_KEY_ALIAS="$KEY_ALIAS"
-export VSCODROID_KEY_PASSWORD="$KEY_PASSWORD"
+export POCODE_KEYSTORE_FILE="$GITHUB_WORKSPACE/android/keystore.jks"
+export POCODE_KEYSTORE_PASSWORD="$KEYSTORE_PASSWORD"
+export POCODE_KEY_ALIAS="$KEY_ALIAS"
+export POCODE_KEY_PASSWORD="$KEY_PASSWORD"
 cd android
 ./gradlew assembleRelease   # "Build signed APK"
 ./gradlew bundleRelease     # "Build signed AAB", several steps later
@@ -356,7 +356,7 @@ Black Formatter extension the app recommends. None of that is
 collection or sharing under Play's definition, because the app is not the party
 receiving it.
 
-Android's backup service copies `~/.vscodroid/data/Machine`, the editor
+Android's backup service copies `~/.pocode/data/Machine`, the editor
 settings, to the user's own Google account when device backup is on. That is a
 platform feature rather than app collection, and it is described in the privacy
 policy under **Android Backup**.
@@ -452,8 +452,8 @@ with no section naming the version a user installed.
      wait for it, then dispatch the run again. A change to the Kotlin alone does
      not need that
    - Build: `gh workflow run release.yml --ref main`. Once that run is green,
-     `gh run download <run-id> -n release-artifacts -D /tmp/vscodroid-rc`
-   - APK: /tmp/vscodroid-rc/android/app/build/outputs/apk/release/app-release.apk,
+     `gh run download <run-id> -n release-artifacts -D /tmp/pocode-rc`
+   - APK: /tmp/pocode-rc/android/app/build/outputs/apk/release/app-release.apk,
      signed with the key every GitHub release carries
    - Device: a fresh arm64 AVD, never a phone holding work. The uninstall below
      erases the app's files, and a Play-installed copy carries Play's key and
@@ -462,7 +462,7 @@ with no section naming the version a user installed.
      docs/DEVICE_TEST_CHECKLIST.md, which says what each one runs and expects
    - Before each half: `adb logcat -c`
    a. Upgrade: `gh release download v<previous> -p app-release.apk
-      -D /tmp/vscodroid-prev`, `adb install` it, finish setup, install Ruby and
+      -D /tmp/pocode-prev`, `adb install` it, finish setup, install Ruby and
       open a device folder. Then `adb install -r` the new APK and launch it from
       the launcher. Setup runs again, Pocode: About names X.Y.Z, the folder
       reopens, `ruby --version` prints in a new terminal, and SF-2 passes

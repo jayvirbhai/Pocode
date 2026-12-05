@@ -171,7 +171,7 @@ class SafMirrorNormalizationSafetyTest {
         val destination = File(mirror, "a_b.txt")
         val journal = File(filesDir, SafSyncEngine.UPLOADS_IN_FLIGHT_FILE)
         val standingContent = listOf(
-            "#vscodroid-saf-uploads 1",
+            "#pocode-saf-uploads 1",
             destination.absolutePath,
             "unwritten\t${destination.absolutePath}",
         ).joinToString("\n")

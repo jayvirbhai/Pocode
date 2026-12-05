@@ -75,7 +75,7 @@ class EditorEndOnLinuxTest {
     private fun editor(runId: String, ignoresTerm: Boolean): Int {
         val script = (if (ignoresTerm) "trap '' TERM; " else "") + "while :; do sleep 0.05; done"
         val process = ProcessBuilder("/bin/sh", "-c", script, EDITOR_ENTRY_POINT)
-            .apply { environment()["VSCODROID_SERVER_RUN_ID"] = runId }
+            .apply { environment()["POCODE_SERVER_RUN_ID"] = runId }
             .start()
         started += process
         val pid = pid(process)

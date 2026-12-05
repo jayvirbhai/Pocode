@@ -41,8 +41,8 @@
 >   reports a failed start rather than a healthy one.
 >   Readiness and adoption also verify a fresh nonce response signed with the private server run
 >   identifier; a version response alone does not establish listener ownership.
-> - **A GitHub OAuth flow owned by Kotlin** (`vscodroid://oauth/github`, `startGitHubOAuth`).
->   No such method exists in the Kotlin. What ships is one opaque relay on `vscodroid://callback`,
+> - **A GitHub OAuth flow owned by Kotlin** (`pocode://oauth/github`, `startGitHubOAuth`).
+>   No such method exists in the Kotlin. What ships is one opaque relay on `pocode://callback`,
 >   gated by an issued callback identity, the current workbench navigation generation, and whether
 >   this app itself opened that sign-in in the last ten minutes
 >   (`AndroidBridge.AUTH_TAB_WINDOW_MILLIS`); `docs/05-API_SPEC.md` §2.5 describes the shipped
@@ -212,7 +212,7 @@ Files to create:
 ├── server/                        ← M1 creates this (code-server submodule)
 ├── patches/
 │   ├── code-server/               ← M1 populates
-│   └── vscodroid/                 ← M1 populates
+│   └── pocode/                 ← M1 populates
 ├── toolchains/
 │   ├── Dockerfile                 ← M0 creates
 │   ├── build-node.sh              ← M0 creates
@@ -320,7 +320,7 @@ android/
    - `INTERNET`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS` permissions
    - `MainActivity` declaration
    - `NodeService` declaration (placeholder)
-4. Create `PocodeApp.kt` with `WebView.setDataDirectorySuffix("vscodroid")` in `onCreate()`
+4. Create `PocodeApp.kt` with `WebView.setDataDirectorySuffix("pocode")` in `onCreate()`
 5. Create `MainActivity.kt` with basic WebView setup
 6. Create `activity_main.xml` with WebView filling the layout
 
@@ -417,10 +417,10 @@ toolchains/
    - Android NDK r27 pre-installed
    - Build dependencies (python3, make, gcc, etc.)
    - Environment variables for NDK paths
-2. Build and test: `docker build -t vscodroid/build-env toolchains/`
+2. Build and test: `docker build -t pocode/build-env toolchains/`
 3. Verify NDK compiler works inside container:
    ```bash
-   docker run vscodroid/build-env aarch64-linux-android28-clang --version
+   docker run pocode/build-env aarch64-linux-android28-clang --version
    ```
 
 **Acceptance criteria**:
@@ -700,7 +700,7 @@ patches/
 │   ├── browser-command.diff
 │   ├── github-auth.diff
 │   └── local-storage.diff
-└── vscodroid/                      (empty for M1, populated M2+)
+└── pocode/                      (empty for M1, populated M2+)
 
 scripts/
 ├── apply-patches.sh
@@ -724,8 +724,8 @@ scripts/
      {
        "nameShort": "Pocode",
        "nameLong": "Pocode",
-       "applicationName": "vscodroid",
-       "dataFolderName": ".vscodroid",
+       "applicationName": "pocode",
+       "dataFolderName": ".pocode",
        "extensionsGallery": {
          "serviceUrl": "https://open-vsx.org/vscode/gallery",
          "itemUrl": "https://open-vsx.org/vscode/item",
@@ -791,7 +791,7 @@ android/app/src/main/kotlin/com/pocode/
 1. **FirstRunSetup.kt** (extract VS Code assets):
    - Check if `files/server/vscode-reh/` exists
    - If not, extract from APK assets to app-private storage
-   - Create required directories: `home/`, `home/.vscodroid/`, `home/.vscodroid/extensions/`
+   - Create required directories: `home/`, `home/.pocode/`, `home/.pocode/extensions/`
    - Track extraction version for future upgrades
    - Configure VS Code settings (`settings.json`):
      ```json
@@ -820,9 +820,9 @@ android/app/src/main/kotlin/com/pocode/
        "$filesDir/server/server.js",
        "--host=127.0.0.1",
        "--port=$port",
-       "--extensions-dir=$home/.vscodroid/extensions",
-       "--user-data-dir=$home/.vscodroid",
-       "--server-data-dir=$home/.vscodroid",
+       "--extensions-dir=$home/.pocode/extensions",
+       "--user-data-dir=$home/.pocode",
+       "--server-data-dir=$home/.pocode",
        "--log=info"
    )
    ```
@@ -961,7 +961,7 @@ android/app/src/main/kotlin/com/pocode/
 └── util/
     └── Environment.kt              (add SHELL, TERMINFO, etc.)
 
-patches/vscodroid/
+patches/pocode/
 └── terminal-tmux.diff              (VS Code terminal → tmux integration)
 ```
 
@@ -983,7 +983,7 @@ patches/vscodroid/
 
 4. **Day 4** (test and verify phantom process count):
    - Open 3 terminal tabs
-   - `adb shell ps -A | grep vscodroid` → verify only 1 tmux process
+   - `adb shell ps -A | grep pocode` → verify only 1 tmux process
    - Test: terminal I/O, colors, interactive programs (vim, top)
 
 **Acceptance criteria**:
@@ -1114,7 +1114,7 @@ android/app/src/androidTest/    (instrumented tests)
 | 7   | File explorer shows files, CRUD works                    | Create/edit/save test                        |
 | 8   | Git works in terminal                                    | `git init`, `git add`, `git commit`          |
 | 9   | Git SCM panel works                                      | Verify status updates                        |
-| 10  | Phantom processes ≤ 5                                    | `adb shell ps -A \| grep vscodroid`          |
+| 10  | Phantom processes ≤ 5                                    | `adb shell ps -A \| grep pocode`          |
 | 11  | Node.js startup + health check stable 30 min             | Automated stability test                     |
 
 ---
@@ -1228,7 +1228,7 @@ android/app/src/main/kotlin/com/pocode/
 └── webview/
     └── PocodeWebView.kt      (viewport handling)
 
-patches/vscodroid/
+patches/pocode/
 └── keyboard-aware.diff           (VS Code viewport fixes)
 ```
 
@@ -1262,7 +1262,7 @@ android/app/src/main/kotlin/com/pocode/
 │   └── IntentBridge.kt             (external URL, back button)
 └── MainActivity.kt                 (back button handling)
 
-patches/vscodroid/
+patches/pocode/
 └── touch-ui.diff                   (touch target adjustments)
 ```
 
@@ -1278,7 +1278,7 @@ patches/vscodroid/
    - Test: copy in Chrome → paste in Pocode and vice versa
 
 3. **IntentBridge.kt**:
-   - `openExternalUrl(url, authToken)`: planned as a scheme allowlist (https, mailto only); shipped without one. The token is checked, and the one URL refused is this app's own sign-in callback (`vscodroid://callback`, `isExtensionCallback`), so a page cannot hand itself a sign-in return
+   - `openExternalUrl(url, authToken)`: planned as a scheme allowlist (https, mailto only); shipped without one. The token is checked, and the one URL refused is this app's own sign-in callback (`pocode://callback`, `isExtensionCallback`), so a page cannot hand itself a sign-in return
    - `onBackPressed()`: close panels/dialogs first, then minimize
    - `minimizeApp()`
 
@@ -1304,7 +1304,7 @@ patches/vscodroid/
 **Files to create / modify**:
 
 ```
-patches/vscodroid/
+patches/pocode/
 └── orientation.diff                (rotation handling)
 
 android/app/src/main/
@@ -1374,7 +1374,7 @@ android/app/src/main/
     └── webview/
         └── PocodeWebViewClient.kt  (onRenderProcessGone)
 
-patches/vscodroid/
+patches/pocode/
 └── android-intent.diff             ("Open with Pocode")
 ```
 
@@ -1553,9 +1553,9 @@ android/app/src/main/assets/
     ├── ms-python.python/
     ├── eamodio.gitlens/
     ├── bradlc.vscode-tailwindcss/
-    ├── vscodroid.vscodroid-welcome-1.0.0/
-    ├── vscodroid.vscodroid-saf-bridge-1.0.0/
-    └── vscodroid.vscodroid-process-monitor-1.2.0/
+    ├── pocode.pocode-welcome-1.0.0/
+    ├── pocode.pocode-saf-bridge-1.0.0/
+    └── pocode.pocode-process-monitor-1.2.0/
 ```
 
 **Implementation steps**:
@@ -1565,9 +1565,9 @@ android/app/src/main/assets/
    - Extract to `assets/extensions/` directory
 
 2. **Day 2** (develop 3 custom Pocode extensions):
-   - `vscodroid-welcome`: Welcome tab with quick actions ("Open Folder", "Clone Repo", "New File", tool versions)
-   - `vscodroid-saf-bridge`: VS Code UI for SAF folder management (used in M4)
-   - `vscodroid-process-monitor`: Phantom process monitoring UI (used in M4)
+   - `pocode-welcome`: Welcome tab with quick actions ("Open Folder", "Clone Repo", "New File", tool versions)
+   - `pocode-saf-bridge`: VS Code UI for SAF folder management (used in M4)
+   - `pocode-process-monitor`: Phantom process monitoring UI (used in M4)
 
 3. **Day 3** (integration):
    - `FirstRunSetup.extractBundledExtensions()` extracts all 9 extensions
@@ -1781,7 +1781,7 @@ android/app/src/main/kotlin/com/pocode/
 1. Implement process counting and monitoring
 2. Track child processes spawned by Node.js (extension host, terminal sessions)
 3. Enforce budget: total child processes ≤ 5
-4. Integrate with `vscodroid-process-monitor` extension (from M3)
+4. Integrate with `pocode-process-monitor` extension (from M3)
 5. Aggressive cleanup: kill idle processes when budget exceeded
 
 **Acceptance criteria**:
@@ -1789,7 +1789,7 @@ android/app/src/main/kotlin/com/pocode/
 - [ ] Process monitor tracks all child processes
 - [ ] Process count stays ≤ 5 in typical use (editor + 3 terminals)
 - [ ] Process monitor extension shows real-time count
-- [ ] `adb shell ps -A | grep vscodroid` confirms count
+- [ ] `adb shell ps -A | grep pocode` confirms count
 
 ---
 
@@ -1832,15 +1832,15 @@ android/app/src/main/kotlin/com/pocode/
 └── bridge/
     └── AndroidBridge.kt            (add startGitHubOAuth)
 
-patches/vscodroid/
+patches/pocode/
 └── github-auth-android.diff        (OAuth via Chrome Custom Tabs)
 ```
 
 **Implementation steps**:
 
 1. `startGitHubOAuth(scopes, authToken)` opens Chrome Custom Tabs
-2. Handle deep link callback: `vscodroid://oauth/github?code=...&state=...`
-3. Forward OAuth token to WebView via `window.vscodroid.onOAuthCallback()`
+2. Handle deep link callback: `pocode://oauth/github?code=...&state=...`
+3. Forward OAuth token to WebView via `window.pocode.onOAuthCallback()`
 4. VS Code's built-in GitHub auth uses the callback
 5. Test: login → push/pull to GitHub
 
@@ -1865,7 +1865,7 @@ android/app/src/main/kotlin/com/pocode/
     ├── SafStorageManager.kt        (SAF document tree handling)
     └── SafSyncEngine.kt            (bidirectional sync)
 
-patches/vscodroid/
+patches/pocode/
 └── android-fs.diff                 (SAF bridge for external storage)
 ```
 
@@ -1884,7 +1884,7 @@ patches/vscodroid/
    - Handle conflicts gracefully
 
 3. **Day 5** (integration):
-   - `vscodroid-saf-bridge` extension (from M3) provides UI
+   - `pocode-saf-bridge` extension (from M3) provides UI
    - "Open External Folder" option in Welcome tab
    - Permission request UX with clear explanation
 
@@ -1931,7 +1931,7 @@ flowchart TD
 ```
 
 > [!NOTE]
-> **Package Manager** (`vscodroid pkg`) was originally scoped for M5 but has been deferred to the **Post-Release Roadmap**. Similarly, **Rust** and **C/C++ (Clang)** toolchains were deferred to Post-Release; M5 focused on Go, Ruby, and Java only. What ships today is Ruby, Java 25, C/C++ and Codex (`ToolchainRegistry.kt`): Go shipped and was withdrawn on 2026-08-18, Java moved from 17 to 21 in 1.6.0 and to 25 in 1.8.0, C/C++ shipped as `toolchain_cpp` (see section 7.5 of the technical specification), and Codex was added in #609 and #610 as a pack the first-run picker does not offer. Rust has not shipped. Toolchain compatibility verification and the APK size check have been moved to M6 (Release) where they logically belong as verification/release activities.
+> **Package Manager** (`pocode pkg`) was originally scoped for M5 but has been deferred to the **Post-Release Roadmap**. Similarly, **Rust** and **C/C++ (Clang)** toolchains were deferred to Post-Release; M5 focused on Go, Ruby, and Java only. What ships today is Ruby, Java 25, C/C++ and Codex (`ToolchainRegistry.kt`): Go shipped and was withdrawn on 2026-08-18, Java moved from 17 to 21 in 1.6.0 and to 25 in 1.8.0, C/C++ shipped as `toolchain_cpp` (see section 7.5 of the technical specification), and Codex was added in #609 and #610 as a pack the first-run picker does not offer. Rust has not shipped. Toolchain compatibility verification and the APK size check have been moved to M6 (Release) where they logically belong as verification/release activities.
 
 ---
 
@@ -1942,7 +1942,7 @@ flowchart TD
 > **Note**: these two ship as unified diffs against the Code - OSS source,
 > `patches/0003-ptyhost-as-worker-thread.patch` and
 > `patches/0004-exthost-as-worker-thread.patch`, applied with `git apply` by
-> `scripts/build-vscode-oss.sh`. There is no `patches/vscodroid/` directory.
+> `scripts/build-vscode-oss.sh`. There is no `patches/pocode/` directory.
 
 **Target VS Code files** (see Tech Spec §6.1 The Patch Set, and the patches themselves):
 
@@ -2211,7 +2211,7 @@ flowchart TD
 
 **Implementation steps**:
 
-1. **Extension OAuth callback relay**: Chrome Custom Tabs → Android Intent → WebView (`vscodroid://callback`)
+1. **Extension OAuth callback relay**: Chrome Custom Tabs → Android Intent → WebView (`pocode://callback`)
 2. **Persist extension secrets across app restarts**: the workbench's `LocalStorageSecretStorageProvider`, switched on by the `vscode-secret-key-path` cookie, with its key answered by `PocodeWebViewClient`. Patching `isEncryptionAvailable()` → `true` (0007) was tried first and never took effect: `BrowserSecretStorageService` passes `useInMemoryStorage=true`, so `isEncryptionAvailable()` is never read, and without an embedder provider its secrets stay in memory
 3. **White screen on app reopen**: `isServerHealthy()` (synchronous HTTP) threw `NetworkOnMainThreadException` on the main thread when reconnecting to an already-running server. What shipped is `NodeService.isServerReady()`, which reports what the health probe already found and costs no I/O. Not a process-liveness check: `Process.isAlive` is true from the moment the process is spawned and for the whole of a post-crash restart, so navigating on it points the WebView at a port with nothing listening. The liveness wrapper has been removed from `NodeService` and `ServerReadinessCallSiteTest` fails the build if it comes back
 4. **Mobile menu CSS**: touch-friendly hamburger dropdown (44px touch targets, 14px font, 280px min-width) appended to workbench.css
@@ -2344,7 +2344,7 @@ android/app/src/main/kotlin/com/pocode/
 
 - [ ] Security review completed (no exposed secrets, sandbox intact)
 - [x] WebView CSP headers: not ours to configure. The workbench ships its own policy and nothing in this app's Kotlin sets one. Three changes are this project's, recorded here because this list is where someone would look for them. Patch 0005 **widens** the webview document's policy: it adds `'unsafe-inline'` to `script-src` because `script-src` pins the document's inline script by sha256, patching that script changes its digest, and the build does not recompute the hash. `default-src` stays `'none'` and `frame-src` stays `'self'`. `assets/platform-fix.js` also **widens** one policy it relays, the Google Antigravity engine page's: a `frame-ancestors` that lists `vscode-webview:` gets `https://*.vscode-cdn.net` added (`widenFrameAncestors`), because here a webview is served from that origin rather than from `vscode-webview:`. Patch 0006 **narrows** the sign-in callback page's policy, adding `frame-ancestors 'none'` and `X-Frame-Options: DENY` so no other page can frame it
-- [x] No URL allowlist in `SecurityManager`: there are no entries to validate. A development environment has to reach a LAN dev server, a private registry and a staging host, so the destination is deliberately unjudged; the session token is what is checked. The one destination `AndroidBridge.openExternalUrl` refuses is this app's own sign-in callback (`vscodroid://callback`), so a page cannot deliver a sign-in return to itself
+- [x] No URL allowlist in `SecurityManager`: there are no entries to validate. A development environment has to reach a LAN dev server, a private registry and a staging host, so the destination is deliberately unjudged; the session token is what is checked. The one destination `AndroidBridge.openExternalUrl` refuses is this app's own sign-in callback (`pocode://callback`), so a page cannot deliver a sign-in return to itself
 - [x] Cleartext HTTP is permitted app-wide, not restricted to localhost: a dev server is served over
       plain HTTP at the device's own address, and this file cannot express an address range
 - [x] Localhost matching uses `Uri.parse()` for exact host comparison
@@ -2511,7 +2511,7 @@ android/app/src/main/res/
 4. **pages.yml**: docs site deployment to GitHub Pages
 5. `libnode.so` fetching: `LIBNODE_URL` secret → current tag release → latest release → stub fallback. Superseded: every build now installs Termux's `nodejs-lts` as `libnode.so` through `scripts/download-node.sh`, and no workflow reads a `LIBNODE_URL` secret
 6. Caching strategy for Node.js binary, VS Code build, Gradle, tarballs + generated assets
-7. Secrets management: keystore env vars (`VSCODROID_KEYSTORE_*`); the `LIBNODE_URL` secret is no longer read
+7. Secrets management: keystore env vars (`POCODE_KEYSTORE_*`); the `LIBNODE_URL` secret is no longer read
 8. CI fix: node-pty subshell path resolved with `ROOT_DIR` (Build + Unit Tests green)
 9. CI fix: release workflow. Remove AAB build (needs toolchain asset packs), fix libnode.so download (try current tag first), remove deprecated `api-level` param (Release workflow green). The AAB is built again today: `release.yml` runs `./gradlew bundleRelease` and publishes the bundle, which carries the four toolchain packs
 10. Build toolchain ZIPs and upload as GitHub Release assets: fallback download URL served from GitHub Releases
@@ -2619,7 +2619,7 @@ ships beside the server is covered by plain Node scripts (`scripts/test-*.js`), 
 "Check the bundled JavaScript runtime" step in `lint.yml`. The instrumented suite under
 `androidTest/` is compiled by `build.yml` and run by a person on a device.
 
-**Coverage**: opt-in, with no threshold. `./gradlew :app:createDebugUnitTestCoverageReport -PvscodroidCoverage` turns on `enableUnitTestCoverage` for that run (`android/app/build.gradle.kts`); no workflow passes the property, so the suite CI gates on stays uninstrumented.
+**Coverage**: opt-in, with no threshold. `./gradlew :app:createDebugUnitTestCoverageReport -PpocodeCoverage` turns on `enableUnitTestCoverage` for that run (`android/app/build.gradle.kts`); no workflow passes the property, so the suite CI gates on stays uninstrumented.
 
 ### 10.2 Documentation Updates
 
@@ -2680,7 +2680,7 @@ Total new files created across all milestones:
 | **Test files**             | ~15+ files   | Unit tests (JUnit), integration tests (Espresso), E2E tests, test fixtures                                                                                                                                                   |
 | **Assets**                 | ~6 dirs      | vscode-web/, vscode-reh/, usr/lib/python3.12/, extensions/ (9 extensions), server.js                                                                                                                                         |
 | **Native binaries (.so)**  | 8 files      | libnode, libpython, libgit, libbash, libtmux, libmake, libc++\_shared, libnode_pty                                                                                                                                           |
-| **Custom extensions**      | 3 dirs       | vscodroid-welcome, vscodroid-saf-bridge, vscodroid-process-monitor                                                                                                                                                           |
+| **Custom extensions**      | 3 dirs       | pocode-welcome, pocode-saf-bridge, pocode-process-monitor                                                                                                                                                           |
 
 ---
 

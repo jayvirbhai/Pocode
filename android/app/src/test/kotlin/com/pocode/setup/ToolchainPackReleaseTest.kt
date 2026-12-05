@@ -62,7 +62,7 @@ class ToolchainPackReleaseTest {
         // Play's own delivery is what these cases are about, and cancel only releases
         // a pack on an install Play delivers to.
         installedBy("com.android.vending")
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     private val packageManager = mockk<PackageManager>(relaxed = true)

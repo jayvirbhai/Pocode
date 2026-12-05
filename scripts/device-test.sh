@@ -1293,7 +1293,7 @@ fi
 vlog "$(echo "$PROC_LIST" | head -5)"
 
 # Test 21: extensions_manifest
-EXT_JSON=$($ADB shell run-as "$PKG" cat "files/home/.vscodroid/extensions/extensions.json" 2>/dev/null || true)
+EXT_JSON=$($ADB shell run-as "$PKG" cat "files/home/.pocode/extensions/extensions.json" 2>/dev/null || true)
 if echo "$EXT_JSON" | grep -q '"identifier"'; then
     # grep -c counts matching *lines*, and VS Code rewrites this file as a single
     # line, so it reported 1 no matter how many extensions were installed, which
@@ -1309,7 +1309,7 @@ fi
 # because the workbench never reads a server-side User/ file, and
 # migrateSettingsToMachinePath() deletes any legacy User/ copy on every launch,
 # so probing User/ fails on exactly the healthy devices.
-SETTINGS_CHECK=$($ADB shell "run-as $PKG sh -c 'test -f files/home/.vscodroid/data/Machine/settings.json && echo EXISTS'" 2>/dev/null)
+SETTINGS_CHECK=$($ADB shell "run-as $PKG sh -c 'test -f files/home/.pocode/data/Machine/settings.json && echo EXISTS'" 2>/dev/null)
 if echo "$SETTINGS_CHECK" | grep -q "EXISTS"; then
     pass "settings_json"
 else
@@ -1317,7 +1317,7 @@ else
 fi
 
 # Test 23: file_creation (uses home dir, not projects/ which may be an external symlink)
-TEST_FILE="files/home/.vscodroid-test-$$"
+TEST_FILE="files/home/.pocode-test-$$"
 FILE_CHECK=$($ADB shell "run-as $PKG sh -c 'touch $TEST_FILE && test -f $TEST_FILE && echo EXISTS'" 2>/dev/null)
 if echo "$FILE_CHECK" | grep -q "EXISTS"; then
     pass "file_creation"
@@ -1372,7 +1372,7 @@ printf "\n${BOLD}Phase 6: Toolchains${RESET}\n"
 # works with no editor: the activity is not exported, so if the push is refused
 # -- rate limiting is the documented case -- nothing outside the app can reach
 # the screen and only a log line says so. The other route is the bundled
-# saf-bridge extension's vscodroid.manageToolchains command, which sends
+# saf-bridge extension's pocode.manageToolchains command, which sends
 # openToolchainSettings over the bridge; it needs a loaded workbench, an
 # activated extension and a command palette, so it cannot answer the question
 # this test asks and it does not cover for a refused push. Read rather than
@@ -1455,7 +1455,7 @@ else
 fi
 
 # Tests 26-29: what an install left on this device.
-TC_STATE=$($ADB shell run-as "$PKG" cat files/home/.vscodroid/toolchains.json 2>/dev/null | tr -d '\r')
+TC_STATE=$($ADB shell run-as "$PKG" cat files/home/.pocode/toolchains.json 2>/dev/null | tr -d '\r')
 TC_NAMES=""
 TC_STATE_OK=false
 if [ -n "$TC_STATE" ]; then
@@ -1497,7 +1497,7 @@ else
 
     # The record without the environment is an install nothing can use: the
     # commands simply are not names any terminal knows.
-    TC_ENV=$($ADB shell run-as "$PKG" cat files/home/.vscodroid/toolchain-env.sh 2>/dev/null | tr -d '\r')
+    TC_ENV=$($ADB shell run-as "$PKG" cat files/home/.pocode/toolchain-env.sh 2>/dev/null | tr -d '\r')
     if [ -n "$TC_ENV" ]; then
         pass "toolchain_env_file (toolchain-env.sh regenerated)"
     else
@@ -1564,7 +1564,7 @@ printf "\n${BOLD}Phase 7: Terminal Through The App${RESET}\n"
 # the checklist need a person, because the output only exists inside the WebView.
 
 TERM_PROFILE_PATH=""
-SETTINGS_JSON=$($ADB shell run-as "$PKG" cat files/home/.vscodroid/data/Machine/settings.json 2>/dev/null | tr -d '\r')
+SETTINGS_JSON=$($ADB shell run-as "$PKG" cat files/home/.pocode/data/Machine/settings.json 2>/dev/null | tr -d '\r')
 if [ -n "$SETTINGS_JSON" ]; then
     TERM_PROFILE_PATH=$(printf '%s' "$SETTINGS_JSON" | read_terminal_profile_path 2>/dev/null)
 fi
@@ -1622,7 +1622,7 @@ fi
 # use as a function is a parse error that takes out every terminal.
 PARSE_FAILURES=""
 PARSE_CHECKED=0
-for rc_file in files/home/.bashrc files/home/.vscodroid/toolchain-env.sh; do
+for rc_file in files/home/.bashrc files/home/.pocode/toolchain-env.sh; do
     RC_PRESENT=$($ADB shell "run-as $PKG sh -c 'test -f $rc_file && echo EXISTS'" 2>/dev/null | tr -d '\r')
     echo "$RC_PRESENT" | grep -q "EXISTS" || continue
     PARSE_CHECKED=$((PARSE_CHECKED + 1))

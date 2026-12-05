@@ -104,7 +104,7 @@ class ToolchainInstallClaimTest {
         every { context.cacheDir } returns File(filesDir, "cache")
         every { context.packageName } returns "com.pocode"
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     @AfterEach
@@ -190,7 +190,7 @@ class ToolchainInstallClaimTest {
             .invoke(m)
 
     /** Where an install notes the tree it is about to write, before it writes it. */
-    private fun marker() = File(filesDir, "home/.vscodroid/toolchain-installing/$pack.json")
+    private fun marker() = File(filesDir, "home/.pocode/toolchain-installing/$pack.json")
 
     /**
      * An install writes down where it is copying BEFORE it copies.
@@ -298,7 +298,7 @@ class ToolchainInstallClaimTest {
     @Test
     fun `a removal is declined while an install of the same pack is copying`() {
         val dir = packDirectory()
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """[{"name":"java","installRoot":"usr/opt/java"}]"""
         )
         val earlier = copiedFile().apply {
@@ -321,7 +321,7 @@ class ToolchainInstallClaimTest {
             "the removal deleted the tree an install is copying into right now",
         )
         assertTrue(
-            File(filesDir, "home/.vscodroid/toolchains.json").readText().contains("\"java\""),
+            File(filesDir, "home/.pocode/toolchains.json").readText().contains("\"java\""),
             "the removal took the record out from under the install that is still running",
         )
         assertEquals(

@@ -82,9 +82,9 @@ class WorkspaceResourcePublicationTest {
         val home = File(filesDir, "home")
         val sensitive = sensitiveLocations(context)
         val refused = listOf(
-            File(home, ".ssh"), File(home, ".vscodroid/data/token"), noBackup, File(noBackup, "secret-storage.key"),
-            File(data, "app_webview_vscodroid"), File(data, "shared_prefs"), File(data, "databases"),
-            File(cache, "webview_vscodroid"), File(home, ".aws"), File(home, ".aws/credentials"),
+            File(home, ".ssh"), File(home, ".pocode/data/token"), noBackup, File(noBackup, "secret-storage.key"),
+            File(data, "app_webview_pocode"), File(data, "shared_prefs"), File(data, "databases"),
+            File(cache, "webview_pocode"), File(home, ".aws"), File(home, ".aws/credentials"),
             File(home, ".gnupg"), File(home, ".config/gh"), File(home, ".docker"), File(home, ".kube"),
             File(home, ".git-credentials"), File(home, ".netrc"), File(home, ".npmrc"),
             // A folder that holds one of them is as readable as the one inside it.
@@ -117,7 +117,7 @@ class WorkspaceResourcePublicationTest {
         }
 
         val serverAsset = File(filesDir, "server/extensions/md/media/m.css").apply { parentFile?.mkdirs(); writeText("css") }
-        val extAsset = File(filesDir, "home/.vscodroid/extensions/pub.ext/logo.png").apply { parentFile?.mkdirs(); writeText("png") }
+        val extAsset = File(filesDir, "home/.pocode/extensions/pub.ext/logo.png").apply { parentFile?.mkdirs(); writeText("png") }
         val projectA = File(filesDir, "projects/app-a").apply { mkdirs() }
         val projectAFile = File(projectA, "diagram.png").apply { writeText("a") }
         val projectBFile = File(filesDir, "projects/app-b/secret.txt").apply { parentFile?.mkdirs(); writeText("b") }

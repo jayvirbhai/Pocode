@@ -55,7 +55,7 @@ class StartColorTest {
         val editor = mockk<SharedPreferences.Editor>(relaxed = true)
         val prefs = mockk<SharedPreferences> { every { edit() } returns editor }
         val context = mockk<Context> {
-            every { getSharedPreferences("vscodroid", Context.MODE_PRIVATE) } returns prefs
+            every { getSharedPreferences("pocode", Context.MODE_PRIVATE) } returns prefs
         }
 
         every { prefs.getInt("page_color", 0) } returns 0
@@ -211,7 +211,7 @@ class StartColorTest {
 
         val prefs = mockk<SharedPreferences>()
         val context = mockk<Context> {
-            every { getSharedPreferences("vscodroid", Context.MODE_PRIVATE) } returns prefs
+            every { getSharedPreferences("pocode", Context.MODE_PRIVATE) } returns prefs
         }
         every { prefs.contains("page_color") } returns false
         assertFalse(hasKeptPageColor(context)) { "a colour is taken as kept where none is" }

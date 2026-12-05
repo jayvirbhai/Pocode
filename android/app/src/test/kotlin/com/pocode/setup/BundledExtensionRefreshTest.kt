@@ -57,15 +57,15 @@ class BundledExtensionRefreshTest {
     private lateinit var context: Context
     private lateinit var assets: AssetManager
 
-    private val dirName = "vscodroid.vscodroid-process-monitor-1.0.0"
+    private val dirName = "pocode.pocode-process-monitor-1.0.0"
 
-    private val extensionsDir by lazy { File(filesDir, "home/.vscodroid/extensions") }
+    private val extensionsDir by lazy { File(filesDir, "home/.pocode/extensions") }
     private val installed by lazy { File(extensionsDir, dirName) }
 
     /** What this build of the APK carries. */
     private val shippedSource = "// the rewritten notification code\n"
     private val shippedManifest =
-        """{"publisher":"vscodroid","name":"vscodroid-process-monitor","version":"1.0.0"}"""
+        """{"publisher":"pocode","name":"pocode-process-monitor","version":"1.0.0"}"""
 
     /** What the previous release left on the device, under the same directory name. */
     private val installedSource = "// the notification code that froze its count\n"
@@ -414,7 +414,7 @@ class BundledExtensionRefreshTest {
         File(installed, "extension.js").writeText(installedSource)
         File(installed, "package.json").writeText(shippedManifest)
         val entry = org.json.JSONObject()
-            .put("identifier", org.json.JSONObject().put("id", "vscodroid.vscodroid-process-monitor"))
+            .put("identifier", org.json.JSONObject().put("id", "pocode.pocode-process-monitor"))
             .put("version", "1.0.0")
             .put("relativeLocation", dirName)
             .put("location", org.json.JSONObject().put("path", installed.absolutePath).put("scheme", "file"))

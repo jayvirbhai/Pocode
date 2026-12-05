@@ -76,8 +76,8 @@ class ToolchainUninstallLibsTest {
         File(libDir, shared).writeText("elf")
         File(libDir, ownOnly).writeText("elf")
 
-        File(filesDir, "home/.vscodroid").mkdirs()
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode").mkdirs()
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """[{"name":"ruby","libs":["$shared","$ownOnly"]}]"""
         )
     }
@@ -133,9 +133,9 @@ class ToolchainUninstallLibsTest {
     @Test
     fun `an uninstall takes the temporary file a killed copy left beside a library`() {
         every { assets.list("usr/lib") } returns arrayOf(shared)
-        val stray = File(libDir, ".vscodroid-1a2b3c-24ffb347-264c-4878-ab2d-bb552c07a03d.tmp~")
+        val stray = File(libDir, ".pocode-1a2b3c-24ffb347-264c-4878-ab2d-bb552c07a03d.tmp~")
             .apply { writeText("half a library") }
-        val neighbor = File(libDir, ".vscodroid-notes").apply { writeText("not a temporary file") }
+        val neighbor = File(libDir, ".pocode-notes").apply { writeText("not a temporary file") }
 
         uninstallSync("ruby")
 
@@ -157,7 +157,7 @@ class ToolchainUninstallLibsTest {
     @Test
     fun `a library another installed toolchain also ships survives`() {
         every { assets.list("usr/lib") } returns emptyArray()
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """
             [{"name":"ruby","libs":["$shared","$ownOnly"]},
              {"name":"java","libs":["$shared"]}]
@@ -196,7 +196,7 @@ class ToolchainUninstallLibsTest {
         File(project, "mygem.rb").writeText("module Mygem; end")
         val root = File(filesDir, "usr/lib/ruby/3.4.0").apply { mkdirs() }
         java.nio.file.Files.createSymbolicLink(File(root, "mygem").toPath(), project.toPath())
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """[{"name":"ruby","installRoot":"usr/lib/ruby","libs":[]}]"""
         )
 

@@ -825,7 +825,7 @@ async function createLogger(loggerType, name, filepath, maxFileSize, maxFiles) {
 	return new Logger(loggerType, name, filepath, maxFileSize, maxFiles);
 }
 
-exports.version = 'vscodroid-js-shim';
+exports.version = 'pocode-js-shim';
 exports.Logger = Logger;
 exports.setLevel = function (level) { globalLevel = level; };
 // Accepted and ignored: writes are synchronous, so every message is already on

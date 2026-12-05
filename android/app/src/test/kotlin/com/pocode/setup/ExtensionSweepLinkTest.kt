@@ -12,7 +12,7 @@ import java.nio.file.Files
  * extensions directory removes a directory.
  *
  * The directory is the user's, not the app's: it is what the server is given as
- * `--extensions-dir`, and it is `~/.vscodroid/extensions` in the bundled
+ * `--extensions-dir`, and it is `~/.pocode/extensions` in the bundled
  * terminal. A link under it is ordinary, from `npm link` or from a hand-made one
  * into a project, and `File.deleteRecursively` follows a directory link because
  * `isDirectory` and `listFiles` both answer for the target. Sweeping a
@@ -30,7 +30,7 @@ class ExtensionSweepLinkTest {
     fun `a directory linked into the extensions directory keeps its files`(@TempDir root: File) {
         val project = File(root, "home/projects/mypkg").apply { mkdirs() }
         File(project, "index.js").writeText("module.exports = 1")
-        val extensions = File(root, "home/.vscodroid/extensions").apply { mkdirs() }
+        val extensions = File(root, "home/.pocode/extensions").apply { mkdirs() }
         val swept = File(extensions, "ms-python.python-2026.3.0")
         Files.createSymbolicLink(swept.toPath(), project.toPath())
 
@@ -47,7 +47,7 @@ class ExtensionSweepLinkTest {
     fun `a link nested inside a swept directory is unlinked, not followed`(@TempDir root: File) {
         val project = File(root, "home/projects/mypkg").apply { mkdirs() }
         File(project, "index.js").writeText("module.exports = 1")
-        val swept = File(root, "home/.vscodroid/extensions/publisher.name-1.0.0").apply { mkdirs() }
+        val swept = File(root, "home/.pocode/extensions/publisher.name-1.0.0").apply { mkdirs() }
         File(swept, "package.json").writeText("{}")
         val nested = File(swept, "node_modules").apply { mkdirs() }
         Files.createSymbolicLink(File(nested, "mypkg").toPath(), project.toPath())
@@ -67,7 +67,7 @@ class ExtensionSweepLinkTest {
      */
     @Test
     fun `a superseded extension directory is removed`(@TempDir root: File) {
-        val swept = File(root, "extensions/vscodroid.vscodroid-welcome-1.7.0").apply { mkdirs() }
+        val swept = File(root, "extensions/pocode.pocode-welcome-1.7.0").apply { mkdirs() }
         File(swept, "package.json").writeText("{}")
         File(swept, "media").apply { mkdirs() }
         File(swept, "media/walkthrough.md").writeText("hello")

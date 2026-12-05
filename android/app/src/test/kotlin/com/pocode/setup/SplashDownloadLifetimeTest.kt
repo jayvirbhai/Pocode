@@ -92,7 +92,7 @@ class SplashDownloadLifetimeTest {
         every { context.cacheDir } returns File(filesDir, "cache")
         every { context.packageName } returns "com.pocode"
         every { context.packageManager } returns packages
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
         val m = ToolchainManager(context).also { manager = it }
         val screen = spyk(mockk<SplashActivity>(relaxed = true), recordPrivateCalls = true)
         every { screen.isFinishing } returns true

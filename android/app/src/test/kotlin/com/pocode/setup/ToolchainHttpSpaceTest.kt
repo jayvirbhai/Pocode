@@ -50,7 +50,7 @@ class ToolchainHttpSpaceTest {
         every { context.filesDir } returns filesDir
         every { context.cacheDir } returns File(filesDir, "cache")
         every { context.packageName } returns "com.pocode"
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
         toolchains = ToolchainManager(context).apply {
             onStateChange = { _, status, _, _, _ ->
                 if (status == AssetPackStatus.FAILED) failed.countDown()
@@ -91,7 +91,7 @@ class ToolchainHttpSpaceTest {
     @Test
     fun `an HTTP reinstall credits a pack's payload across shared directories once`() {
         installedBy("com.example.sideloader")
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """[{"name":"cpp","displayName":"C/C++",
                 "binaries":["usr/bin/clang-21"],
                 "libs":["libLLVM.so","libclang-cpp.so"],
@@ -116,7 +116,7 @@ class ToolchainHttpSpaceTest {
     @Test
     fun `shared directories and redirected payload paths earn no HTTP credit`() {
         installedBy("com.example.sideloader")
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """[{"name":"cpp","displayName":"C/C++",
                 "ownedPaths":["usr/lib","usr/include","usr/lib/redirect"],
                 "binaries":["../outside","usr/bin/link","usr/lib/redirect/large"],

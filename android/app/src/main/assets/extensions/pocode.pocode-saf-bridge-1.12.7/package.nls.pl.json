@@ -1,0 +1,19 @@
+{
+  "displayName": "Pocode Most do Androida",
+  "description": "Polecenia sięgające do Androida: foldery w urządzeniu, przeglądarka, klucze SSH, pamięć, informacje",
+  "command.openFolderFromDevice": "Pocode: Otwórz folder z urządzenia",
+  "command.openRecentFolder": "Pocode: Otwórz ostatni folder",
+  "command.openInBrowser": "Pocode: Otwórz w przeglądarce",
+  "command.generateSshKey": "Pocode: Wygeneruj klucz SSH",
+  "command.copySshPublicKey": "Pocode: Skopiuj klucz publiczny SSH",
+  "command.showStorageUsage": "Pocode: Pokaż zużycie pamięci",
+  "command.manageDeviceFolders": "Pocode: Zarządzaj pamięcią folderów urządzenia",
+  "command.clearCaches": "Pocode: Wyczyść pamięci podręczne",
+  "command.manageToolchains": "Pocode: Zarządzaj narzędziami",
+  "command.toggleExtraKeyRow": "Pocode: Pokaż lub ukryj rząd dodatkowych klawiszy",
+  "command.uiScale": "Pocode: Skala interfejsu",
+  "command.about": "Pocode: Informacje",
+  "command.copyBugReport": "Pocode: Skopiuj raport o błędzie",
+  "command.runFile": "Pocode: Uruchom plik",
+  "viewsWelcome.explorer.deviceFolder": "Aby pracować z folderem w pamięci urządzenia, na przykład z folderem w Documents lub Download, otwórz go z urządzenia, aby były widoczne także pliki zapisane w nim przez inne aplikacje.\n[Otwórz folder z urządzenia](command:pocode.openFolderFromDevice)"
+}

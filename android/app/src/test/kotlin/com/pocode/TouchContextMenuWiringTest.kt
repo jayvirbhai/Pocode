@@ -95,7 +95,7 @@ class TouchContextMenuWiringTest {
             "inMenu(this)" to "the refusal reaches beyond menus: an action widget or a select dropdown " +
                 "that closes on blur can then never lose focus, and a tap outside leaves it open",
             "matchMedia(COARSE)" to "the refusal applies to a fine pointer",
-            "__vscodroidImeVisible !== false" to "the refusal applies with the keyboard down or a " +
+            "__pocodeImeVisible !== false" to "the refusal applies with the keyboard down or a " +
                 "hardware keyboard in use, so Enter and arrows edit the file behind an open menu",
             "return;" to "the refusal no longer refuses anything",
         ).forEach { (name, why) -> assertTrue(refusal.contains(name), why) }
@@ -109,14 +109,14 @@ class TouchContextMenuWiringTest {
     fun `the page is told whether the soft keyboard is up`() {
         val setup = body("private fun setupExtraKeyRow(")
         assertTrue(
-            setup.contains("onImeVisibilityChanged") && setup.contains("__vscodroidImeVisible"),
+            setup.contains("onImeVisibilityChanged") && setup.contains("__pocodeImeVisible"),
             "the keyboard's state no longer reaches the page, so the focus refusal cannot tell a " +
                 "soft keyboard it must protect from a hardware one it must not get in the way of",
         )
         val script = scriptBody("internal fun MainActivity.injectTouchContextMenu(")
         assertTrue(
             script.contains("extraKeyRow?.imeVisible") &&
-                script.indexOf("__vscodroidImeVisible = reported") < script.indexOf("__vscodroidTouchContextMenu) return"),
+                script.indexOf("__pocodeImeVisible = reported") < script.indexOf("__pocodeTouchContextMenu) return"),
             "a new document does not start from the last reported keyboard state, or reads it " +
                 "only on the first injection",
         )
@@ -142,7 +142,7 @@ class TouchContextMenuWiringTest {
         // bubble, so outside the capture phase the listener never sees the button's turn.
         val listener = listener(script, "'-monaco-gesturetap'")
         assertTrue(
-            listener.contains("stopImmediatePropagation") && listener.contains("__vscodroidMenuItemTap") &&
+            listener.contains("stopImmediatePropagation") && listener.contains("__pocodeMenuItemTap") &&
                 listener.contains(".menubar-menu-items-holder"),
             "the tap listener no longer marks a tap from inside the menu and stops it at the button, " +
                 "so the button's own listener reopens the menu and a picker it opened closes",

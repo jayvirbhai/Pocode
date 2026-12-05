@@ -125,7 +125,7 @@ private const val MAX_TRACKED_SIGN_INS = 32
  * This is what separates a sign-in launch from a documentation link, and it is a
  * fact about the URL rather than a guess about it. `callback.html` refuses to run
  * without a `vscode-reqid` (`throw new Error('Missing id')`), and the id it
- * relays on to `vscodroid://callback` is that same parameter read back out of its
+ * relays on to `pocode://callback` is that same parameter read back out of its
  * own address. So a callback can only exist for a request whose id was carried
  * out of this app in the address it opened, as `redirect_uri`, inside `state`, or
  * wherever else the provider echoes it back, and a URL carrying none can produce
@@ -155,7 +155,7 @@ private val AUTH_REQUEST_ID = Regex("""vscode-reqid(?:=|%(?:25)*3[Dd])(\d+)""")
  * The secret the workbench mints into the callback URL it hands an extension,
  * read out of the address this app is asked to open.
  *
- * Patch 0019 pushes `vscodroid-nonce=<32 hex>` beside `vscode-reqid`, so it
+ * Patch 0019 pushes `pocode-nonce=<32 hex>` beside `vscode-reqid`, so it
  * arrives here inside the provider's `redirect_uri` and comes back in the query
  * the browser is redirected to. Encoding-tolerant for the reason
  * [AUTH_REQUEST_ID] is: the callback URL is a parameter of the URL being opened,
@@ -166,7 +166,7 @@ private val AUTH_REQUEST_ID = Regex("""vscode-reqid(?:=|%(?:25)*3[Dd])(\d+)""")
  * two would leave this reading the first, which is refused on arrival rather
  * than accepted for the wrong launch.
  */
-private val AUTH_CALLBACK_NONCE = Regex("""vscodroid-nonce(?:=|%(?:25)*3[Dd])([0-9a-f]{32})""")
+private val AUTH_CALLBACK_NONCE = Regex("""pocode-nonce(?:=|%(?:25)*3[Dd])([0-9a-f]{32})""")
 
 /**
  * How many request ids one address may record.
@@ -201,7 +201,7 @@ internal fun authCallbackNonceIn(url: String): String? =
  */
 private val UNENCODED_CALLBACK_STATE = Regex(
     """(?<=[?&])state=(http://127\.0\.0\.1:\d+(?:/[A-Za-z0-9._~-]+){0,8}/callback)%253F""" +
-        """(vscode-reqid=\d+&vscodroid-nonce=[0-9a-f]{32}""" +
+        """(vscode-reqid=\d+&pocode-nonce=[0-9a-f]{32}""" +
         """&vscode-scheme=[A-Za-z0-9._~-]+&vscode-authority=[A-Za-z0-9._~-]+)""" +
         """(?=$|#|&(?!vscode-))"""
 )
@@ -259,7 +259,7 @@ internal val OPEN_URL_NO_HANDLER = R.string.open_url_no_handler
  * place in every language and no translation can move it.
  *
  * One caller substitutes a scheme rather than a class name: the refusal of this
- * app's own `vscodroid://callback` in [AndroidBridge.openExternalUrl], which
+ * app's own `pocode://callback` in [AndroidBridge.openExternalUrl], which
  * fails before any launch is attempted and so has no exception to name. The
  * argument is the cause either way, and the scheme is the cause there.
  */
@@ -770,7 +770,7 @@ class AndroidBridge(
      * to this method, while an ordinary link navigation reaches
      * `PocodeWebViewClient.shouldOverrideUrlLoading`, which filtered nothing.
      * Same click, same URL, two outcomes, one of them silent. Both routes now
-     * refuse exactly one address, this app's own `vscodroid://callback`, for the
+     * refuse exactly one address, this app's own `pocode://callback`, for the
      * reason given at the refusal below; nothing else is judged on either.
      *
      * The session token above still gates the call, and that is a different
@@ -806,7 +806,7 @@ class AndroidBridge(
             // The one destination this method judges, and it is refused before
             // anything is armed rather than merely left unarmed.
             //
-            // `vscodroid://callback` is this app's own sign-in relay. Its VIEW
+            // `pocode://callback` is this app's own sign-in relay. Its VIEW
             // filter is exported and BROWSABLE, so handing one to `startActivity`
             // delivers it straight back into `MainActivity.onNewIntent`. While this
             // test sat BELOW the arming, one call both opened the ten-minute window
@@ -835,7 +835,7 @@ class AndroidBridge(
             // another process, and a browser that answers instantly would otherwise
             // be able to return before the window it needs is open. Both, and not
             // only the Custom Tabs half, because both return by the same
-            // `vscodroid://callback`: a sign-in page on plain http, the shape this
+            // `pocode://callback`: a sign-in page on plain http, the shape this
             // method exists to serve on a LAN, that arms nothing hangs with the
             // callback refused and nothing said.
             //
@@ -908,7 +908,7 @@ class AndroidBridge(
             put("android", Build.VERSION.SDK_INT)
             put("api", Build.VERSION.SDK_INT)
             put("manufacturer", Build.MANUFACTURER)
-            put("vscodroid_version", getVersionName())
+            put("pocode_version", getVersionName())
             put("screen_width", displayMetrics.widthPixels)
             put("screen_height", displayMetrics.heightPixels)
             put("screen_density", displayMetrics.density)
@@ -1538,7 +1538,7 @@ class AndroidBridge(
                 return result.toString()
             }
 
-            val keyComment = if (comment.isBlank()) "vscodroid@android" else comment
+            val keyComment = if (comment.isBlank()) "pocode@android" else comment
             val temporary = Files.createTempDirectory(context.filesDir.toPath(), KEYGEN_STAGE_PREFIX).toFile()
             stage = temporary
             val stagedKey = File(temporary, "id_ed25519")
@@ -1758,7 +1758,7 @@ class AndroidBridge(
      * The comment field is deliberately NOT reported, and it used to be. A public
      * key line's third field is conventionally `user@host` or an email address,
      * so for any key the user imported rather than generated here it is a personal
-     * identifier; the generated default, `vscodroid@android`, is the only one that
+     * identifier; the generated default, `pocode@android`, is the only one that
      * carries nothing. This command is on the BroadcastChannel relay, whose
      * answers are broadcast to every listener sharing the workbench's origin, and
      * nothing in the app or in the bundled extensions ever read the field.

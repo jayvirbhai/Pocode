@@ -328,7 +328,7 @@ class KeyInjectorLatchTest {
                 "usually focused before it. It reads:\n$installed"
         )
         assertTrue(
-            installed.contains("__vscodroid_hooked"),
+            installed.contains("__pocode_hooked"),
             "every focusin adds another compositionstart listener to the same " +
                 "EditContext. It reads:\n$installed"
         )

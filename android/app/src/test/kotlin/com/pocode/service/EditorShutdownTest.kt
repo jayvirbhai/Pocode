@@ -52,7 +52,7 @@ class EditorShutdownTest {
         every { Logger.e(any(), any(), any()) } just Runs
         mockkObject(Environment)
         val script = File(temp, "bootstrap.sh").apply {
-            writeText("#!/bin/sh\nprintf '%s' \"\$VSCODROID_SERVER_RUN_ID\" > run-id\n")
+            writeText("#!/bin/sh\nprintf '%s' \"\$POCODE_SERVER_RUN_ID\" > run-id\n")
             check(setExecutable(true))
         }
         every { Environment.getNodePath(any()) } returns script.path
@@ -82,7 +82,7 @@ class EditorShutdownTest {
     @Test
     fun `stop ends a surviving editor after its bootstrap has already exited`() {
         val child = ProcessBuilder("/bin/sleep", "30").apply {
-            environment()["VSCODROID_SERVER_RUN_ID"] = runId
+            environment()["POCODE_SERVER_RUN_ID"] = runId
         }.start()
         try {
             val pid = (Process::class.java.getMethod("pid").invoke(child) as Long).toInt()
@@ -201,7 +201,7 @@ class EditorShutdownTest {
         record(8123)
         manager.terminateRecordedProcess = {
             signals += "TERM $it"
-            File(temp, "proc/$it/environ").writeText("VSCODROID_SERVER_RUN_ID=another-run\u0000")
+            File(temp, "proc/$it/environ").writeText("POCODE_SERVER_RUN_ID=another-run\u0000")
         }
         manager.killRecordedProcess = { signals += "KILL $it" }
 
@@ -219,7 +219,7 @@ class EditorShutdownTest {
         manager.terminateRecordedProcess = {
             signals += "TERM $it"
             File(temp, "proc/${if (it == 8123) 8124 else 8123}").takeIf { dir -> dir.isDirectory }
-                ?.let { dir -> File(dir, "environ").writeText("VSCODROID_SERVER_RUN_ID=another-run\u0000") }
+                ?.let { dir -> File(dir, "environ").writeText("POCODE_SERVER_RUN_ID=another-run\u0000") }
             File(temp, "proc/$it").deleteRecursively()
         }
         manager.killRecordedProcess = { signals += "KILL $it" }
@@ -263,7 +263,7 @@ class EditorShutdownTest {
         manager.terminateRecordedProcess = { signals += "TERM $it" }
         manager.killRecordedProcess = { signals += "KILL $it" }
         record(8123)
-        File(temp, "proc/8123/environ").writeText("VSCODROID_SERVER_RUN_ID=replacement\u0000")
+        File(temp, "proc/8123/environ").writeText("POCODE_SERVER_RUN_ID=replacement\u0000")
         bootstrap(alive = true, exits = true) {
             unrecordedChild(8124, "another-run")
             unrecordedChild(8125, runId, entry = "user-script.js")
@@ -325,7 +325,7 @@ class EditorShutdownTest {
         val environment = mutableMapOf<String, String>()
         every { anyConstructed<ProcessBuilder>().environment() } returns environment
         every { anyConstructed<ProcessBuilder>().start() } answers {
-            rejectedRun = environment.getValue("VSCODROID_SERVER_RUN_ID")
+            rejectedRun = environment.getValue("POCODE_SERVER_RUN_ID")
             manager.stopServer()
             rejected
         }
@@ -383,7 +383,7 @@ class EditorShutdownTest {
         val environment = mutableMapOf<String, String>()
         every { anyConstructed<ProcessBuilder>().environment() } returns environment
         every { anyConstructed<ProcessBuilder>().start() } answers {
-            rejectedRun = environment.getValue("VSCODROID_SERVER_RUN_ID")
+            rejectedRun = environment.getValue("POCODE_SERVER_RUN_ID")
             manager.stopServer()
             rejected
         }
@@ -428,7 +428,7 @@ class EditorShutdownTest {
     ) {
         val directory = File(temp, "proc/$pid").apply { mkdirs() }
         File(directory, "status").writeText("Uid:\t$uid\t$uid\t$uid\t$uid\n")
-        File(directory, "environ").writeText("VSCODROID_SERVER_RUN_ID=$owner\u0000")
+        File(directory, "environ").writeText("POCODE_SERVER_RUN_ID=$owner\u0000")
         File(directory, "cmdline").writeText(
             executable + "\u0000--max-old-space-size=512\u0000" +
                 File(temp, "server/vscode-reh/out/$entry").path + "\u0000",
@@ -472,7 +472,7 @@ class EditorShutdownTest {
         val replacing = Thread {
             FileOutputStream(environ).use { pipe ->
                 record(8124, owner = "replacement")
-                pipe.write("VSCODROID_SERVER_RUN_ID=$original\u0000".toByteArray())
+                pipe.write("POCODE_SERVER_RUN_ID=$original\u0000".toByteArray())
             }
         }.apply { isDaemon = true; start() }
 
@@ -502,7 +502,7 @@ class EditorShutdownTest {
     @Test
     fun `stop does not kill a pid reused by another editor run`() {
         record(8123)
-        File(temp, "proc/8123/environ").writeText("VSCODROID_SERVER_RUN_ID=replacement\u0000")
+        File(temp, "proc/8123/environ").writeText("POCODE_SERVER_RUN_ID=replacement\u0000")
         manager.stopServer()
         assertTrue(killed.isEmpty())
     }
@@ -604,7 +604,7 @@ class EditorShutdownTest {
             parentFile!!.mkdirs()
             writeText("/lib/libnode.so\u0000/data/server/vscode-reh/out/server-main.js\u0000")
         }
-        File(temp, "proc/$pid/environ").writeText("VSCODROID_SERVER_RUN_ID=$owner\u0000")
+        File(temp, "proc/$pid/environ").writeText("POCODE_SERVER_RUN_ID=$owner\u0000")
     }
 
     private fun bootstrap(alive: Boolean, exits: Boolean, waiting: () -> Unit = {}) {

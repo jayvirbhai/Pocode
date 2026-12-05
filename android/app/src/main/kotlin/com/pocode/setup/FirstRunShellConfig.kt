@@ -762,7 +762,7 @@ internal fun FirstRunSetup.createNpmWrappersImpl() {
     // owned because it has to track nativeLibraryDir, which Android moves on
     // every reinstall, and because npm's fallback is a POSIX shell while this
     // app's scripts assume bash. `os=android` is owned because npm itself runs
-    // with process.platform reading "linux" (VSCODROID_PLATFORM_FIX in
+    // with process.platform reading "linux" (POCODE_PLATFORM_FIX in
     // [npmBashFunctions]), and with no `os` set that is the platform it picks
     // optional dependencies for. Rollup, rolldown and lightningcss ship their
     // native part as android-arm64 packages, and Vite stops at "Cannot find
@@ -1011,7 +1011,7 @@ internal fun FirstRunSetup.repairTruncatedSetupFilesImpl() {
                 //
                 // Text after the header is kept aside before the rewrite, and the rewrite waits
                 // for the next launch if it cannot be kept.
-                val aside = File(context.filesDir, "home/.vscodroid/bashrc.before-repair")
+                val aside = File(context.filesDir, "home/.pocode/bashrc.before-repair")
                 val kept = !beyondHeader || run {
                     aside.parentFile?.mkdirs()
                     // The same text again is a rewrite that failed after the text was kept. Anything
@@ -1176,7 +1176,7 @@ internal fun FirstRunSetup.ensureToolchainEnvSourcingImpl() {
             val block = """
 
 # On-demand toolchain env vars
-[ -f "${'$'}HOME/.vscodroid/toolchain-env.sh" ] && . "${'$'}HOME/.vscodroid/toolchain-env.sh"
+[ -f "${'$'}HOME/.pocode/toolchain-env.sh" ] && . "${'$'}HOME/.pocode/toolchain-env.sh"
 """
             if (writeAtomically(bashrc, throughLink = true) { it.write(existing); it.write(block.toByteArray()) }) {
                 Logger.i(tag, "Appended toolchain-env.sh sourcing to .bashrc")
@@ -1265,7 +1265,7 @@ internal fun FirstRunSetup.createBashEnvFileImpl() {
     // platform-fix.js reaches a shell through NODE_OPTIONS, and VS Code deletes
     // NODE_OPTIONS from the extension host's environment. A bash the extension
     // host starts, the Claude Code panel's Bash tool among them, would then run
-    // npm() with no preload to read VSCODROID_PLATFORM_FIX, so a package whose
+    // npm() with no preload to read POCODE_PLATFORM_FIX, so a package whose
     // install script rejects android fails there and works in a terminal. Put
     // back once here, for every non-interactive shell and the node processes
     // under it; a terminal's shell already carries it and is left alone.
@@ -1282,7 +1282,7 @@ esac
         pipBashFunctions() + sshBashFunction() + scpBashFunction() + sftpBashFunction() + """
 
 # On-demand toolchain env vars
-[ -f "${'$'}HOME/.vscodroid/toolchain-env.sh" ] && . "${'$'}HOME/.vscodroid/toolchain-env.sh"
+[ -f "${'$'}HOME/.pocode/toolchain-env.sh" ] && . "${'$'}HOME/.pocode/toolchain-env.sh"
 """
     if (envFile.isFile && runCatching { envFile.readText() }.getOrNull() == content) return
 
@@ -1354,7 +1354,7 @@ internal fun FirstRunSetup.ensurePromptFixImpl() {
         // put first. `writeText` truncates and then writes, so a rewrite killed
         // partway left a .bashrc that opened with [PROMPT_MARKER_CURRENT] --
         // the very string the early return above reads -- and ended wherever
-        // the write stopped: an unclosed `__vscodroid_prompt()` body, no
+        // the write stopped: an unclosed `__pocode_prompt()` body, no
         // PROJECTS_DIR, no cd into the workspace. Every later launch read the
         // marker, concluded the block was current and returned, so the terminal
         // opened on a syntax error that nothing would ever repair. Nothing
@@ -1439,24 +1439,24 @@ internal fun FirstRunSetup.ensureStartupDirGuardImpl() {
  * definitions. bash takes the last one, so that is the one that runs, and
  * appending is the only way to change a file the user is free to edit.
  */
-private val npmBlockMarker = "__vscodroid_symlink_note()"
+private val npmBlockMarker = "__pocode_symlink_note()"
 
 
 private fun npmBashFunctions(): String = """
 
 # npm/npx: shell functions (SELinux blocks exec of scripts under filesDir)
-# VSCODROID_PLATFORM_FIX=1: override process.platform to "linux" for npm only
+# POCODE_PLATFORM_FIX=1: override process.platform to "linux" for npm only
 # (child processes like Rollup/esbuild see real "android" platform)
 # --prefer-offline: use local cache first, saves time on slow mobile connections
 npm() {
-    VSCODROID_PLATFORM_FIX=1 node "${'$'}PREFIX/lib/node_modules/npm/bin/npm-cli.js" --prefer-offline "${'$'}@"
+    POCODE_PLATFORM_FIX=1 node "${'$'}PREFIX/lib/node_modules/npm/bin/npm-cli.js" --prefer-offline "${'$'}@"
     # Captured before anything else runs, and handed back below, so wrapping the
     # command cannot change what a script or a task sees.
     local __npm_status=${'$'}?
-    [ ${'$'}__npm_status -eq 0 ] || __vscodroid_symlink_note
+    [ ${'$'}__npm_status -eq 0 ] || __pocode_symlink_note
     return ${'$'}__npm_status
 }
-npx() { VSCODROID_PLATFORM_FIX=1 node "${'$'}PREFIX/lib/node_modules/npm/bin/npx-cli.js" "${'$'}@"; }
+npx() { POCODE_PLATFORM_FIX=1 node "${'$'}PREFIX/lib/node_modules/npm/bin/npx-cli.js" "${'$'}@"; }
 
 # One line of cause when npm fails somewhere that cannot hold a symbolic link.
 # npm writes node_modules/.bin/<name> as a link for every package that ships an
@@ -1471,20 +1471,20 @@ npx() { VSCODROID_PLATFORM_FIX=1 node "${'$'}PREFIX/lib/node_modules/npm/bin/npx
 # per shell, because it is a property of the folder rather than of the command,
 # and on stderr, because BASH_ENV is read by the shell behind every $(...) and
 # stdout there belongs to whoever wrote the substitution.
-__vscodroid_symlink_note() {
-    [ -n "${'$'}{__VSCODROID_SYMLINK_NOTED-}" ] && return 0
+__pocode_symlink_note() {
+    [ -n "${'$'}{__POCODE_SYMLINK_NOTED-}" ] && return 0
     # A directory nobody may write refuses the probe for its own reason, and a
     # note blaming symlinks for that would be wrong.
     [ -w . ] || return 0
-    local probe=".vscodroid-symlink-probe.${'$'}${'$'}"
+    local probe=".pocode-symlink-probe.${'$'}${'$'}"
     if ln -s . "${'$'}probe" 2>/dev/null; then
         rm -f "${'$'}probe" 2>/dev/null
         return 0
     fi
-    __VSCODROID_SYMLINK_NOTED=1
-    echo "vscodroid: this folder is on shared storage, which cannot hold symbolic links," >&2
-    echo "vscodroid: so npm cannot create node_modules/.bin here. Move the project to" >&2
-    echo "vscodroid: internal storage and open it there:  mv \"${'$'}PWD\" ~/" >&2
+    __POCODE_SYMLINK_NOTED=1
+    echo "pocode: this folder is on shared storage, which cannot hold symbolic links," >&2
+    echo "pocode: so npm cannot create node_modules/.bin here. Move the project to" >&2
+    echo "pocode: internal storage and open it there:  mv \"${'$'}PWD\" ~/" >&2
 }
 """
 
@@ -1533,7 +1533,7 @@ $PIP_BLOCK_HEADER pip is installed as a library, not as a program:
 # pip gets the one line -m prints; run_module raised the same error as a
 # traceback through these lines.
 pip() {
-    local __pip_errors="${'$'}{TMPDIR:-/tmp}/vscodroid-pip.${'$'}{BASHPID:-${'$'}${'$'}}.log"
+    local __pip_errors="${'$'}{TMPDIR:-/tmp}/pocode-pip.${'$'}{BASHPID:-${'$'}${'$'}}.log"
     # Recorded through ||, which errexit ignores, so under set -e a failed install
     # still removes its file and still returns pip's own status.
     local __pip_status=0
@@ -1550,7 +1550,7 @@ try:
 except OSError:
     pass
 runpy._run_module_as_main("pip")' "${'$'}__pip_errors" "${'$'}@" || __pip_status=${'$'}?
-    __vscodroid_pip_explain "${'$'}__pip_status" "${'$'}__pip_errors" "${'$'}@"
+    __pocode_pip_explain "${'$'}__pip_status" "${'$'}__pip_errors" "${'$'}@"
     rm -f "${'$'}__pip_errors"
     return ${'$'}__pip_status
 }
@@ -1580,7 +1580,7 @@ pip3() { pip "${'$'}@"; }
 # subshell, so the flag is set where it cannot be seen again and a session that
 # only ever pipes pip can be told twice. Measured: two plain `pip install` runs
 # print it once, two piped runs print it once each. Not worth a state file.
-__vscodroid_pip_explain() {
+__pocode_pip_explain() {
     local __status=${'$'}1 __errors=${'$'}2 __arg __command= __tk= __value=
     shift 2
     # The subcommand is the first word that is not an option: `pip -q install x`.
@@ -1611,17 +1611,17 @@ __vscodroid_pip_explain() {
     done
     [ "${'$'}__command" = install ] || return 0
     if [ -n "${'$'}__tk" ]; then
-        echo "vscodroid: tkinter and turtle are not included, and pip cannot add them;" >&2
-        echo "vscodroid: 'tk' on PyPI is an unrelated package." >&2
+        echo "pocode: tkinter and turtle are not included, and pip cannot add them;" >&2
+        echo "pocode: 'tk' on PyPI is an unrelated package." >&2
         echo "vscodroid: https://rmyndharis.github.io/VSCodroid/guide.html#python-packages-written-in-c" >&2
     fi
     [ "${'$'}__status" -eq 0 ] && return 0
-    [ -n "${'$'}{__VSCODROID_PIP_NOTED-}" ] && return 0
+    [ -n "${'$'}{__POCODE_PIP_NOTED-}" ] && return 0
     grep -qE 'Failed building |metadata.generation.failed| when getting requirements to build' "${'$'}__errors" 2>/dev/null || return 0
-    __VSCODROID_PIP_NOTED=1
-    echo "vscodroid: a package failed to build. Native builds may need the optional C/C++ toolchain" >&2
-    echo "vscodroid: and Android-compatible dependencies, or a compatible prebuilt wheel." >&2
-    echo "vscodroid: Check pip's error output for the cause." >&2
+    __POCODE_PIP_NOTED=1
+    echo "pocode: a package failed to build. Native builds may need the optional C/C++ toolchain" >&2
+    echo "pocode: and Android-compatible dependencies, or a compatible prebuilt wheel." >&2
+    echo "pocode: Check pip's error output for the cause." >&2
     echo "vscodroid: https://rmyndharis.github.io/VSCodroid/guide.html#python-packages-written-in-c" >&2
 }
 """
@@ -1828,7 +1828,7 @@ claude() {
     # the most recently installed candidate; -nt is a bash builtin, so this
     # leans on nothing external. [Aa] covers a gallery serving the publisher
     # name lowercased.
-    for c in "${'$'}HOME"/.vscodroid/extensions/[Aa]nthropic.claude-code-*/resources/native-binary/claude; do
+    for c in "${'$'}HOME"/.pocode/extensions/[Aa]nthropic.claude-code-*/resources/native-binary/claude; do
         [ -f "${'$'}c" ] || continue
         if [ -z "${'$'}cli" ] || [ "${'$'}c" -nt "${'$'}cli" ]; then cli="${'$'}c"; fi
     done
@@ -1874,7 +1874,7 @@ claude() {
     # the most recently installed candidate; -nt is a bash builtin, so this
     # leans on nothing external. [Aa] covers a gallery serving the publisher
     # name lowercased.
-    for c in "${'$'}HOME"/.vscodroid/extensions/[Aa]nthropic.claude-code-*/resources/native-binary/claude; do
+    for c in "${'$'}HOME"/.pocode/extensions/[Aa]nthropic.claude-code-*/resources/native-binary/claude; do
         [ -f "${'$'}c" ] || continue
         if [ -z "${'$'}cli" ] || [ "${'$'}c" -nt "${'$'}cli" ]; then cli="${'$'}c"; fi
     done
@@ -2088,7 +2088,7 @@ internal fun FirstRunSetup.bashrcText(): String {
         alias ll='ls -la'
 
         # On-demand toolchain env vars
-        [ -f "${'$'}HOME/.vscodroid/toolchain-env.sh" ] && . "${'$'}HOME/.vscodroid/toolchain-env.sh"
+        [ -f "${'$'}HOME/.pocode/toolchain-env.sh" ] && . "${'$'}HOME/.pocode/toolchain-env.sh"
     """.trimIndent() + "\n\n" + STARTUP_DIR_BLOCK + "\n"
 }
 
@@ -2247,7 +2247,7 @@ private const val BASH_ENV_HEADER = """# Pocode: sourced by NON-INTERACTIVE bash
  * There is no remembered folder here, and that is the point rather than an
  * omission. This block runs only when no workspace folder is open, so a folder
  * remembered from an earlier session is by construction not the one the user was
- * working in. The v1 shape read `~/.vscodroid_folder`, which was written only
+ * working in. The v1 shape read `~/.pocode_folder`, which was written only
  * when a device folder was opened through the picker and was never cleared, so a
  * device that had opened one once sent every later empty-window shell into that
  * mirror, where a write reaches nothing until the folder is opened again.
@@ -2272,9 +2272,9 @@ private const val BASH_ENV_HEADER = """# Pocode: sourced by NON-INTERACTIVE bash
  */
 private const val STARTUP_DIR_VERSION = "v2"
 
-private const val STARTUP_DIR_BEGIN = "# >>> vscodroid startup dir"
+private const val STARTUP_DIR_BEGIN = "# >>> pocode startup dir"
 
-private const val STARTUP_DIR_END = "# <<< vscodroid startup dir"
+private const val STARTUP_DIR_END = "# <<< pocode startup dir"
 
 private const val STARTUP_DIR_MARKER_CURRENT = "$STARTUP_DIR_BEGIN $STARTUP_DIR_VERSION >>>"
 
@@ -2309,26 +2309,26 @@ private val STARTUP_DIR_BLOCK = """
  * nothing here and is left as they wrote it.
  */
 private val LEGACY_STARTUP_DIR_BLOCK_V1 = """
-    # >>> vscodroid startup dir v1 >>>
+    # >>> pocode startup dir v1 >>>
     # Start in the active folder ONLY when this shell was given no directory of
     # its own. See FirstRunSetup.ensureStartupDirGuard for why the test is -ef.
     if [ "${'$'}PWD" -ef "${'$'}HOME" ]; then
-        if [ -f "${'$'}HOME/.vscodroid_folder" ]; then
-            __folder="${'$'}(cat "${'$'}HOME/.vscodroid_folder" 2>/dev/null)"
+        if [ -f "${'$'}HOME/.pocode_folder" ]; then
+            __folder="${'$'}(cat "${'$'}HOME/.pocode_folder" 2>/dev/null)"
             [ -d "${'$'}__folder" ] && cd "${'$'}__folder" 2>/dev/null || cd "${'$'}PROJECTS_DIR" 2>/dev/null || true
             unset __folder
         else
             cd "${'$'}PROJECTS_DIR" 2>/dev/null || true
         fi
     fi
-    # <<< vscodroid startup dir v1 <<<
+    # <<< pocode startup dir v1 <<<
 """.trimIndent()
 
 
 private val LEGACY_STARTUP_DIR_BLOCK = """
     # Start in the active folder (SAF or default projects dir)
-    if [ -f "${'$'}HOME/.vscodroid_folder" ]; then
-        __folder="${'$'}(cat "${'$'}HOME/.vscodroid_folder" 2>/dev/null)"
+    if [ -f "${'$'}HOME/.pocode_folder" ]; then
+        __folder="${'$'}(cat "${'$'}HOME/.pocode_folder" 2>/dev/null)"
         [ -d "${'$'}__folder" ] && cd "${'$'}__folder" 2>/dev/null || cd "${'$'}PROJECTS_DIR" 2>/dev/null || true
         unset __folder
     else
@@ -2339,9 +2339,9 @@ private val LEGACY_STARTUP_DIR_BLOCK = """
 
 private const val PROMPT_VERSION = "v3"
 
-private const val PROMPT_BEGIN = "# >>> vscodroid prompt"
+private const val PROMPT_BEGIN = "# >>> pocode prompt"
 
-private const val PROMPT_END = "# <<< vscodroid prompt"
+private const val PROMPT_END = "# <<< pocode prompt"
 
 private const val PROMPT_MARKER_CURRENT = "$PROMPT_BEGIN $PROMPT_VERSION >>>"
 
@@ -2358,7 +2358,7 @@ private val PROMPT_BLOCK = """
     # PROMPT_COMMAND with an empty PS1, dating from when the terminal was a pipe
     # rather than a PTY: readline could not measure that at all, and VS Code's
     # shell integration ended up wrapping an empty string.
-    __vscodroid_prompt() {
+    __pocode_prompt() {
         local dir="${'$'}PWD"
         # The tilde must be escaped. bash expands tildes in a substitution's
         # replacement text, so a bare one turns back into the home path and the
@@ -2383,10 +2383,10 @@ private val PROMPT_BLOCK = """
                 *)   dir="[saf]" ;;
             esac
         fi
-        __vscodroid_dir="${'$'}dir"
+        __pocode_dir="${'$'}dir"
     }
-    PROMPT_COMMAND=__vscodroid_prompt
-    PS1='\[\033[32m\]${'$'}{__vscodroid_dir}\[\033[0m\] \${'$'} '
+    PROMPT_COMMAND=__pocode_prompt
+    PS1='\[\033[32m\]${'$'}{__pocode_dir}\[\033[0m\] \${'$'} '
     $PROMPT_END $PROMPT_VERSION <<<
 """.trimIndent()
 
@@ -2395,7 +2395,7 @@ private val PROMPT_BLOCK = """
  * Anchors for a prompt block written before the versioned markers existed: the
  * shape shipped in v1.0.0, which printed from PROMPT_COMMAND with an empty PS1.
  */
-private const val PROMPT_ANCHOR_START = "__vscodroid_prompt() {"
+private const val PROMPT_ANCHOR_START = "__pocode_prompt() {"
 
 private const val PROMPT_ANCHOR_END = "PS1=''"
 

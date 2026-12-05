@@ -33,7 +33,7 @@ class WriteAtomicallyTest {
     lateinit var dir: File
 
     private fun tempFiles() = dir.listFiles()?.filter {
-        it.name.startsWith(".vscodroid-") && it.name.endsWith(".tmp~")
+        it.name.startsWith(".pocode-") && it.name.endsWith(".tmp~")
     } ?: emptyList()
 
     @Test
@@ -182,7 +182,7 @@ class WriteAtomicallyTest {
         // The first write into a directory sweeps strays, and this test is about a name taken after that.
         assertTrue(writeAtomically(File(dir, "warm")) { it.write("warm".toByteArray()) })
         val id = UUID.fromString("24ffb347-264c-4878-ab2d-bb552c07a03d")
-        val occupied = File(dir, ".vscodroid-${Integer.toUnsignedString(dest.name.hashCode(), 16)}-$id.tmp~").apply { writeText("existing neighbor") }
+        val occupied = File(dir, ".pocode-${Integer.toUnsignedString(dest.name.hashCode(), 16)}-$id.tmp~").apply { writeText("existing neighbor") }
         var entered = false
         mockkStatic(UUID::class)
         try {
@@ -203,11 +203,11 @@ class WriteAtomicallyTest {
      */
     @Test
     fun `the first write into a directory sweeps the temporary files a dead process left`() {
-        val ofThisFile = File(dir, ".vscodroid-${Integer.toUnsignedString("payload.so".hashCode(), 16)}-24ffb347-264c-4878-ab2d-bb552c07a03d.tmp~")
+        val ofThisFile = File(dir, ".pocode-${Integer.toUnsignedString("payload.so".hashCode(), 16)}-24ffb347-264c-4878-ab2d-bb552c07a03d.tmp~")
             .apply { writeText("half a payload") }
-        val ofAnotherFile = File(dir, ".vscodroid-1f-5d1c9a3e-0b6f-4c38-9c1f-7d3a2f4e8b10.tmp~")
+        val ofAnotherFile = File(dir, ".pocode-1f-5d1c9a3e-0b6f-4c38-9c1f-7d3a2f4e8b10.tmp~")
             .apply { writeText("half of another file") }
-        val neighbor = File(dir, ".vscodroid-backup").apply { writeText("not a temporary file") }
+        val neighbor = File(dir, ".pocode-backup").apply { writeText("not a temporary file") }
         val dest = File(dir, "payload.so")
 
         assertTrue(writeAtomically(dest) { it.write("whole".toByteArray()) })
@@ -222,7 +222,7 @@ class WriteAtomicallyTest {
     @Test
     fun `a directory is swept once and not again by every write into it`() {
         assertTrue(writeAtomically(File(dir, "first")) { it.write("1".toByteArray()) })
-        val late = File(dir, ".vscodroid-2a-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e32.tmp~")
+        val late = File(dir, ".pocode-2a-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e32.tmp~")
             .apply { writeText("a stray after the sweep") }
 
         assertTrue(writeAtomically(File(dir, "second")) { it.write("2".toByteArray()) })
@@ -232,8 +232,8 @@ class WriteAtomicallyTest {
 
     @Test
     fun `a file that only begins and ends like a temporary file is left by the sweep`() {
-        val alike = File(dir, ".vscodroid-notes.tmp~").apply { writeText("a person's file") }
-        val stray = File(dir, ".vscodroid-2a-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e32.tmp~").apply { writeText("half") }
+        val alike = File(dir, ".pocode-notes.tmp~").apply { writeText("a person's file") }
+        val stray = File(dir, ".pocode-2a-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e32.tmp~").apply { writeText("half") }
 
         assertEquals(4L, sweepStrayTemps(dir))
 
@@ -249,11 +249,11 @@ class WriteAtomicallyTest {
     fun `a sweep of a tree reaches every directory under it and answers the bytes it gave back`() {
         val tree = File(dir, "tree")
         val strays = listOf(
-            File(tree, ".vscodroid-1-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e31.tmp~") to 5,
-            File(tree, "a/.vscodroid-2-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e32.tmp~") to 7,
-            File(tree, "a/b/.vscodroid-3-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e33.tmp~") to 11,
+            File(tree, ".pocode-1-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e31.tmp~") to 5,
+            File(tree, "a/.pocode-2-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e32.tmp~") to 7,
+            File(tree, "a/b/.pocode-3-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e33.tmp~") to 11,
         )
-        val bystander = File(tree, "a/.vscodroid-notes").apply { parentFile.mkdirs(); writeText("not a temporary file") }
+        val bystander = File(tree, "a/.pocode-notes").apply { parentFile.mkdirs(); writeText("not a temporary file") }
         for ((stray, bytes) in strays) {
             stray.parentFile.mkdirs()
             stray.writeText("x".repeat(bytes))
@@ -270,7 +270,7 @@ class WriteAtomicallyTest {
     fun `a sweep of a tree does not follow a link out of it`() {
         val tree = File(dir, "tree").apply { mkdirs() }
         val elsewhere = File(dir, "elsewhere").apply { mkdirs() }
-        val outside = File(elsewhere, ".vscodroid-4-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e34.tmp~").apply { writeText("not ours") }
+        val outside = File(elsewhere, ".pocode-4-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e34.tmp~").apply { writeText("not ours") }
         Files.createSymbolicLink(File(tree, "out").toPath(), elsewhere.toPath())
 
         assertEquals(0L, sweepStrayTempsUnder(tree))
@@ -286,9 +286,9 @@ class WriteAtomicallyTest {
     @Test
     fun `a link or a folder named like a temporary file is neither followed nor removed`() {
         val target = File(dir, "target.bin").apply { writeText("not a temporary file") }
-        val link = File(dir, ".vscodroid-3b-1a2b3c4d-0000-4000-8000-000000000001.tmp~")
+        val link = File(dir, ".pocode-3b-1a2b3c4d-0000-4000-8000-000000000001.tmp~")
         Files.createSymbolicLink(link.toPath(), target.toPath())
-        val folder = File(dir, ".vscodroid-3c-1a2b3c4d-0000-4000-8000-000000000002.tmp~").apply { mkdirs() }
+        val folder = File(dir, ".pocode-3c-1a2b3c4d-0000-4000-8000-000000000002.tmp~").apply { mkdirs() }
         File(folder, "kept").writeText("inside")
 
         assertTrue(writeAtomically(File(dir, "payload.so")) { it.write("x".toByteArray()) })

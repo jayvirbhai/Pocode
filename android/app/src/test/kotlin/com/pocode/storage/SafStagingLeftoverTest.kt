@@ -27,11 +27,11 @@ class SafStagingLeftoverTest : SafInitialSyncTestBase() {
     @Test
     fun `a leftover that is the start of the file beside it is removed`() {
         openedBefore()
-        mirrorFile("notes.md.vscodroid-partial").writeText("hello w")
+        mirrorFile("notes.md.pocode-partial").writeText("hello w")
 
         sync()
 
-        assertFalse(mirrorFile("notes.md.vscodroid-partial").exists())
+        assertFalse(mirrorFile("notes.md.pocode-partial").exists())
         assertEquals("hello world", mirrorFile("notes.md").readText())
         assertTrue(created.isEmpty() && written.isEmpty() && lost.isEmpty(), "the removal reached the device")
     }
@@ -39,63 +39,63 @@ class SafStagingLeftoverTest : SafInitialSyncTestBase() {
     @Test
     fun `an empty leftover beside a document is removed`() {
         openedBefore()
-        mirrorFile("notes.md.vscodroid-partial").writeText("")
+        mirrorFile("notes.md.pocode-partial").writeText("")
 
         sync()
 
-        assertFalse(mirrorFile("notes.md.vscodroid-partial").exists())
+        assertFalse(mirrorFile("notes.md.pocode-partial").exists())
     }
 
     @Test
     fun `a leftover holding the whole file beside it is removed`() {
         openedBefore()
-        mirrorFile("notes.md.vscodroid-partial").writeText("hello world")
+        mirrorFile("notes.md.pocode-partial").writeText("hello world")
 
         sync()
 
-        assertFalse(mirrorFile("notes.md.vscodroid-partial").exists())
+        assertFalse(mirrorFile("notes.md.pocode-partial").exists())
         assertEquals("hello world", mirrorFile("notes.md").readText())
     }
 
     @Test
     fun `a leftover is removed once the sync has fetched the file it belongs to`() {
         device("hello world")
-        mirrorFile("notes.md.vscodroid-partial").apply { parentFile.mkdirs() }.writeText("hello w")
+        mirrorFile("notes.md.pocode-partial").apply { parentFile.mkdirs() }.writeText("hello w")
 
         sync()
 
         assertEquals("hello world", mirrorFile("notes.md").readText())
-        assertFalse(mirrorFile("notes.md.vscodroid-partial").exists())
+        assertFalse(mirrorFile("notes.md.pocode-partial").exists())
     }
 
     @Test
     fun `a leftover that is not the start of the file beside it is kept`() {
         openedBefore()
-        mirrorFile("notes.md.vscodroid-partial").writeText("X")
+        mirrorFile("notes.md.pocode-partial").writeText("X")
 
         sync()
 
-        assertEquals("X", mirrorFile("notes.md.vscodroid-partial").readText())
+        assertEquals("X", mirrorFile("notes.md.pocode-partial").readText())
     }
 
     @Test
     fun `a leftover longer than the file beside it is kept`() {
         openedBefore()
-        mirrorFile("notes.md.vscodroid-partial").writeText("hello world and more")
+        mirrorFile("notes.md.pocode-partial").writeText("hello world and more")
 
         sync()
 
-        assertTrue(mirrorFile("notes.md.vscodroid-partial").exists())
+        assertTrue(mirrorFile("notes.md.pocode-partial").exists())
     }
 
     @Test
     fun `a leftover beside no document is kept`() {
         openedBefore()
-        mirrorFile("other.md.vscodroid-partial").writeText("hello w")
+        mirrorFile("other.md.pocode-partial").writeText("hello w")
 
         sync()
 
-        assertTrue(mirrorFile("other.md.vscodroid-partial").exists(), "nothing holds its bytes")
+        assertTrue(mirrorFile("other.md.pocode-partial").exists(), "nothing holds its bytes")
     }
 
     @Test
@@ -104,40 +104,40 @@ class SafStagingLeftoverTest : SafInitialSyncTestBase() {
         val target = mirrorFile("elsewhere.txt").apply { writeText("hello world") }
         mirrorFile("notes.md").delete()
         Files.createSymbolicLink(mirrorFile("notes.md").toPath(), target.toPath())
-        mirrorFile("notes.md.vscodroid-partial").writeText("hello w")
+        mirrorFile("notes.md.pocode-partial").writeText("hello w")
 
         sync()
 
-        assertTrue(mirrorFile("notes.md.vscodroid-partial").exists(), "a link is not the file it points at")
+        assertTrue(mirrorFile("notes.md.pocode-partial").exists(), "a link is not the file it points at")
     }
 
     @Test
     fun `a leftover that is a link is kept and its target is untouched`() {
         openedBefore()
         val target = mirrorFile("elsewhere.txt").apply { writeText("hello w") }
-        Files.createSymbolicLink(mirrorFile("notes.md.vscodroid-partial").toPath(), target.toPath())
+        Files.createSymbolicLink(mirrorFile("notes.md.pocode-partial").toPath(), target.toPath())
 
         sync()
 
-        assertTrue(Files.isSymbolicLink(mirrorFile("notes.md.vscodroid-partial").toPath()))
+        assertTrue(Files.isSymbolicLink(mirrorFile("notes.md.pocode-partial").toPath()))
         assertEquals("hello w", target.readText())
     }
 
     @Test
     fun `a directory with a leftover name is kept`() {
         openedBefore()
-        mirrorFile("notes.md.vscodroid-partial").mkdirs()
-        mirrorFile("notes.md.vscodroid-partial/inner.txt").writeText("hello w")
+        mirrorFile("notes.md.pocode-partial").mkdirs()
+        mirrorFile("notes.md.pocode-partial/inner.txt").writeText("hello w")
 
         sync()
 
-        assertEquals("hello w", mirrorFile("notes.md.vscodroid-partial/inner.txt").readText())
+        assertEquals("hello w", mirrorFile("notes.md.pocode-partial/inner.txt").readText())
     }
 
     @Test
     fun `an unrecorded suffix entry continues to protect the mirror from reclaim`() {
         openedBefore()
-        mirrorFile("notes.md.vscodroid-partial").writeText("X")
+        mirrorFile("notes.md.pocode-partial").writeText("X")
         assertFalse(SafSyncEngine(context).holdsOnlyVouchedCopies(mirror), "the entry is not pinning the mirror")
 
         sync()

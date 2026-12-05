@@ -68,9 +68,9 @@ class ToolchainEnvFileTest {
         context = mockk(relaxed = true)
         every { context.filesDir } returns filesDir
 
-        File(filesDir, "home/.vscodroid").mkdirs()
-        stateFile = File(filesDir, "home/.vscodroid/toolchains.json")
-        envFile = File(filesDir, "home/.vscodroid/toolchain-env.sh")
+        File(filesDir, "home/.pocode").mkdirs()
+        stateFile = File(filesDir, "home/.pocode/toolchains.json")
+        envFile = File(filesDir, "home/.pocode/toolchain-env.sh")
     }
 
     @AfterEach
@@ -162,7 +162,7 @@ class ToolchainEnvFileTest {
     }
 
     /** The one line that adds the toolchains' directories to PATH, in the form it is written. */
-    private fun pathLine() = envLines().single { it.startsWith("for __vscodroid_d in ") }
+    private fun pathLine() = envLines().single { it.startsWith("for __pocode_d in ") }
 
     /**
      * Appended, never prepended, and the direction is the whole point.
@@ -186,12 +186,12 @@ class ToolchainEnvFileTest {
 
         val pathLine = pathLine()
         assertTrue(
-            pathLine.contains("""PATH="${'$'}PATH:${'$'}__vscodroid_d""""),
+            pathLine.contains("""PATH="${'$'}PATH:${'$'}__pocode_d""""),
             "the raw, unexecutable payload directories were put back in front of the " +
                 "trampoline directory: $pathLine",
         )
         assertFalse(
-            pathLine.contains("""PATH="${'$'}__vscodroid_d:"""),
+            pathLine.contains("""PATH="${'$'}__pocode_d:"""),
             "a directory is prepended: $pathLine",
         )
     }
@@ -754,7 +754,7 @@ class ToolchainEnvFileTest {
         val script = File(filesDir, "source.sh")
         script.writeText(
             ". '${envFile.absolutePath}'; . '${envFile.absolutePath}'; " +
-                "printf 'PATH=%s\\nRUBYOPT=%s\\nLOOPVAR=%s\\nCALLERD=%s\\n' \"\$PATH\" \"\${RUBYOPT-}\" \"\${__vscodroid_d+leaked}\" \"\${d-unset}\"",
+                "printf 'PATH=%s\\nRUBYOPT=%s\\nLOOPVAR=%s\\nCALLERD=%s\\n' \"\$PATH\" \"\${RUBYOPT-}\" \"\${__pocode_d+leaked}\" \"\${d-unset}\"",
         )
         val builder = ProcessBuilder("bash", script.absolutePath).redirectErrorStream(true)
         builder.environment().apply {
@@ -846,7 +846,7 @@ class ToolchainEnvFileTest {
             assertFalse(text.contains(bad), "$bad reached the file:\n$text")
         }
         assertEquals(
-            """for __vscodroid_d in "${'$'}PREFIX/../usr/opt/ruby/bin"; do""",
+            """for __pocode_d in "${'$'}PREFIX/../usr/opt/ruby/bin"; do""",
             pathLine().substringBefore("; do") + "; do",
         )
         val check = finishTestProcess(ProcessBuilder("bash", "-n", envFile.absolutePath).redirectErrorStream(true).start())

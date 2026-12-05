@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo/vscodroid.png" alt="Pocode Logo" width="150">
+  <img src="docs/logo/pocode.png" alt="Pocode Logo" width="150">
 </p>
 
 <h1 align="center">Pocode</h1>

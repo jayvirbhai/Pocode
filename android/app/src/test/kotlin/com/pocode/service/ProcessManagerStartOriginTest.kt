@@ -159,7 +159,7 @@ class ProcessManagerStartOriginTest {
         val gateway = EditorGateway().also { gateways += it }
         val manager = ProcessManager(context, gateway).also { managers += it }
 
-        every { Environment.getNodePath(any()) } returns "/nonexistent/vscodroid-node-binary"
+        every { Environment.getNodePath(any()) } returns "/nonexistent/pocode-node-binary"
         assertFalse(manager.startServer(), "missing node binary must fail to start")
         assertNull(gateway.boundPort, "a failed spawn must release the temporary away origin it opened")
         assertEquals(0, manager.port)
@@ -181,7 +181,7 @@ class ProcessManagerStartOriginTest {
         val gateway = EditorGateway().also { gateways += it }
         val manager = ProcessManager(context, gateway).also { managers += it }
 
-        every { Environment.getNodePath(any()) } returns "/nonexistent/vscodroid-node-binary"
+        every { Environment.getNodePath(any()) } returns "/nonexistent/pocode-node-binary"
         assertFalse(manager.startServer())
         assertEquals(home, gateway.boundPort, "a failed spawn on the home port must keep home reserved")
         assertNotEquals(0, manager.port)
@@ -205,7 +205,7 @@ class ProcessManagerStartOriginTest {
 
         var released = false
         val seenHome = java.util.concurrent.atomic.AtomicBoolean(false)
-        val prefs = context.getSharedPreferences("vscodroid_prefs", Context.MODE_PRIVATE)
+        val prefs = context.getSharedPreferences("pocode_prefs", Context.MODE_PRIVATE)
         every { prefs.getInt("server_port", any()) } answers {
             seenHome.set(true)
             storedHome

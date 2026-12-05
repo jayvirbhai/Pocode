@@ -12,24 +12,24 @@ set -euo pipefail
 # ⚠️ A reused work volume is faster and lies. It carries the previous run's
 # node_modules and output tree, so a build can pass on it while the same commit
 # fails from clean, which is how an unpatched CI build went unnoticed. Before
-# trusting a local green, `docker volume rm vscodroid-codeoss`.
+# trusting a local green, `docker volume rm pocode-codeoss`.
 #
 # Run it with a named volume rather than a bind mount; npm ci writes on the
 # order of 100k files, and a Docker Desktop bind mount makes that pathologically
 # slow:
 #
 #   docker build -f docker/codeoss-build.Dockerfile \
-#       -t vscodroid-codeoss-build:24.18.0 docker/
-#   docker volume create vscodroid-codeoss
-#   docker volume create vscodroid-npm-cache
-#   docker run --rm -v vscodroid-codeoss:/work \
-#       -v vscodroid-npm-cache:/root/.npm \
+#       -t pocode-codeoss-build:24.18.0 docker/
+#   docker volume create pocode-codeoss
+#   docker volume create pocode-npm-cache
+#   docker run --rm -v pocode-codeoss:/work \
+#       -v pocode-npm-cache:/root/.npm \
 #       -e VSCODE_VERSION="$(cat VSCODE_VERSION)" \
 #       -e VSCODE_COMMIT="$(cat VSCODE_COMMIT)" \
 #       -v "$PWD/scripts:/scripts:ro" \
 #       -v "$PWD/branding:/branding" \
 #       -v "$PWD/patches:/patches:ro" \
-#       vscodroid-codeoss-build:24.18.0 bash /scripts/build-vscode-oss.sh
+#       pocode-codeoss-build:24.18.0 bash /scripts/build-vscode-oss.sh
 #
 # ⚠️ The version in that tag is the Dockerfile's ARG NODE_VERSION, written out by
 # hand in both places with NOTHING checking they agree, and nothing here reads the
@@ -185,7 +185,7 @@ if [ "$HEAD_COMMIT" != "$VSCODE_COMMIT" ]; then
 
     * The work volume still holds an earlier version's checkout. Cheapest to
       rule out first:
-          docker volume rm vscodroid-codeoss
+          docker volume rm pocode-codeoss
 
     * VSCODE_VERSION was bumped and VSCODE_COMMIT was not. Resolve the tag and
       write the SHA it prints into VSCODE_COMMIT:

@@ -136,7 +136,7 @@ class TruncatedRepairRetryTest {
 
         assertTrue(bashrc.readText().contains("export PROJECTS_DIR"), "the file was not repaired")
         assertEquals(
-            own, File(filesDir, "home/.vscodroid/bashrc.before-repair").readText(),
+            own, File(filesDir, "home/.pocode/bashrc.before-repair").readText(),
             "the person's text was replaced with no copy of it",
         )
     }
@@ -152,7 +152,7 @@ class TruncatedRepairRetryTest {
 
         assertTrue(bashrc.readText().contains("export PROJECTS_DIR"), "the file was not repaired")
         assertArrayEquals(
-            own, File(filesDir, "home/.vscodroid/bashrc.before-repair").readBytes(),
+            own, File(filesDir, "home/.pocode/bashrc.before-repair").readBytes(),
             "a byte that is not UTF-8 was changed in the only copy of the file",
         )
     }
@@ -161,7 +161,7 @@ class TruncatedRepairRetryTest {
     fun `a file whose text could not be kept aside is left as it is`() {
         val own = "# Pocode bash configuration\nalias ll='ls -l'\n"
         bashrc.writeText(own)
-        val blocker = block(File(filesDir, "home/.vscodroid/bashrc.before-repair"))
+        val blocker = block(File(filesDir, "home/.pocode/bashrc.before-repair"))
 
         FirstRunSetup(context).repairTruncatedSetupFiles()
 
@@ -171,7 +171,7 @@ class TruncatedRepairRetryTest {
         blocker.close()
         FirstRunSetup(context).repairTruncatedSetupFiles()
         assertTrue(bashrc.readText().contains("export PROJECTS_DIR"))
-        assertEquals(own, File(filesDir, "home/.vscodroid/bashrc.before-repair").readText())
+        assertEquals(own, File(filesDir, "home/.pocode/bashrc.before-repair").readText())
     }
 
     /**
@@ -182,7 +182,7 @@ class TruncatedRepairRetryTest {
     fun `a second repair keeps the text an earlier one set aside`() {
         val first = "# Pocode bash configuration\nalias first='true'\n"
         val second = "# Pocode bash configuration\nalias second='true'\n"
-        val aside = File(filesDir, "home/.vscodroid/bashrc.before-repair")
+        val aside = File(filesDir, "home/.pocode/bashrc.before-repair")
         bashrc.writeText(first)
         FirstRunSetup(context).repairTruncatedSetupFiles()
 
@@ -197,7 +197,7 @@ class TruncatedRepairRetryTest {
     /** The name an earlier text moves to is one nothing holds, also when its time is taken. */
     @Test
     fun `an earlier text moves to a free name when the name of its time is taken`() {
-        val aside = File(filesDir, "home/.vscodroid/bashrc.before-repair")
+        val aside = File(filesDir, "home/.pocode/bashrc.before-repair")
         bashrc.writeText("# Pocode bash configuration\nalias first='true'\n")
         FirstRunSetup(context).repairTruncatedSetupFiles()
         val taken = File(aside.path + "." + aside.lastModified()).apply { writeText("held by an earlier move") }
@@ -213,7 +213,7 @@ class TruncatedRepairRetryTest {
     /** What is at the name and cannot be read as a file is moved aside as well, never written over. */
     @Test
     fun `something at the name that is no file is moved aside before the text is kept`() {
-        val aside = File(filesDir, "home/.vscodroid/bashrc.before-repair")
+        val aside = File(filesDir, "home/.pocode/bashrc.before-repair")
         File(aside, "inside").apply { parentFile!!.mkdirs(); writeText("a directory someone made") }
         val own = "# Pocode bash configuration\nalias ll='ls -l'\n"
         bashrc.writeText(own)
@@ -229,7 +229,7 @@ class TruncatedRepairRetryTest {
     @Test
     fun `the same text met again is kept once`() {
         val own = "# Pocode bash configuration\nalias ll='ls -l'\n"
-        val aside = File(filesDir, "home/.vscodroid/bashrc.before-repair")
+        val aside = File(filesDir, "home/.pocode/bashrc.before-repair")
         bashrc.writeText(own)
         FirstRunSetup(context).repairTruncatedSetupFiles()
 
@@ -264,7 +264,7 @@ class TruncatedRepairRetryTest {
         FirstRunSetup(context).repairTruncatedSetupFiles()
 
         assertTrue(bashrc.readText().contains("export PROJECTS_DIR"))
-        assertFalse(File(filesDir, "home/.vscodroid/bashrc.before-repair").exists(), "a cut-short copy of ours was kept")
+        assertFalse(File(filesDir, "home/.pocode/bashrc.before-repair").exists(), "a cut-short copy of ours was kept")
     }
 
     /**
@@ -278,7 +278,7 @@ class TruncatedRepairRetryTest {
         FirstRunSetup(context).repairTruncatedSetupFiles()
 
         assertTrue(bashrc.readText().contains("export PROJECTS_DIR"), "a .bashrc of NUL bytes was left as it was")
-        assertFalse(File(filesDir, "home/.vscodroid/bashrc.before-repair").exists(), "NUL bytes were kept as a person's text")
+        assertFalse(File(filesDir, "home/.pocode/bashrc.before-repair").exists(), "NUL bytes were kept as a person's text")
     }
 
     /**
@@ -504,7 +504,7 @@ class TruncatedRepairRetryTest {
 
         assertTrue(Files.isSymbolicLink(bashrc.toPath()), "the link was replaced")
         assertEquals(cut, target.readText(), "the file the link names was rewritten with this device's paths")
-        assertFalse(File(filesDir, "home/.vscodroid/bashrc.before-repair").exists(), "a file left alone was kept aside")
+        assertFalse(File(filesDir, "home/.pocode/bashrc.before-repair").exists(), "a file left alone was kept aside")
     }
 
     @Test

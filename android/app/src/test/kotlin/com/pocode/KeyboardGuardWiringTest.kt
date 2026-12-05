@@ -217,8 +217,8 @@ class KeyboardGuardWiringTest {
         val source = mainActivity()
         val guard = SourceScan.scriptBody(source, "internal fun MainActivity.injectKeyboardGuard(")
         assertTrue(
-            guard.contains("window.__vscodroidKeyboardDismissed = function"),
-            "the guard no longer defines __vscodroidKeyboardDismissed, so a keyboard put away " +
+            guard.contains("window.__pocodeKeyboardDismissed = function"),
+            "the guard no longer defines __pocodeKeyboardDismissed, so a keyboard put away " +
                 "with Back comes back on the next scroll of the file.",
         )
         val wiring = SourceScan.body(source, "private fun setupExtraKeyRow(")
@@ -230,8 +230,8 @@ class KeyboardGuardWiringTest {
                 "the user just raised.",
         )
         assertFalse(
-            wiring.contains("__vscodroidKeyboardDismissed"),
-            "setupExtraKeyRow calls __vscodroidKeyboardDismissed itself again. A turn of the " +
+            wiring.contains("__pocodeKeyboardDismissed"),
+            "setupExtraKeyRow calls __pocodeKeyboardDismissed itself again. A turn of the " +
                 "phone reports the keyboard hidden before it comes back, and a hold written at " +
                 "that report takes it down for good on a device with no hardware keyboard.",
         )
@@ -240,9 +240,9 @@ class KeyboardGuardWiringTest {
         assertTrue(
             Regex(
                 """private val keyboardDismissal = KeyboardDismissal\([\s\S]*?onDismissed = \{[\s\S]*?""" +
-                    """evaluateJavascript\(\s*"[^"]*__vscodroidKeyboardDismissed\(\)""",
+                    """evaluateJavascript\(\s*"[^"]*__pocodeKeyboardDismissed\(\)""",
             ).containsMatchIn(source),
-            "the callback of keyboardDismissal no longer sends __vscodroidKeyboardDismissed with " +
+            "the callback of keyboardDismissal no longer sends __pocodeKeyboardDismissed with " +
                 "evaluateJavascript, so the hold never comes back.",
         )
         assertTrue(
@@ -253,8 +253,8 @@ class KeyboardGuardWiringTest {
                 "away on a device with no hardware keyboard.",
         )
         assertTrue(
-            guard.contains("window.__vscodroidFinishComposition = finishComposition"),
-            "the guard no longer exposes __vscodroidFinishComposition on window",
+            guard.contains("window.__pocodeFinishComposition = finishComposition"),
+            "the guard no longer exposes __pocodeFinishComposition on window",
         )
         val configBody = SourceScan.withoutComments(
             SourceScan.body(source, "private fun configurationChanged("),
@@ -278,7 +278,7 @@ class KeyboardGuardWiringTest {
         val callback = body.substringAfter(") { editable ->")
         val pending = SourceScan.body(callback, "if (editable == \"\\\"wait\\\"\")")
         val ready = SourceScan.body(callback, "else if (editable == \"true\")")
-        assertTrue(body.contains("__vscodroidFinishCompositionOnTurn(\$start)"))
+        assertTrue(body.contains("__pocodeFinishCompositionOnTurn(\$start)"))
         assertTrue(body.contains("attempt(true)"), "a new turn must start a fresh page wait")
         assertTrue(pending.contains("postDelayed({ attempt(false) }, 50L)"))
         assertFalse(pending.contains("clearFocus()"), "a pending commit still needs the old native connection")
@@ -580,7 +580,7 @@ class KeyboardGuardWiringTest {
             "PocodeWebViewClient must end an armed TextEditorHold on same-WebView page navigation or main-frame load error.",
         )
         assertTrue(
-            Regex("""private val keyboardDismissal = KeyboardDismissal\([\s\S]*?onExplicitDismissed = \{\s*ageMs\s*->[\s\S]*?System\.currentTimeMillis\(\)\s*-\s*ageMs[\s\S]*?__vscodroidKeyboardDismissed\(true,\s*\${'$'}gestureAtMs\)""")
+            Regex("""private val keyboardDismissal = KeyboardDismissal\([\s\S]*?onExplicitDismissed = \{\s*ageMs\s*->[\s\S]*?System\.currentTimeMillis\(\)\s*-\s*ageMs[\s\S]*?__pocodeKeyboardDismissed\(true,\s*\${'$'}gestureAtMs\)""")
                 .containsMatchIn(activity),
             "keyboardDismissal must pass byPerson=true and the gesture's wall-clock timestamp (System.currentTimeMillis() - ageMs) via onExplicitDismissed while keeping unflagged onDismissed for default dismissals",
         )

@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test
  * `out/vs/code/browser/workbench/workbench.js`). A `BroadcastChannel` is scoped by origin, so
  * every web extension installed from Open VSX shares this one, can post any of
  * the seventeen commands, and can read every answer posted back. The session token
- * the relay reads out of `window.__vscodroid` is no barrier: it lives on that same
+ * the relay reads out of `window.__pocode` is no barrier: it lives on that same
  * origin, so anything able to post is able to read it.
  *
  * Most of the seventeen are fine under that reading, and the reasons are recorded
@@ -61,7 +61,7 @@ class BridgeRelayReachTest {
             "the relay no longer dispatches on d.cmd, so the case below is searching " +
                 "text that is not the dispatcher any more"
         }
-        assertTrue(relay.contains("BroadcastChannel('vscodroid-bridge')")) {
+        assertTrue(relay.contains("BroadcastChannel('pocode-bridge')")) {
             "the relay no longer opens the channel the bundled extension posts on"
         }
     }

@@ -64,8 +64,8 @@ class ToolchainStateIntegrityTest {
         every { context.filesDir } returns filesDir
         every { context.assets } returns assets
 
-        File(filesDir, "home/.vscodroid").mkdirs()
-        stateFile = File(filesDir, "home/.vscodroid/toolchains.json")
+        File(filesDir, "home/.pocode").mkdirs()
+        stateFile = File(filesDir, "home/.pocode/toolchains.json")
         stateFile.writeText(existingRecord)
     }
 
@@ -109,7 +109,7 @@ class ToolchainStateIntegrityTest {
      */
     @Test
     fun `a failed write leaves the previous record intact`() {
-        blockAtomicWritesTo(File(filesDir, "home/.vscodroid/toolchains.json"))
+        blockAtomicWritesTo(File(filesDir, "home/.pocode/toolchains.json"))
 
         writeState(JSONArray())
 
@@ -130,7 +130,7 @@ class ToolchainStateIntegrityTest {
 
         assertEquals(listOf("java"), namesInState())
         assertFalse(
-            File(filesDir, "home/.vscodroid").listFiles().orEmpty().any { it.name.startsWith(".vscodroid-") },
+            File(filesDir, "home/.pocode").listFiles().orEmpty().any { it.name.startsWith(".pocode-") },
             "the temporary file survived a successful write"
         )
     }
@@ -217,7 +217,7 @@ class ToolchainStateIntegrityTest {
      */
     @Test
     fun `a removal whose record write fails is not reported as a removal`() {
-        blockAtomicWritesTo(File(filesDir, "home/.vscodroid/toolchains.json"))
+        blockAtomicWritesTo(File(filesDir, "home/.pocode/toolchains.json"))
 
         val reports = reportsFrom("ruby")
 
@@ -258,7 +258,7 @@ class ToolchainStateIntegrityTest {
      */
     @Test
     fun `removing the last toolchain removes the generated environment file`() {
-        val envFile = File(filesDir, "home/.vscodroid/toolchain-env.sh")
+        val envFile = File(filesDir, "home/.pocode/toolchain-env.sh")
         envFile.writeText("export RUBY_ROOT=/gone\n")
 
         uninstallSync("toolchain_ruby")

@@ -111,16 +111,16 @@ REPLACEMENT = """        context.executable = executable
         # directory holding it. An active venv's own lib/python3.X exists and
         # holds nothing but site-packages, so a directory test reads one as a
         # standard library and leaves the case that reaches users unfixed.
-        _vscodroid_landmark = os.path.join(
+        _pocode_landmark = os.path.join(
             'lib', 'python%d.%d' % sys.version_info[:2], 'os.py')
-        if (not os.path.isfile(os.path.join(os.path.dirname(dirname), _vscodroid_landmark))
-                and os.path.isfile(os.path.join(sys.base_prefix, _vscodroid_landmark))
+        if (not os.path.isfile(os.path.join(os.path.dirname(dirname), _pocode_landmark))
+                and os.path.isfile(os.path.join(sys.base_prefix, _pocode_landmark))
                 and os.path.isdir(os.path.join(sys.base_prefix, 'bin'))):
             dirname = os.path.join(sys.base_prefix, 'bin')
         context.python_dir = dirname
 """
 
-MARKER = '_vscodroid_landmark'
+MARKER = '_pocode_landmark'
 
 
 def patch(path):

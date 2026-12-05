@@ -156,10 +156,10 @@ class SafInboundConfinementTest {
     @ValueSource(booleans = [false, true])
     fun `abandoned inbound copies are reclaimed even when no file can be fetched`(belowFloor: Boolean) {
         val staging = File(filesDir, "saf-inbound").apply { mkdirs() }
-        val abandoned = File(staging, "interrupted.vscodroid-partial").apply {
+        val abandoned = File(staging, "interrupted.pocode-partial").apply {
             writeText("UNFINISHED DEVICE COPY")
         }
-        val local = File(mirror, "notes.txt.vscodroid-partial").apply { writeText("LOCAL WORK") }
+        val local = File(mirror, "notes.txt.pocode-partial").apply { writeText("LOCAL WORK") }
         deviceTree(mapOf("root" to if (belowFloor) listOf(Child("notes.txt", contents = "DEVICE")) else emptyList()))
         val engine = SafSyncEngine(context)
         if (belowFloor) engine.usableSpaceOf = { 0L }
@@ -256,7 +256,7 @@ class SafInboundConfinementTest {
     @Test
     fun `an existing scratch symlink cannot overwrite its target`() {
         val target = File(elsewhere, "settings.json").apply { writeText("PRIVATE SETTINGS") }
-        val scratch = File(mirror, "notes.txt.vscodroid-partial")
+        val scratch = File(mirror, "notes.txt.pocode-partial")
         Files.createSymbolicLink(scratch.toPath(), target.toPath())
         deviceTree(mapOf("root" to listOf(Child("notes.txt", contents = "DEVICE CONTENT"))))
 
@@ -269,7 +269,7 @@ class SafInboundConfinementTest {
 
     @Test
     fun `an existing scratch file is not consumed by an import`() {
-        val scratch = File(mirror, "notes.txt.vscodroid-partial").apply {
+        val scratch = File(mirror, "notes.txt.pocode-partial").apply {
             writeText("X")
         }
         deviceTree(mapOf("root" to listOf(Child("notes.txt", contents = "DEVICE CONTENT"))))

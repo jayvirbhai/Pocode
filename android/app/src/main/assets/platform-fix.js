@@ -9,7 +9,7 @@
  * A global override to "linux" breaks them; they try linux-arm64-musl instead.
  *
  * Strategy: Only override when explicitly opted in (npm/npx bash functions set
- * VSCODROID_PLATFORM_FIX=1) or when node-gyp is detected in argv.
+ * POCODE_PLATFORM_FIX=1) or when node-gyp is detected in argv.
  * The env var is deleted after consuming so child processes (Rollup, Vite, etc.)
  * see the real "android" platform.
  *
@@ -22,14 +22,14 @@
 
 if (process.platform === 'android') {
   // Expose real platform for tools that need introspection
-  process.env.VSCODROID_REAL_PLATFORM = 'android';
+  process.env.POCODE_REAL_PLATFORM = 'android';
 
   var shouldFix = false;
 
   // Opt-in: npm/npx bash functions set this
-  if (process.env.VSCODROID_PLATFORM_FIX === '1') {
+  if (process.env.POCODE_PLATFORM_FIX === '1') {
     shouldFix = true;
-    delete process.env.VSCODROID_PLATFORM_FIX; // don't propagate to children
+    delete process.env.POCODE_PLATFORM_FIX; // don't propagate to children
   }
 
   // Auto-detect node-gyp (spawned by npm as subprocess).
@@ -105,7 +105,7 @@ if (process.platform === 'android') {
         return '/^linux|^android/.test(' + arg + ')?' + enumRef + '.Linux:' + enumRef + '.Unknown';
       });
       if (rewritten === content && !PYTHON_PLATFORM_PATCHED.test(content)) {
-        console.warn('[vscodroid] python platform check pattern not found in ' + filename);
+        console.warn('[pocode] python platform check pattern not found in ' + filename);
       }
       var args = Array.prototype.slice.call(arguments);
       args[0] = rewritten;
@@ -340,7 +340,7 @@ if (process.platform === 'android') {
   // serves there hands out the key its calls need, so an app that finds the port can use the account
   // signed in to the engine. The engine has no option that closes this. So the app holds back the starts it
   // sees of anything in ~/.gemini, where the extension keeps what it downloads, until the person has turned on
-  // `vscodroid.antigravity.runEngine`, a machine setting the process monitor extension declares and
+  // `pocode.antigravity.runEngine`, a machine setting the process monitor extension declares and
   // offers when it sees the Antigravity extension. With the setting off such a call is left as it was
   // written and fails with EACCES, as it always did here, and one that writes the linker out in front of
   // the program is made without it, which fails the same way, whatever its arguments: the engine is a Go
@@ -370,14 +370,14 @@ if (process.platform === 'android') {
   //
   // Read from the machine settings file at each such call, and the way VS Code builds its settings from
   // it: the keys of the root object are split at their dots into a tree, in file order, so
-  // `"vscodroid.antigravity.runEngine": true`, `"vscodroid.antigravity": {"runEngine": true}` and the fully
+  // `"pocode.antigravity.runEngine": true`, `"pocode.antigravity": {"runEngine": true}` and the fully
   // nested form all name this setting, a later key replaces what an earlier one made, and a key whose
   // parent is a scalar is dropped. The same key inside another object, a language block included, is not
   // this setting. A file that does not parse turns nothing on, nor does one past SETTINGS_BYTES or nested past
   // SETTINGS_DEPTH, nor anything there that is not a regular file (regularFileText). VS Code recovers from some
   // syntax errors (a missing comma) and need not share those two limits, so the Settings editor can show the box
   // ticked over a file this reads as off, which keeps the engine down, the safe side of the two.
-  var ENGINE_SETTING = 'vscodroid.antigravity.runEngine';
+  var ENGINE_SETTING = 'pocode.antigravity.runEngine';
   var SETTINGS_BYTES = 1 << 20;
   var SETTINGS_DEPTH = 64;
 
@@ -468,7 +468,7 @@ if (process.platform === 'android') {
     return node === true;
   }
 
-  var SETTINGS_FILE = HOME ? path.join(HOME, '.vscodroid', 'data', 'Machine', 'settings.json') : null;
+  var SETTINGS_FILE = HOME ? path.join(HOME, '.pocode', 'data', 'Machine', 'settings.json') : null;
 
   function engineTurnedOn() {
     if (!SETTINGS_FILE) return false;
@@ -483,7 +483,7 @@ if (process.platform === 'android') {
 
   // The gate's own reading, for the process monitor extension: VS Code reads the setting more leniently than
   // engineValue does, so the Settings editor can show it on while the engine stays off, and the extension says so.
-  globalThis[Symbol.for('vscodroid.engineGate')] = Object.freeze({ engineTurnedOn: engineTurnedOn, settingsFile: SETTINGS_FILE });
+  globalThis[Symbol.for('pocode.engineGate')] = Object.freeze({ engineTurnedOn: engineTurnedOn, settingsFile: SETTINGS_FILE });
 
   /**
    * The real path of `file`, from the system's resolver where it answers as the JavaScript one does: one call where
@@ -864,7 +864,7 @@ if (process.platform === 'android') {
       socket.on('close', function () { sockets.delete(socket); });
     });
     server.on('error', function (error) {
-      console.error('[vscodroid] hub relay on ' + front + ': ' + error.message);
+      console.error('[pocode] hub relay on ' + front + ': ' + error.message);
       // Without the relay the extension would poll a port the engine is not on, or one that someone else holds,
       // so the engine is ended. The extension tries a new port only when the engine itself says its port is in
       // use, and restarts on its own only an engine that was ready, so this start fails with "Server failed to
@@ -888,7 +888,7 @@ if (process.platform === 'android') {
   // and the memory of a large process. So each start ends the one before it. The pid and port of
   // the engine started last are kept in a note, and the note is believed only
   // while that pid still runs the engine on that port.
-  var HUB_NOTE = HOME ? path.join(HOME, '.vscodroid', 'antigravity-hub.json') : null;
+  var HUB_NOTE = HOME ? path.join(HOME, '.pocode', 'antigravity-hub.json') : null;
 
   function endEarlierHub() {
     if (!HUB_NOTE) return;
@@ -1104,7 +1104,7 @@ if (process.platform === 'android') {
         relayHub(hub.front, hub.back, started);
         keepHubNote(started, hub.back);
       } catch (e) {
-        console.error('[vscodroid] hub relay on ' + hub.front + ': ' + e.message);
+        console.error('[pocode] hub relay on ' + hub.front + ': ' + e.message);
         try { started.kill(); } catch (killed) { /* already gone */ }
       }
     }

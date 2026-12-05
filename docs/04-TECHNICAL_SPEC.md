@@ -170,7 +170,7 @@ npm run gulp "vscode-reh-web-linux-arm64-min-ci"
 #    LICENSE.txt and ThirdPartyNotices.txt. Mobile CSS appends touch-sized menu
 #    rules to workbench.css. patch-js-debug-env.py hands js-debug's helper
 #    processes PATH and LD_LIBRARY_PATH. The patch manifest,
-#    vscodroid-patches.json, is written last.
+#    pocode-patches.json, is written last.
 
 # 8. Check, then pack into $TARBALL (vscode-reh-web-linux-arm64-$VSCODE_VERSION.tar.gz).
 #    It holds the tree's contents with no leading directory, so the fetcher
@@ -187,7 +187,7 @@ to copy. `verify-server-tree.py` rejects any tree whose `LICENSE.txt` is not the
 carries `node_modules/vsda`, which only Microsoft's own build has. It also asserts what the
 branding is supposed to have removed: `callback.html` carrying neither a Microsoft product name
 nor an embedded image, and `out/nls.messages.js` carrying none of eight shipped phrases that
-name VS Code. Those nine are skipped, not failed, on a tree with no `vscodroid-patches.json`,
+name VS Code. Those nine are skipped, not failed, on a tree with no `pocode-patches.json`,
 which is reported as a tree predating the patches rather than as nine regressions.
 
 **Note on ripgrep delivery**: VS Code search requires ripgrep. `scripts/fetch-vscode-oss.sh` takes
@@ -360,7 +360,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A["Application.onCreate()<br/>WebView.setDataDirectorySuffix('vscodroid')<br/>Initialize logging"] --> B["SplashActivity (LAUNCHER, runs on every start)<br/>Launch repairs on every start, off the main thread: symlinks, git core, CA bundle, npm wrappers<br/>SAF reclaim on every start<br/>Extraction only when versionName, versionCode or the package's update time changed<br/>Start MainActivity"]
+  A["Application.onCreate()<br/>WebView.setDataDirectorySuffix('pocode')<br/>Initialize logging"] --> B["SplashActivity (LAUNCHER, runs on every start)<br/>Launch repairs on every start, off the main thread: symlinks, git core, CA bundle, npm wrappers<br/>SAF reclaim on every start<br/>Extraction only when versionName, versionCode or the package's update time changed<br/>Start MainActivity"]
   B --> C["MainActivity.onCreate()<br/>setContentView (WebView + ExtraKeyRow)<br/>Configure WebView<br/>Start/bind NodeService<br/>Wait server ready -> loadVSCode(): register AndroidBridge,<br/>load http://127.0.0.1:PORT/?folder=... with the connection token"]
   C --> D["NodeService.onCreate()<br/>Start Foreground Service (specialUse)<br/>Build environment variables<br/>Launch Node.js with ProcessBuilder<br/>Poll GET /version, accept only 200<br/>Notify MainActivity: server ready"]
   D --> E["MainActivity (running)<br/>Give ExtraKeyRow its root view and the user's hide choice (the row decides when it shows, 5.3)<br/>Render VS Code in WebView<br/>Monitor Node.js health<br/>Handle rotation/back button/onTrimMemory"]
@@ -384,8 +384,8 @@ val env = mapOf(
     "NODE_PATH"               to "${filesDir}/server/vscode-reh/node_modules",
     "NODE_OPTIONS"            to "--require=${filesDir}/server/platform-fix.js",
     "SHELL"                   to "${filesDir}/usr/bin/bash",
-    "BASH_ENV"                to "${filesDir}/home/.vscodroid/bash-env.sh",  // see below
-    "VSCODROID_EXEC_TABLE"    to "${filesDir}/home/.vscodroid/toolchain-exec.tsv",  // see below
+    "BASH_ENV"                to "${filesDir}/home/.pocode/bash-env.sh",  // see below
+    "POCODE_EXEC_TABLE"    to "${filesDir}/home/.pocode/toolchain-exec.tsv",  // see below
     "TERM"                    to "xterm-256color",
     "TERMINFO"                to "${filesDir}/usr/share/terminfo",
     "LANG"                    to "en_US.UTF-8",
@@ -421,9 +421,9 @@ val env = mapOf(
                                                                        // the server inherits it, terminals too,
                                                                        // so a project's zeromq 5.x or 6.0.x
                                                                        // loads this build instead of its own
-    "VSCODROID_PORT"          to port.toString(),
-    "VSCODROID_VERSION"       to BuildConfig.VERSION_NAME,
-    "VSCODROID_PACKAGE"       to context.packageName,  // server.js pins the sign-in intent to it
+    "POCODE_PORT"          to port.toString(),
+    "POCODE_VERSION"       to BuildConfig.VERSION_NAME,
+    "POCODE_PACKAGE"       to context.packageName,  // server.js pins the sign-in intent to it
 )
 ```
 
@@ -446,7 +446,7 @@ definitions for `bash -c`, `bash script.sh` and `bash -lc`. What it does not rea
 and has never heard of the variable. `child_process.exec()` and make's default recipe shell are both
 `/bin/sh`. See `FirstRunSetup.createBashEnvFile`, whose KDoc states the boundary in full.
 
-**`VSCODROID_EXEC_TABLE` answers exactly the cases `BASH_ENV` cannot.** It names a tab-separated
+**`POCODE_EXEC_TABLE` answers exactly the cases `BASH_ENV` cannot.** It names a tab-separated
 table mapping a toolchain command to the absolute path of the binary or script that implements it,
 plus one row per manifest environment variable (`\t<variable>\t<value>`, an empty command field)
 that the trampoline applies with `setenv` for any variable the caller does not already have, so a
@@ -572,7 +572,7 @@ folder's own settings only as the copy its last load cached, so a folder opened 
 ran on the user's settings, the theme among them, until its file had been read through the remote
 file system, 8.5 to 20.6 s into the load on an API 36 emulator. The theme the file names decides the
 start. A folder that names one starts on its own record in `localStorage`
-(`vscodroid-folder-themes`, the twenty folders or workspaces most recently shown, each with the base
+(`pocode-folder-themes`, the twenty folders or workspaces most recently shown, each with the base
 theme and colours it showed and, for a theme of the folder's own, the name its settings gave it)
 when that record was taken under the same name, and otherwise on that theme's look among the server
 tree's own themes, which the bootstrap reads from the tree's theme files when it writes the script.
@@ -642,10 +642,10 @@ $NATIVE_LIB_DIR/libnode.so \
   --host=127.0.0.1 \
   --port=$PORT \
   --socket-path=$BACKEND_SOCKET \
-  --extensions-dir=$HOME/.vscodroid/extensions \
-  --user-data-dir=$HOME/.vscodroid \
-  --server-data-dir=$HOME/.vscodroid \
-  --logsPath=$HOME/.vscodroid/data/logs \
+  --extensions-dir=$HOME/.pocode/extensions \
+  --user-data-dir=$HOME/.pocode \
+  --server-data-dir=$HOME/.pocode \
+  --logsPath=$HOME/.pocode/data/logs \
   --log=info
 ```
 
@@ -718,7 +718,7 @@ last page's frame, which the view holds at its old height until the next page pa
 own background never shows in that last space (measured on an API 36 emulator with a magenta
 one), so under a light theme it was a dark band of the theme's window colour, #1E1E1E, for up to
 2.1 s. So the page script posts the colour it paints the page with, at the start of each load and
-on each theme change, to the object `addPageColorListener` adds (`vscodroidPageColor`), which
+on each theme change, to the object `addPageColorListener` adds (`pocodePageColor`), which
 gives it to the view, and `MainActivity` gives it to the window through `paintWindow`, with dark
 bar icons on a light colour. Only an opaque `#rrggbb` from the top frame on the loopback address is
 taken. The window takes it once the view draws the page that posted it, through a visual state
@@ -772,7 +772,7 @@ is refused. The workbench itself is untouched by those, since its opener assigns
 inside `withExpectedShutdown` with the shutdown handling disabled, so only the curtain is left, and
 over a screen that answers nothing for as long as it stands. `PocodeWebViewClient` says so
 through `onNavigationDeclined` whenever `shouldOverrideUrlLoading` takes a main-frame navigation
-(handed away, or refused), `MainActivity.liftLeaveCurtain` dispatches `vscodroid-navigation-declined`
+(handed away, or refused), `MainActivity.liftLeaveCurtain` dispatches `pocode-navigation-declined`
 into the page, and the script lowers on it: on API 33 the curtain stood for 11 ms over a `mailto:`
 link tapped in a Markdown preview with the workbench intact, and 58 ms over a scheme no app answers,
 where it had stood for the whole five seconds, the toast over a blank screen. A timer still lowers
@@ -823,7 +823,7 @@ times in a window (`CRASH_LOOP_WINDOW_MS`, 60 s) and allows `CRASH_LOOP_CRASHES`
 it. A fourth still rebuilds the view, because the crashed one is documented as unusable and
 a resume path calls `reload()` on whatever the field holds, but it does not load the editor
 again: it shows a page saying the editor kept closing, whose only control
-(`vscodroid://reload-editor`) loads it and clears the record, so a deliberate attempt gets
+(`pocode://reload-editor`) loads it and clears the record, so a deliberate attempt gets
 the whole budget back. The control is not the server retry the give-up page carries: the
 server here is healthy, so a second `startForegroundService` would answer `ALREADY_SERVING`
 and leave the page up for ever. Both counting and the record live on the Activity, since
@@ -1557,7 +1557,7 @@ on with the keyboard up, to take it down, stays until the keyboard is reported d
 text lets it up. A tap anywhere inside an editor counts, the margin and the space under the
 last line included, because the editor moves the caret there. When the keyboard goes away, by
 Back, the navigation bar's hide key or anything else, `ExtraKeyRow`'s inset listener reports
-it and `window.__vscodroidKeyboardDismissed` puts the hold back, so the next scroll of the file
+it and `window.__pocodeKeyboardDismissed` puts the hold back, so the next scroll of the file
 leaves it down; without that the host kept no `inputmode` and Chromium raised the keyboard
 again for any touch on it. A keyboard reported down while nothing
 that takes text has focus is taken as one Chromium took down as focus left text, and the hook
@@ -1811,7 +1811,7 @@ it against the table in `patches/fingerprints.txt`.
 A row answers "did this patch reach the bundle", and by itself it cannot answer "which version
 of it did": editing a patch that already has a row leaves the row matching. That half is
 covered by a manifest rather than by a pattern. `build-vscode-oss.sh` writes
-`vscodroid-patches.json` into the tree it produces, recording the sha256 of each patch's diff,
+`pocode-patches.json` into the tree it produces, recording the sha256 of each patch's diff,
 and the checker recomputes those hashes from `patches/` and compares before it prints a single
 row. A tarball built from different patch text is refused wherever that check runs, which
 includes the fetch and the Gradle packaging gate. Only the diff is hashed, from the first
@@ -1893,7 +1893,7 @@ flowchart TD
   C --> E["4. installFromDirectory(): copy into filesDir/usr"]
   D --> E
   E --> F["5. chmod +x binaries, create symlinks in usr/bin/"]
-  F --> G["6. Write ~/.vscodroid/toolchain-env.sh, persist toolchains.json"]
+  F --> G["6. Write ~/.pocode/toolchain-env.sh, persist toolchains.json"]
   G --> H["7. removePack() to free the duplicate pack storage"]
   H --> I["8. Ready to use"]
 ```
@@ -2061,7 +2061,7 @@ above.
 
 ## 8. Package Manager
 
-Not built. No `vscodroid pkg` command exists in the app or on the device, and nothing under
+Not built. No `pocode pkg` command exists in the app or on the device, and nothing under
 `android/app/src/main` or `scripts/` implements one. It sits on the post-release roadmap in
 `MILESTONES.md`, and what follows is the design it would start from rather than a description of
 anything shipping. Additional packages are the user's own business through the terminal today.
@@ -2070,19 +2070,19 @@ anything shipping. Additional packages are the user's own business through the t
 
 ```bash
 # Search packages
-vscodroid pkg search <query>
+pocode pkg search <query>
 
 # Install package
-vscodroid pkg install <package>
+pocode pkg install <package>
 
 # List installed
-vscodroid pkg list
+pocode pkg list
 
 # Remove package
-vscodroid pkg remove <package>
+pocode pkg remove <package>
 
 # Update all
-vscodroid pkg update
+pocode pkg update
 ```
 
 ### 8.2 Package Format
@@ -2153,10 +2153,10 @@ the full reasoning.
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
-        <include domain="file" path="home/.vscodroid/data/Machine" />
+        <include domain="file" path="home/.pocode/data/Machine" />
     </cloud-backup>
     <device-transfer>
-        <include domain="file" path="home/.vscodroid/data/Machine" />
+        <include domain="file" path="home/.pocode/data/Machine" />
     </device-transfer>
 </data-extraction-rules>
 ```

@@ -723,7 +723,7 @@ def main(tree):
 
     # The callback page hands the address back to the Android side inside `uri`,
     # and that is where the per-request secret rides: patch 0019 mints
-    # vscodroid-nonce into the callback URL, callback.html strips only the
+    # pocode-nonce into the callback URL, callback.html strips only the
     # vscode- parameters, and what is left becomes uri.query. MainActivity
     # refuses a sign-in callback whose query does not carry the secret the
     # address it opened did. A page that handed over something other than `uri`
@@ -888,7 +888,7 @@ def main(tree):
     # set. check-patch-fingerprints.py is where that claim is computed.
     check_branded_artwork(tree)
 
-    manifest = present(tree / "vscodroid-patches.json", "vscodroid-patches.json")
+    manifest = present(tree / "pocode-patches.json", "pocode-patches.json")
     if manifest:
         check(True, "the tree records which patches built it")
     elif manifest is False and os.environ.get("ALLOW_UNADAPTED"):
@@ -903,11 +903,11 @@ def main(tree):
         # no manifest is refused there by check-patch-fingerprints.py, which
         # fetch-vscode-oss.sh and the Gradle packaging gate both run and which
         # honours no such escape hatch.
-        print("  note    no vscodroid-patches.json, and ALLOW_UNADAPTED is set: "
+        print("  note    no pocode-patches.json, and ALLOW_UNADAPTED is set: "
               "this tree was built without the patches on purpose")
     elif manifest is False:
         check(False, "the tree records which patches built it",
-              "no vscodroid-patches.json at the tree root, so this tree predates "
+              "no pocode-patches.json at the tree root, so this tree predates "
               "them (or was built with ALLOW_UNADAPTED). The callback branding "
               "and nls checks are skipped: they describe what those patches do, "
               "and nothing here says the branding was lost. Rebuild the server "
@@ -1152,7 +1152,7 @@ def self_test() -> int:
         (tree / "extensions/theme-defaults").mkdir(parents=True)
         (tree / "extensions/theme-defaults/package.json").write_text(json.dumps(
             {"contributes": {"themes": [{"id": "Dark Modern", "label": "%darkModern%"}]}}))
-        welcome = bundled / "vscodroid.vscodroid-welcome-1.0.0"
+        welcome = bundled / "pocode.pocode-welcome-1.0.0"
         welcome.mkdir(parents=True)
         for name, verdict in (("Default Dark Modern", "FAIL    "), ("Dark Modern", "ok      ")):
             (welcome / "package.json").write_text(json.dumps(

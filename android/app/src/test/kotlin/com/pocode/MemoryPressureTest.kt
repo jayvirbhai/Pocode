@@ -98,7 +98,7 @@ class MemoryPressureHandlerScriptTest {
     @Test
     fun `the handler is still there to be checked`() {
         assertTrue(script.contains("onLowMemory")) {
-            "the handler no longer registers window.__vscodroid.onLowMemory, so the " +
+            "the handler no longer registers window.__pocode.onLowMemory, so the " +
                 "callback onTrimMemory fires lands nowhere and both cases below pass " +
                 "by looking at nothing"
         }

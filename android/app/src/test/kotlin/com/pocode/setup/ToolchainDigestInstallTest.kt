@@ -352,7 +352,7 @@ class ToolchainDigestInstallTest {
         every { source.installingPackageName } returns "com.example.sideloader"
         every { packageManager.getInstallSourceInfo(any()) } returns source
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
 
         server = LoopbackServer()
         server.start()
@@ -463,7 +463,7 @@ class ToolchainDigestInstallTest {
     private fun statuses() = synchronized(events) { events.map { it.second } }
 
     private fun recorded(): String {
-        val state = File(filesDir, "home/.vscodroid/toolchains.json")
+        val state = File(filesDir, "home/.pocode/toolchains.json")
         return if (state.exists()) state.readText() else ""
     }
 
@@ -1428,7 +1428,7 @@ class ToolchainDigestInstallTest {
 
     /** The record an earlier install of this fixture's build left, naming the root its files went to. */
     private fun recordInstalled() {
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """[{"name":"test","displayName":"Test","installRoot":"usr/opt/test"}]"""
         )
     }
@@ -1521,7 +1521,7 @@ class ToolchainDigestInstallTest {
      */
     private fun strayCopy(folder: String, bytes: Long): File {
         val hash = Integer.toUnsignedString("libbig.so".hashCode(), 16)
-        val stray = File(filesDir, "$folder/.vscodroid-$hash-${java.util.UUID.randomUUID()}.tmp~")
+        val stray = File(filesDir, "$folder/.pocode-$hash-${java.util.UUID.randomUUID()}.tmp~")
         sparse(stray.relativeTo(filesDir).path, bytes)
         return stray
     }

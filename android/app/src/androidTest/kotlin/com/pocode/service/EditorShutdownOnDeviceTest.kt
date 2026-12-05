@@ -65,7 +65,7 @@ class EditorShutdownOnDeviceTest {
             for (script in listOf("server.js", "platform-fix.js", "dns-proxy.js", "process-monitor.js")) {
                 extract(script, File(context.filesDir, "server/$script"))
             }
-            File(context.filesDir, "home/.vscodroid/extensions").mkdirs()
+            File(context.filesDir, "home/.pocode/extensions").mkdirs()
             phase("before-first-start")
             assertTrue("the shipped bootstrap did not start", manager.startServer())
             phase("first-bootstrap-started")
@@ -172,7 +172,7 @@ class EditorShutdownOnDeviceTest {
 
     private fun assertOwnedEnvironment(run: OwnedRun, pid: Int = run.pid) {
         val entries = File("/proc/$pid/environ").readText().split('\u0000')
-        assertTrue("the real app must read its owned process identity", "VSCODROID_SERVER_RUN_ID=${run.runId}" in entries)
+        assertTrue("the real app must read its owned process identity", "POCODE_SERVER_RUN_ID=${run.runId}" in entries)
     }
 
     private fun stat(pid: Int): Pair<String, String>? = runCatching {

@@ -75,7 +75,7 @@ class SettingsMigrationTest {
             nativeLibraryDir = "/data/app/~~hash==/com.pocode-hash==/lib/arm64"
         }
 
-        legacy = File(filesDir, "home/.vscodroid/User/settings.json")
+        legacy = File(filesDir, "home/.pocode/User/settings.json")
         legacy.parentFile?.mkdirs()
         legacy.writeText(userSettings)
 
@@ -195,7 +195,7 @@ class SettingsMigrationTest {
 
         val text = current.readText()
         assertTrue(text.contains("\"claudeCode.claudeProcessWrapper\""), "the Claude launcher was not added: $text")
-        assertTrue(text.contains("\"vscodroid.layout.compactScreen\""), "the layout fact was not added: $text")
+        assertTrue(text.contains("\"pocode.layout.compactScreen\""), "the layout fact was not added: $text")
         assertTrue(text.startsWith("\uFEFF{"), "the mark or the brace after it moved: $text")
         assertTrue(text.contains("\"editor.fontSize\": 17"), "the person's setting was lost: $text")
     }

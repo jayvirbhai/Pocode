@@ -135,7 +135,7 @@ class NavigationLifetimeTest {
         pauseLookup {
             MainActivity::class.java.getDeclaredMethod("showErrorPage", String::class.java,
                 String::class.java, String::class.java).apply { isAccessible = true }
-                .invoke(activity, "Server stopped", "vscodroid://retry-server", "")
+                .invoke(activity, "Server stopped", "pocode://retry-server", "")
         }
 
         assertEquals(listOf("recovery"), loads, "the old lookup dispatched a load over the recovery page")

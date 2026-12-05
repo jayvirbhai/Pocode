@@ -256,7 +256,7 @@ class WebViewVisualArrowInstrumentedTest {
                 var field=null, spec=null, down=null, records=[];
                 function snapshot(){return {active:document.activeElement && document.activeElement.id,
                     value:field && field.value,start:field && field.selectionStart,end:field && field.selectionEnd,
-                    guarded:window.__vscodroid_modifier_interceptor===true,
+                    guarded:window.__pocode_modifier_interceptor===true,
                     selectionModify:!!(window.getSelection && typeof window.getSelection().modify==='function'),
                     userAgent:navigator.userAgent,events:records};}
                 function show(){document.getElementById('status').textContent=JSON.stringify({spec:spec,state:snapshot()},null,2);}

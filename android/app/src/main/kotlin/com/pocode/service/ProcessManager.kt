@@ -470,7 +470,7 @@ class ProcessManager internal constructor(
 
     /**
      * The connection token the server requires on every route except `/version`,
-     * `/delay-shutdown`, `/callback` and the bounded `/vscodroid-server-proof/<nonce>`
+     * `/delay-shutdown`, `/callback` and the bounded `/pocode-server-proof/<nonce>`
      * challenge route, as held by the server this instance last saw become ready,
      * or null whenever it is not ready.
      *
@@ -842,7 +842,7 @@ class ProcessManager internal constructor(
         return try {
             val processBuilder = ProcessBuilder(command).apply {
                 environment().putAll(env)
-                environment()["VSCODROID_SERVER_RUN_ID"] = runId
+                environment()["POCODE_SERVER_RUN_ID"] = runId
                 redirectErrorStream(true)
                 directory(context.filesDir)
             }
@@ -1128,7 +1128,7 @@ class ProcessManager internal constructor(
                 Logger.w(tag, "Could not verify editor server $pid ownership; leaving it alone ($reason)")
                 return false
             }
-            if (owner.isEmpty() || "VSCODROID_SERVER_RUN_ID=$owner" !in environment.split('\u0000')) {
+            if (owner.isEmpty() || "POCODE_SERVER_RUN_ID=$owner" !in environment.split('\u0000')) {
                 return false
             }
         }
@@ -1364,7 +1364,7 @@ class ProcessManager internal constructor(
         return try {
             if (runId.length !in 1..128) false else {
                 val challenge = UUID.randomUUID().toString().replace("-", "")
-                val actual = probeBody("/vscodroid-server-proof/$challenge", origin)?.trim() ?: return false
+                val actual = probeBody("/pocode-server-proof/$challenge", origin)?.trim() ?: return false
                 val mac = Mac.getInstance("HmacSHA256")
                 mac.init(SecretKeySpec(runId.toByteArray(Charsets.US_ASCII), "HmacSHA256"))
                 val expected = mac.doFinal(challenge.toByteArray(Charsets.US_ASCII))
@@ -1612,7 +1612,7 @@ class ProcessManager internal constructor(
                     val status = readProcFile(directory.resolve("status").toFile(), 4096) ?: continue
                     if (uidPattern.find(status)?.groupValues?.get(1)?.toIntOrNull() != uid) continue
                     val environment = readProcFile(directory.resolve("environ").toFile(), 131072) ?: continue
-                    if ("VSCODROID_SERVER_RUN_ID=$runId" !in environment.split('\u0000')) continue
+                    if ("POCODE_SERVER_RUN_ID=$runId" !in environment.split('\u0000')) continue
                     val arguments = readProcFile(directory.resolve("cmdline").toFile(), 16384)
                         ?.split('\u0000') ?: continue
                     if (arguments.firstOrNull()?.let { File(it).canonicalPath } != node ||
@@ -1676,7 +1676,7 @@ class ProcessManager internal constructor(
         val process = File(procDir, pid.toString())
         return readProcFile(File(process, "cmdline"), 16384)?.contains(EDITOR_ENTRY_POINT) == true &&
             readProcFile(File(process, "environ"), 131072)?.split('\u0000')
-                ?.contains("VSCODROID_SERVER_RUN_ID=$runId") == true
+                ?.contains("POCODE_SERVER_RUN_ID=$runId") == true
     }
 
     /**
@@ -2446,7 +2446,7 @@ internal const val HEAP_OVERRIDE_ABS_MAX_MB = 1536
  * `HeapSettingManifestParityTest`, because drifting them apart produces a setting
  * that appears in the UI and does nothing, with nothing failing anywhere.
  */
-internal const val HEAP_SETTING_KEY = "vscodroid.server.heapCeilingMb"
+internal const val HEAP_SETTING_KEY = "pocode.server.heapCeilingMb"
 
 /**
  * How many SIGKILLs a user-chosen ceiling is allowed before it is disabled.
@@ -2469,7 +2469,7 @@ internal const val PREF_HEAP_KILLS = "heap_override_kills"
 internal const val PREF_HEAP_VALUE_SEEN = "heap_override_value_seen"
 
 /** The preferences file `PortFinder` and `SplashActivity` already share. */
-internal const val HEAP_PREFS_NAME = "vscodroid"
+internal const val HEAP_PREFS_NAME = "pocode"
 
 /** Serializes value resets with charges for a process that has already ended. */
 internal val heapOverridePrefsLock = Any()
@@ -2645,7 +2645,7 @@ internal fun heapOverrideRaisesCeiling(
  *
  * The `(?m)^\s*` anchor is load-bearing rather than tidiness. settings.json is
  * JSONC and the documents this app writes carry comments; without the anchor a
- * commented-out `// "vscodroid.server.heapCeilingMb": 8192` sitting in the user's
+ * commented-out `// "pocode.server.heapCeilingMb": 8192` sitting in the user's
  * file as an example would be honoured as though they had set it, and nothing
  * would look wrong until the device started dying. This repository has been bitten
  * by exactly that blindness before.

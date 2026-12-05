@@ -292,7 +292,7 @@ class EnvironmentTest {
             assertEquals("server/server.js", under(Environment.getServerScript(context)))
             assertEquals("server", under(Environment.getServerDir(context)))
             assertEquals("home", under(Environment.getHomeDir(context)))
-            assertEquals("home/.vscodroid", under(Environment.getUserDataDir(context)))
+            assertEquals("home/.pocode", under(Environment.getUserDataDir(context)))
 
             // These two were still missing, and they are the ones the server is
             // handed on its command line: --extensions-dir and --logsPath, both
@@ -306,8 +306,8 @@ class EnvironmentTest {
             // pointing the server at a different one empties the workbench's
             // extension list with nothing to explain it, and the logs directory
             // is the only place the server's own logs can be looked for.
-            assertEquals("home/.vscodroid/extensions", under(Environment.getExtensionsDir(context)))
-            assertEquals("home/.vscodroid/data/logs", under(Environment.getLogsDir(context)))
+            assertEquals("home/.pocode/extensions", under(Environment.getExtensionsDir(context)))
+            assertEquals("home/.pocode/data/logs", under(Environment.getLogsDir(context)))
         }
     }
 }

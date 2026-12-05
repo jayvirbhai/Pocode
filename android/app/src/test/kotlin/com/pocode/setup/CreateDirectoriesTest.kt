@@ -72,7 +72,7 @@ class CreateDirectoriesTest {
     fun `creates the tree and says nothing about it`() {
         createDirectories()
 
-        for (dir in listOf("home/.ssh", "home/.vscodroid/extensions", "usr/lib/git-core")) {
+        for (dir in listOf("home/.ssh", "home/.pocode/extensions", "usr/lib/git-core")) {
             assertTrue(File(filesDir, dir).isDirectory, "$dir was not created")
         }
         assertTrue(File(cacheDir, "tmp").isDirectory, "the tmp directory was not created")

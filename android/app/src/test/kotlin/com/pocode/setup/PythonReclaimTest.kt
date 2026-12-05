@@ -250,7 +250,7 @@ class PythonReclaimTest {
         every { assets.open("usr/lib/$shipped") } answers {
             java.io.ByteArrayInputStream("runtime".toByteArray())
         }
-        val stray = File(libDir, "python3.13/encodings/.vscodroid-1f-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e32.tmp~")
+        val stray = File(libDir, "python3.13/encodings/.pocode-1f-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e32.tmp~")
             .apply { parentFile.mkdirs(); writeText("half of a file") }
         val context = mockk<Context>(relaxed = true).also {
             every { it.filesDir } returns StrayHoldingDir(filesDir.path, stray, free = 64L * 1_048_576L)
@@ -268,7 +268,7 @@ class PythonReclaimTest {
     /** The extraction does not write behind a link, and the sweep that serves its check does not go there either. */
     @Test
     fun `a tree behind a link above usr is not swept`() {
-        val strayName = ".vscodroid-1f-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e32.tmp~"
+        val strayName = ".pocode-1f-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e32.tmp~"
         File(libDir, strayName).writeText("half of a runtime")
         assertTrue(File(filesDir, "usr").renameTo(File(filesDir, "elsewhere")))
         Files.createSymbolicLink(File(filesDir, "usr").toPath(), File(filesDir, "elsewhere").toPath())

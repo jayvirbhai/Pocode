@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const { execFileSync } = require('node:child_process');
 const { newestExtensionDir } = require('./lib/bundled-extension');
 
-const extension = path.join(newestExtensionDir('vscodroid.vscodroid-saf-bridge-'), 'extension.js');
+const extension = path.join(newestExtensionDir('pocode.pocode-saf-bridge-'), 'extension.js');
 const source = fs.readFileSync(extension, 'utf8');
 const home = '/data/user/0/com.pocode/files/home';
 
@@ -65,11 +65,11 @@ async function run(code, { language = 'javascript', file = '/work/a.js', scheme 
     const sandbox = { require: () => vscode, module: { exports: {} }, TextDecoder };
     vm.runInNewContext(code, sandbox, { filename: extension });
     sandbox.module.exports.activate({
-        extensionUri: new Uri(home + '/.vscodroid/extensions/vscodroid.saf-bridge-1.0.0'),
+        extensionUri: new Uri(home + '/.pocode/extensions/pocode.saf-bridge-1.0.0'),
         subscriptions: [], globalState: { get: (_, fallback) => fallback },
     });
     if (schedule) await schedule({ commands, document, events, vscode, Uri, extension: sandbox.module.exports });
-    else await commands.get('vscodroid.runFile')();
+    else await commands.get('pocode.runFile')();
     return events;
 }
 
@@ -94,7 +94,7 @@ async function checks(code) {
     assert.ok(refused.some((event) => event[0] === 'error'));
     assert.ok(!refused.some((event) => event[0] === 'terminal'));
     const java = await run(code, { language: 'java', file: '/work/Hello.java' });
-    assert.equal(java.find((event) => event[0] === 'read')[1], home + '/.vscodroid/toolchains.json');
+    assert.equal(java.find((event) => event[0] === 'read')[1], home + '/.pocode/toolchains.json');
     assert.ok(java.some((event) => event[0] === 'line'));
     const missing = await run(code, { language: 'ruby', installed: '[]' });
     assert.ok(!missing.some((event) => event[0] === 'terminal'));
@@ -132,9 +132,9 @@ async function orderingChecks(code) {
         const gate = deferred();
         await run(code, { save: async document => { await gate.promise; document.isDirty = false; return true; },
             schedule: async ({ commands, document, events, vscode, Uri }) => {
-                const old = commands.get('vscodroid.runFile')();
+                const old = commands.get('pocode.runFile')();
                 vscode.window.activeTextEditor = { document: another(document, Uri, 'b.js') };
-                await commands.get('vscodroid.runFile')();
+                await commands.get('pocode.runFile')();
                 const terminal = vscode.window.terminals[0];
                 gate.resolve(); await old;
                 assert.equal(terminal.disposed, false, 'a late save replaced the newer terminal');
@@ -145,9 +145,9 @@ async function orderingChecks(code) {
         const gate = deferred();
         await run(code, { language: 'ruby', read: () => gate.promise,
             schedule: async ({ commands, document, events, vscode, Uri }) => {
-                const old = commands.get('vscodroid.runFile')();
+                const old = commands.get('pocode.runFile')();
                 vscode.window.activeTextEditor = { document: another(document, Uri, 'b.js') };
-                await commands.get('vscodroid.runFile')();
+                await commands.get('pocode.runFile')();
                 const terminal = vscode.window.terminals[0];
                 gate.resolve(Buffer.from('[{"name":"ruby"}]')); await old;
                 assert.equal(terminal.disposed, false, 'a late toolchain read replaced the newer terminal');
@@ -158,20 +158,20 @@ async function orderingChecks(code) {
         const gate = deferred();
         await run(code, { language: 'ruby', installed: '[]', choose: () => gate.promise,
             schedule: async ({ commands, document, events, vscode, Uri }) => {
-                const old = commands.get('vscodroid.runFile')();
+                const old = commands.get('pocode.runFile')();
                 await tick();
                 vscode.window.activeTextEditor = { document: another(document, Uri, 'b.js') };
-                await commands.get('vscodroid.runFile')();
+                await commands.get('pocode.runFile')();
                 gate.resolve('Manage Toolchains'); await old;
                 assert.deepEqual(lines(events), ["node '/work/b.js'"]);
                 assert.equal(events.some(event => event[0] === 'command'), false, 'an old prompt opened toolchain settings');
             } });
     }
     await run(code, { schedule: async ({ commands, document, events, vscode, Uri }) => {
-        await commands.get('vscodroid.runFile')();
+        await commands.get('pocode.runFile')();
         const terminal = vscode.window.terminals[0];
         vscode.window.activeTextEditor = { document: another(document, Uri, 'b.js') };
-        await commands.get('vscodroid.runFile')();
+        await commands.get('pocode.runFile')();
         assert.equal(terminal.disposed, true);
         assert.deepEqual(lines(events), ["node '/work/a.js'", "node '/work/b.js'"]);
     } });
@@ -179,12 +179,12 @@ async function orderingChecks(code) {
         const gate = deferred();
         await run(code, { save: async document => { await gate.promise; document.isDirty = false; return true; },
             schedule: async ({ commands, document, events, vscode, Uri }) => {
-                const old = commands.get('vscodroid.runFile')();
+                const old = commands.get('pocode.runFile')();
                 const other = another(document, Uri, 'other.js', invalid === 'unsupported' ? 'plaintext' : 'javascript');
                 other.isUntitled = invalid === 'untitled';
                 if (invalid === 'virtual') other.uri = new Uri('/work/other.js', 'git');
                 vscode.window.activeTextEditor = { document: other };
-                await commands.get('vscodroid.runFile')();
+                await commands.get('pocode.runFile')();
                 gate.resolve(); await old;
                 assert.deepEqual(lines(events), ["node '/work/a.js'"], invalid + ' request canceled an accepted run');
             } });
@@ -193,7 +193,7 @@ async function orderingChecks(code) {
         const gate = deferred();
         await run(code, { save: async document => { await gate.promise; document.isDirty = false; return true; },
             schedule: async ({ commands, events, extension }) => {
-                const old = commands.get('vscodroid.runFile')();
+                const old = commands.get('pocode.runFile')();
                 extension.deactivate(); gate.resolve(); await old;
                 assert.deepEqual(lines(events), []);
             } });
@@ -202,9 +202,9 @@ async function orderingChecks(code) {
         const gate = deferred();
         await run(code, { installed: '[]', save: async document => { await gate.promise; document.isDirty = false; return true; },
             schedule: async ({ commands, document, events, vscode, Uri }) => {
-                const old = commands.get('vscodroid.runFile')();
+                const old = commands.get('pocode.runFile')();
                 vscode.window.activeTextEditor = { document: another(document, Uri, 'b.rb', 'ruby') };
-                await commands.get('vscodroid.runFile')();
+                await commands.get('pocode.runFile')();
                 gate.resolve(); await old;
                 assert.deepEqual(lines(events), [], 'an older run resumed after a newer accepted request');
             } });
@@ -212,7 +212,7 @@ async function orderingChecks(code) {
     await run(code, { schedule: async ({ commands, document, events, vscode, Uri }) => {
         const selected = another(document, Uri, 'selected.js');
         vscode.workspace.textDocuments.push(selected);
-        await commands.get('vscodroid.runFile')(selected.uri);
+        await commands.get('pocode.runFile')(selected.uri);
         assert.deepEqual(lines(events), ["node '/work/selected.js'"]);
     } });
 }
@@ -220,7 +220,7 @@ async function orderingChecks(code) {
 (async () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(path.dirname(extension), 'package.json'), 'utf8'));
     for (const menu of ['editor/title/run', 'commandPalette']) {
-        const entry = manifest.contributes.menus[menu].find((item) => item.command === 'vscodroid.runFile');
+        const entry = manifest.contributes.menus[menu].find((item) => item.command === 'pocode.runFile');
         assert.ok(entry && /resourceScheme\s*=~\s*\/\^\(file\|vscode-remote\)\$\//.test(entry.when),
             `${menu} when clause must gate on file or vscode-remote scheme: ${entry && entry.when}`);
     }
@@ -242,7 +242,7 @@ async function orderingChecks(code) {
         assert.equal(info[1], deBundle['{0} is not installed. Add it from the toolchains screen.'].replace('{0}', 'Ruby'));
         assert.deepEqual(info[2], [deBundle['Manage Toolchains']]);
         assert.ok(
-            events.some((event) => event[0] === 'command' && event[1] === 'vscodroid.manageToolchains'),
+            events.some((event) => event[0] === 'command' && event[1] === 'pocode.manageToolchains'),
             'choosing the localized Manage Toolchains button did not open toolchains',
         );
     }

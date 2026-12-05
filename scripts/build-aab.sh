@@ -3,7 +3,7 @@
 # Usage: bash scripts/build-aab.sh
 #
 # Signing config is read from android/signing.properties (gitignored), and this
-# script stops without it. Gradle also falls back to VSCODROID_* env vars key
+# script stops without it. Gradle also falls back to POCODE_* env vars key
 # by key, which is how CI signs; to sign from those alone, run ./gradlew
 # directly.
 
@@ -13,9 +13,9 @@ cd "$(dirname "$0")/../android"
 if [ ! -f signing.properties ]; then
     echo "ERROR: android/signing.properties not found."
     echo "Create it with:"
-    echo "  storeFile=/path/to/vscodroid-release.jks"
+    echo "  storeFile=/path/to/pocode-release.jks"
     echo "  storePassword=..."
-    echo "  keyAlias=vscodroid"
+    echo "  keyAlias=pocode"
     echo "  keyPassword=..."
     exit 1
 fi

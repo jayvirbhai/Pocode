@@ -172,7 +172,7 @@ class NonInteractiveShellEnvTest {
 
         FirstRunSetup(context).createBashEnvFile()
         val cwd = File(filesDir, "workspace").apply { mkdirs() }
-        File(filesDir, "home/.vscodroid/extensions/anthropic.claude-code-1.0.0/resources/native-binary/claude")
+        File(filesDir, "home/.pocode/extensions/anthropic.claude-code-1.0.0/resources/native-binary/claude")
             .apply { parentFile.mkdirs(); writeText("") }
 
         val out = runBash(
@@ -313,7 +313,7 @@ class NonInteractiveShellEnvTest {
         )
 
         assertEquals(
-            1, out.count { it.startsWith("vscodroid: this folder is on shared storage") },
+            1, out.count { it.startsWith("pocode: this folder is on shared storage") },
             "the cause was not named exactly once per shell: $out",
         )
         assertTrue(
@@ -344,7 +344,7 @@ class NonInteractiveShellEnvTest {
 
         val failed = runBash(cwd, bashEnvFile().path, "node() { return 7; }\nnpm install; echo \"status=\$?\"")
         assertFalse(
-            failed.any { it.startsWith("vscodroid:") },
+            failed.any { it.startsWith("pocode:") },
             "a folder that can hold links was told it cannot: $failed",
         )
         assertTrue(failed.contains("status=7"), "the exit status did not survive: $failed")
@@ -364,7 +364,7 @@ class NonInteractiveShellEnvTest {
         python3() { [ "${'$'}1" = -P ] || echo NO_SAFE_PATH; printf '%s\n' "${'$'}ERRORS" > "${'$'}4"; return 3; }
     """.trimIndent() + "\n"
 
-    private val buildNote = "vscodroid: a package failed to build"
+    private val buildNote = "pocode: a package failed to build"
 
     /**
      * A failed `pip install` names the cause once, and only when pip reported a
@@ -437,7 +437,7 @@ class NonInteractiveShellEnvTest {
         )
         assertFalse(out.contains("NO_SAFE_PATH"), "pip runs without -P, so the folder's own files come first: $out")
         assertFalse(
-            out.takeWhile { it != "---" }.any { it.startsWith("vscodroid:") },
+            out.takeWhile { it != "---" }.any { it.startsWith("pocode:") },
             "a package that does not exist was told it failed to build: $out",
         )
         assertEquals(
@@ -555,7 +555,7 @@ class NonInteractiveShellEnvTest {
             """.trimIndent(),
         )
         assertEquals(
-            2, out.count { it.startsWith("vscodroid: tkinter") },
+            2, out.count { it.startsWith("pocode: tkinter") },
             "an install of tkinter or tk was not told they are not included, or `pip show` was: $out",
         )
         assertFalse(out.any { it.startsWith(buildNote) }, "a missing tkinter was told it failed to build: $out")
@@ -581,11 +581,11 @@ class NonInteractiveShellEnvTest {
             """.trimIndent(),
         )
         assertFalse(
-            values.takeWhile { it != "---" }.any { it.startsWith("vscodroid: tkinter") },
+            values.takeWhile { it != "---" }.any { it.startsWith("pocode: tkinter") },
             "an option's value was read as a package name: $values",
         )
         assertEquals(
-            3, values.dropWhile { it != "---" }.count { it.startsWith("vscodroid: tkinter") },
+            3, values.dropWhile { it != "---" }.count { it.startsWith("pocode: tkinter") },
             "skipping option values also skipped a package, or the subcommand: $values",
         )
     }
@@ -654,7 +654,7 @@ class NonInteractiveShellEnvTest {
     /**
      * A shell the extension host starts has no NODE_OPTIONS, because VS Code
      * deletes it from the extension host's environment, so npm() there ran node
-     * with no preload to act on VSCODROID_PLATFORM_FIX. BASH_ENV puts it back,
+     * with no preload to act on POCODE_PLATFORM_FIX. BASH_ENV puts it back,
      * once, and leaves a terminal's value alone.
      */
     @Test
@@ -727,7 +727,7 @@ claude() {
     # the most recently installed candidate; -nt is a bash builtin, so this
     # leans on nothing external. [Aa] covers a gallery serving the publisher
     # name lowercased.
-    for c in "${'$'}HOME"/.vscodroid/extensions/[Aa]nthropic.claude-code-*/resources/native-binary/claude; do
+    for c in "${'$'}HOME"/.pocode/extensions/[Aa]nthropic.claude-code-*/resources/native-binary/claude; do
         [ -f "${'$'}c" ] || continue
         if [ -z "${'$'}cli" ] || [ "${'$'}c" -nt "${'$'}cli" ]; then cli="${'$'}c"; fi
     done

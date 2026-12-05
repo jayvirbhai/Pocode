@@ -419,10 +419,10 @@ private fun sensitiveLocationNames(context: Context): List<String> {
         // The key that opens the sealed extension secrets, and the WebView's own stores, which
         // hold what it seals.
         context.noBackupFilesDir.path,
-        File(context.dataDir, "app_webview_vscodroid").path,
+        File(context.dataDir, "app_webview_pocode").path,
         File(context.dataDir, "shared_prefs").path,
         File(context.dataDir, "databases").path,
-        File(context.cacheDir, "webview_vscodroid").path,
+        File(context.cacheDir, "webview_pocode").path,
     ) + CREDENTIAL_PATHS_IN_HOME.map { "$home/$it" }
 }
 
@@ -606,7 +606,7 @@ internal fun redactToken(text: String?): String =
  * client answers it afterwards. A private copy in each was what left the button
  * dead in the second case, so there is one literal and both read it.
  */
-internal const val RETRY_URL = "vscodroid://retry-server"
+internal const val RETRY_URL = "pocode://retry-server"
 
 /**
  * The navigation the server-gave-up page's second button makes.
@@ -622,7 +622,7 @@ internal const val RETRY_URL = "vscodroid://retry-server"
  * satisfies neither, so before this the one failure a user could not diagnose was
  * the one that left them with nothing else to try.
  */
-internal const val COPY_DIAGNOSTICS_URL = "vscodroid://copy-diagnostics"
+internal const val COPY_DIAGNOSTICS_URL = "pocode://copy-diagnostics"
 
 /**
  * Whether [path] is the workbench's own page on its origin.
@@ -1367,7 +1367,7 @@ class PocodeWebViewClient(
         // and same order as `AndroidBridge.openExternalUrl`, and the two exits
         // are meant to stay in step.
         //
-        // `vscodroid://callback` is this app's own sign-in relay. Its VIEW filter
+        // `pocode://callback` is this app's own sign-in relay. Its VIEW filter
         // is exported and BROWSABLE, so handing one to `startActivity` delivers
         // it straight back into `MainActivity.onNewIntent`, and a main-frame
         // launch arms the registered identities the address carries first: one navigation would
@@ -1814,7 +1814,7 @@ class PocodeWebViewClient(
          * client answers it before the request reaches Node, which would refuse
          * the `POST` with 405. [secretStorageCookie] is the other half.
          */
-        internal const val SECRET_KEY_PATH = "/_vscodroid/secret-key"
+        internal const val SECRET_KEY_PATH = "/_pocode/secret-key"
 
         /**
          * Whether a request to our own origin is the workbench asking for its key.
@@ -1954,7 +1954,7 @@ class PocodeWebViewClient(
          * into JavaScript.
          */
         internal const val LOCALHOST_REDIRECT_SCRIPT =
-            "(function(){var m=document.querySelector('meta[name=\"vscodroid-target\"]');" +
+            "(function(){var m=document.querySelector('meta[name=\"pocode-target\"]');" +
                 "if(!m)return;var i=location.href.indexOf('#');" +
                 "location.replace(m.content+(i<0?'':location.href.slice(i)));})();"
 
@@ -2007,7 +2007,7 @@ class PocodeWebViewClient(
                 if (targetUrl != null) {
                     val escaped = escapeHtmlAttribute(targetUrl)
                     val body = "<!doctype html>" +
-                        "<meta name=\"vscodroid-target\" content=\"$escaped\">" +
+                        "<meta name=\"pocode-target\" content=\"$escaped\">" +
                         "<script>$LOCALHOST_REDIRECT_SCRIPT</script>" +
                         "<noscript><meta http-equiv=\"refresh\" content=\"0;url=$escaped\"></noscript>"
                     return WebResourceResponse(

@@ -24,7 +24,7 @@ import java.nio.file.Path
  *
  * `cacheDir/tmp` is the editor server's TMPDIR. The git extension keeps the socket its
  * credential prompts and empty-message commits connect to there, each terminal keeps one for the
- * `vscodroid` command, and tmux keeps its own. The action runs while the editor is open, and a
+ * `pocode` command, and tmux keeps its own. The action runs while the editor is open, and a
  * socket whose path was unlinked still accepts nothing new: the next connect answers "No such
  * file or directory" until the process that made it restarts, under a message that says only that
  * cached data was freed.

@@ -84,13 +84,13 @@ class ExtractionOnDeviceTest {
      */
     private val own: String by lazy {
         val dirs = appContext.assets.list("extensions").orEmpty()
-            .filter { it.startsWith("vscodroid.vscodroid-") }
+            .filter { it.startsWith("pocode.pocode-") }
             .filter { "extension.js" in appContext.assets.list("extensions/$it").orEmpty() }
         assertTrue("no bundled Pocode extension under assets/extensions", dirs.isNotEmpty())
         dirs.sorted().first()
     }
 
-    private val extensionsDir get() = File(sandbox, "home/.vscodroid/extensions")
+    private val extensionsDir get() = File(sandbox, "home/.pocode/extensions")
 
     @Before
     fun setUp() {
@@ -112,7 +112,7 @@ class ExtractionOnDeviceTest {
     @After
     fun tearDown() {
         sandbox.deleteRecursively()
-        appContext.getSharedPreferences("extraction-on-device-vscodroid_setup", Context.MODE_PRIVATE)
+        appContext.getSharedPreferences("extraction-on-device-pocode_setup", Context.MODE_PRIVATE)
             .edit().clear().commit()
     }
 

@@ -154,7 +154,7 @@ class ExtractionDestinationPreservationTest {
             { assertEquals(original, projectFile.readText(), "copying changed an external project file") },
             { assertTrue(reports.any { it.first == AssetPackStatus.FAILED }) },
             { assertTrue(reports.none { it.first == AssetPackStatus.COMPLETED }) },
-            { assertFalse(File(files, "home/.vscodroid/toolchains.json").exists()) },
+            { assertFalse(File(files, "home/.pocode/toolchains.json").exists()) },
         )
     }
 

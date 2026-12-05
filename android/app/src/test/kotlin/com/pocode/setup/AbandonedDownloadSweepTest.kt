@@ -60,7 +60,7 @@ class AbandonedDownloadSweepTest {
         context = mockk(relaxed = true)
         every { context.filesDir } returns filesDir
         every { context.cacheDir } returns File(filesDir, "cache")
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
         staging = File(filesDir, "cache/toolchain-download")
     }
 

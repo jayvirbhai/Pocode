@@ -62,9 +62,9 @@ object StorageManager {
             filesBuckets.getOrPut(relativePath) { ArrayList(1) }.add(key)
         }
         addFileBucket("server", "vscode_server")
-        addFileBucket("home/.vscodroid/extensions", "extensions")
-        addFileBucket("home/.vscodroid/data/User", "user_data")
-        addFileBucket("home/.vscodroid/data/logs", "logs")
+        addFileBucket("home/.pocode/extensions", "extensions")
+        addFileBucket("home/.pocode/data/User", "user_data")
+        addFileBucket("home/.pocode/data/logs", "logs")
         addFileBucket("usr", "tools")
         addFileBucket("saf-mirrors", "saf_mirrors")
         if (!projectsRel.isNullOrEmpty()) {
@@ -119,11 +119,11 @@ object StorageManager {
      *
      * The row used to be the whole cache directory, and that directory is not this
      * app's alone. The platform WebView keeps its own store in it, under the name
-     * `WebView.setDataDirectorySuffix("vscodroid")` gives it, and Chromium holds
+     * `WebView.setDataDirectorySuffix("pocode")` gives it, and Chromium holds
      * that store open in a live renderer, so it is neither ours to delete nor
      * something the clear action has ever touched. Measured on a debug install
      * after one short editor session: 9428 KiB in the cache directory, of which
-     * 9356 KiB was `webview_vscodroid` and 40 KiB was reachable by the action.
+     * 9356 KiB was `webview_pocode` and 40 KiB was reachable by the action.
      * [CLEARABLE_KEYS] offers this row to that action, so a user out of disk tapped
      * Clear, was told a small number had been freed, and watched the figure they
      * had picked stay where it was: the same "the report is not about the row you
@@ -168,7 +168,7 @@ object StorageManager {
         freed += deleteRecursive(File(context.cacheDir, "pycache"), context.filesDir.parentFile)
 
         // tmp dir. It is the running server's TMPDIR, where the editor and the terminals keep the
-        // sockets the git extension's credential prompts and the `vscodroid` command connect to, and
+        // sockets the git extension's credential prompts and the `pocode` command connect to, and
         // tmux its own: a socket's path unlinked is a socket nothing can reach again until the process
         // that made it restarts, so sockets stay. They hold no bytes, and the files around them go.
         val tmpDir = File(context.cacheDir, "tmp")
@@ -180,7 +180,7 @@ object StorageManager {
         freed += deleteRecursive(crashLogs, context.filesDir.parentFile)
 
         // VS Code logs
-        val vscodeLogs = File(context.filesDir, "home/.vscodroid/data/logs")
+        val vscodeLogs = File(context.filesDir, "home/.pocode/data/logs")
         freed += deleteRecursive(vscodeLogs, context.filesDir.parentFile)
         vscodeLogs.mkdirs() // recreate
 
@@ -629,7 +629,7 @@ object StorageManager {
      * Not this function's business, and not to be swept into a units pass: heap
      * ceilings are mebibytes by V8's and the JVM's own definition, so
      * `ProcessManager.heapCeilingForDevice`, `CrashReporter` and the
-     * `vscodroid.server.heapCeilingMb` setting keep their 1,048,576 divisors.
+     * `pocode.server.heapCeilingMb` setting keep their 1,048,576 divisors.
      */
     fun formatSize(bytes: Long, locale: Locale = Locale.US): String {
         val units = SIZE_UNITS[locale.language]

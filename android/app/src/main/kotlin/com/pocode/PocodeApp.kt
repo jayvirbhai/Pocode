@@ -13,7 +13,7 @@ class PocodeApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        WebView.setDataDirectorySuffix("vscodroid")
+        WebView.setDataDirectorySuffix("pocode")
         Logger.init(this)
         CrashReporter.init(this)
 
@@ -54,7 +54,7 @@ class PocodeApp : Application() {
     }
 
     companion object {
-        const val NOTIFICATION_CHANNEL_ID = "vscodroid_server"
+        const val NOTIFICATION_CHANNEL_ID = "pocode_server"
         const val NOTIFICATION_ID = 1
     }
 }

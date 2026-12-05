@@ -12,7 +12,7 @@ import java.util.Locale
 /**
  * Directories under our own publisher that this build no longer bundles.
  *
- * `vscodroid.*` never appears on the marketplace, so such a directory can only
+ * `pocode.*` never appears on the marketplace, so such a directory can only
  * be a leftover from a previous build of this app; the github-auth stub is the
  * case that prompted this. With the manifest reconciled it would otherwise
  * survive forever: reconciliation keeps any entry whose directory exists. A
@@ -109,7 +109,7 @@ internal fun retiredIdsToSweep(
  * key on because this publisher never appears on the marketplace, so a
  * directory carrying it can only have come from a build of this app.
  */
-internal const val OWN_EXTENSION_PREFIX = "vscodroid."
+internal const val OWN_EXTENSION_PREFIX = "pocode."
 
 
 /**
@@ -121,7 +121,7 @@ internal const val OWN_EXTENSION_PREFIX = "vscodroid."
  * `package.json` and nothing else, and a dot file is out of the way of anyone
  * listing it by hand.
  */
-internal const val UNPACK_MARKER_NAME = ".vscodroid-unpacking"
+internal const val UNPACK_MARKER_NAME = ".pocode-unpacking"
 
 
 /**
@@ -531,7 +531,7 @@ internal fun supersededBundledPipDistInfo(
  * [previouslyBundledIds] is the only thing that separates them, which is why the
  * caller persists it. An identifier this app has never bundled cannot be one the
  * user removed. Without that record the first case was assumed for both, and
- * `vscodroid.vscodroid-serve-network` -- new in v1.1.0 -- reached no one
+ * `pocode.pocode-serve-network` -- new in v1.1.0 -- reached no one
  * upgrading from v1.0.0 while working perfectly on a clean install, so no test
  * on a fresh device could have caught it.
  *
@@ -591,7 +591,7 @@ internal fun bundledIdsToRelist(
  * for the target of a link, so it empties whatever a link inside the swept tree
  * points at before unlinking the link itself. The extensions directory is the
  * user's: it is what the server is given as `--extensions-dir`, it is
- * `~/.vscodroid/extensions` in the terminal, and `npm link` or a hand-made link
+ * `~/.pocode/extensions` in the terminal, and `npm link` or a hand-made link
  * into a project is an ordinary thing to find under it. Removing a superseded
  * copy of a bundled extension then took the project's files with it. That is
  * the same defect [ToolchainManager] fixed for toolchain roots, so this uses the

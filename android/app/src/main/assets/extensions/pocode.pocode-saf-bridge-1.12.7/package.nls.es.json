@@ -1,0 +1,19 @@
+{
+  "displayName": "Pocode Puente con Android",
+  "description": "Comandos que llegan a Android: carpetas del dispositivo, navegador, claves SSH, almacenamiento, acerca de",
+  "command.openFolderFromDevice": "Pocode: Abrir una carpeta del dispositivo",
+  "command.openRecentFolder": "Pocode: Abrir una carpeta reciente",
+  "command.openInBrowser": "Pocode: Abrir en el navegador",
+  "command.generateSshKey": "Pocode: Generar una clave SSH",
+  "command.copySshPublicKey": "Pocode: Copiar la clave pública SSH",
+  "command.showStorageUsage": "Pocode: Mostrar el uso de almacenamiento",
+  "command.manageDeviceFolders": "Pocode: Administrar el almacenamiento de las carpetas del dispositivo",
+  "command.clearCaches": "Pocode: Vaciar las cachés",
+  "command.manageToolchains": "Pocode: Administrar cadenas de herramientas",
+  "command.toggleExtraKeyRow": "Pocode: Mostrar u ocultar la fila de teclas extra",
+  "command.uiScale": "Pocode: Escala de la interfaz",
+  "command.about": "Pocode: Acerca de",
+  "command.copyBugReport": "Pocode: Copiar el informe de error",
+  "command.runFile": "Pocode: Ejecutar archivo",
+  "viewsWelcome.explorer.deviceFolder": "Para trabajar con una carpeta del almacenamiento del dispositivo, como una dentro de Documents o Download, ábrala desde el dispositivo para que también se muestren los archivos que otras aplicaciones guardaron en ella.\n[Abrir una carpeta del dispositivo](command:pocode.openFolderFromDevice)"
+}

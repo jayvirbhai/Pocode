@@ -501,7 +501,7 @@ reinstall moves `nativeLibraryDir` and dangles it.
 flowchart TD
   A["/data/data/com.pocode/"] --> B["files/"]
   B --> B1["home/ ($HOME)"]
-  B1 --> B1a[".vscodroid/ (VS Code data folder)"]
+  B1 --> B1a[".pocode/ (VS Code data folder)"]
   B1a --> B1a1["extensions/ (installed extensions)"]
   B1a --> B1a2["data/Machine/settings.json (remote USER settings: machine facts and server-only keys)"]
   B1a --> B1a3["data/logs/ (remoteagent.log, written by the server;<br/>server.log, the process output mirrored by ServerLog)"]
@@ -575,7 +575,7 @@ under the bare `Pocode`. Filter on a full tag, for example
 | WebView | `PocodeWebChromeClient.onConsoleMessage` mirrors every console message into Logcat under `Pocode.WebChromeClient`; Chrome DevTools additionally attaches on debug builds | ERROR and WARNING in every build, everything else DEBUG |
 
 `server.log` is written, `exthost.log` is not. `ProcessManager` holds a `ServerLog` over
-`Environment.getLogsDir` (`filesDir/home/.vscodroid/data/logs`) and appends every line
+`Environment.getLogsDir` (`filesDir/home/.pocode/data/logs`) and appends every line
 `startOutputReader` receives to it, in every build rather than only in a debug one: the
 Logcat copy above is `Logger.d` and therefore nowhere in a release build, which is why the
 same line is also kept on disk. The token is replaced on the way in, and the file is
@@ -594,7 +594,7 @@ colour probe's own WebView records nothing.
 
 | Config | Location | Format |
 |--------|----------|--------|
-| VS Code settings | ~/.vscodroid/data/Machine/settings.json (the server rewrites `--user-data-dir` to `<server-data-dir>/data`. The web client parses it as the REMOTE USER settings and merges it **above** the user's own, which live in the WebView's IndexedDB as `vscode-userdata:/User/settings.json`, so this file holds machine facts and server-only keys and never a preference; app preferences are contributed as defaults by the bundled welcome extension. Three readers: the web client with the remote-machine scopes, the server with no scope filter, which is why an APPLICATION-scoped key it owns, `extensions.verifySignature`, does take effect, and `ProcessManager` for the heap ceiling) | JSON |
+| VS Code settings | ~/.pocode/data/Machine/settings.json (the server rewrites `--user-data-dir` to `<server-data-dir>/data`. The web client parses it as the REMOTE USER settings and merges it **above** the user's own, which live in the WebView's IndexedDB as `vscode-userdata:/User/settings.json`, so this file holds machine facts and server-only keys and never a preference; app preferences are contributed as defaults by the bundled welcome extension. Three readers: the web client with the remote-machine scopes, the server with no scope filter, which is why an APPLICATION-scoped key it owns, `extensions.verifySignature`, does take effect, and `ProcessManager` for the heap ceiling) | JSON |
 | product.json | `vscode-reh/product.json`, rewritten by `server.js` on every start from its `productOverrides` | JSON |
 | Environment variables | Set by Kotlin ProcessBuilder | Shell |
 | App preferences | Android SharedPreferences | XML |

@@ -54,7 +54,7 @@ class ExtensionManifestCaseTest {
         every { context.filesDir } returns filesDir
         every { context.getSharedPreferences(any(), any()) } returns prefs
 
-        extensionsDir = File(filesDir, "home/.vscodroid/extensions").apply { mkdirs() }
+        extensionsDir = File(filesDir, "home/.pocode/extensions").apply { mkdirs() }
         manifestFile = File(extensionsDir, "extensions.json")
     }
 
@@ -111,15 +111,15 @@ class ExtensionManifestCaseTest {
 
     @Test
     fun `mixed-case kept entry is not duplicated by bundled relist`() {
-        val dir = "vscodroid.vscodroid-welcome-1.2.0"
-        writeExtensionPackage(dir, publisher = "vscodroid", name = "vscodroid-welcome", version = "1.2.0")
+        val dir = "pocode.pocode-welcome-1.2.0"
+        writeExtensionPackage(dir, publisher = "pocode", name = "pocode-welcome", version = "1.2.0")
         manifestFile.writeText(
-            """[{"identifier":{"id":"Pocode.vscodroid-welcome"},"relativeLocation":"$dir","metadata":{"isBuiltin":true}}]""",
+            """[{"identifier":{"id":"Pocode.pocode-welcome"},"relativeLocation":"$dir","metadata":{"isBuiltin":true}}]""",
         )
 
         reconcile(
             bundledDirs = arrayOf(dir),
-            bundledIds = listOf("vscodroid.vscodroid-welcome"),
+            bundledIds = listOf("pocode.pocode-welcome"),
             supersededDirs = emptyList(),
         )
 

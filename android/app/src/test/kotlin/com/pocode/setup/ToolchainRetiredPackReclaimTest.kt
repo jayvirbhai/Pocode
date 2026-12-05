@@ -80,7 +80,7 @@ class ToolchainRetiredPackReclaimTest {
         every { context.packageManager } returns packageManager
         every { context.packageName } returns "com.pocode"
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     @AfterEach
@@ -156,7 +156,7 @@ class ToolchainRetiredPackReclaimTest {
             File(filesDir, "usr/opt/$name").exists(),
             "a withdrawn toolchain was installed from its leftover delivery",
         )
-        val record = File(filesDir, "home/.vscodroid/toolchains.json")
+        val record = File(filesDir, "home/.pocode/toolchains.json")
         assertFalse(
             record.isFile && record.readText().contains("\"$name\""),
             "a withdrawn toolchain was recorded as installed",

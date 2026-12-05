@@ -209,7 +209,7 @@ function newPage(options = {}) {
         return false;
     };
 
-    window.__vscodroid = { authToken: token };
+    window.__pocode = { authToken: token };
     vm.runInContext(INTERCEPTOR, vm.createContext({
         window, document, navigator: { userAgent: '' },
         KeyboardEvent: make, InputEvent: make, ClipboardEvent: make, DataTransfer,
@@ -239,14 +239,14 @@ function newPage(options = {}) {
         // What the keyboard types into whichever EditContext the host has now.
         commit(text) { editor.editContext.fire('textupdate', { text }); },
         latch(mods = { ctrl: true }) {
-            const m = window.__vscodroid;
+            const m = window.__pocode;
             m.ctrl = !!mods.ctrl; m.alt = !!mods.alt; m.shift = !!mods.shift;
         },
         /** The soft keyboard types `text` into the focused element; true when the page would insert it. */
         type(text) {
             return dispatch(document.activeElement, { type: 'beforeinput', inputType: 'insertText', data: text, bubbles: true, cancelable: true });
         },
-        mods: () => ({ ctrl: window.__vscodroid.ctrl, alt: window.__vscodroid.alt, shift: window.__vscodroid.shift }),
+        mods: () => ({ ctrl: window.__pocode.ctrl, alt: window.__pocode.alt, shift: window.__pocode.shift }),
     };
 }
 

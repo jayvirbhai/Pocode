@@ -1236,7 +1236,7 @@ class SafStorageManager(context: Context) {
     }
 
     companion object {
-        private const val PREFS_NAME = "vscodroid_saf"
+        private const val PREFS_NAME = "pocode_saf"
         private const val KEY_RECENT_FOLDERS = "recent_folders"
         private const val MAX_RECENT = 10
 

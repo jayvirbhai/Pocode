@@ -29,7 +29,7 @@
     "anywhere, and the browser workbench builds its own from userRoamingDataHome",
     "without consulting the key at all. So no ~/.vscode-oss-shared exists on any",
     "install and there is nothing to migrate; what this buys is that an upstream",
-    "version which starts calling that getter writes ~/.vscodroid-shared instead."
+    "version which starts calling that getter writes ~/.pocode-shared instead."
   ],
   "remove": [
     "webviewContentExternalBaseUrlTemplate",
@@ -60,12 +60,12 @@
   "set": {
     "nameShort": "Pocode",
     "nameLong": "Pocode",
-    "applicationName": "vscodroid",
-    "dataFolderName": ".vscodroid",
-    "serverApplicationName": "vscodroid-server",
-    "serverDataFolderName": ".vscodroid-server",
-    "sharedDataFolderName": ".vscodroid-shared",
-    "urlProtocol": "vscodroid",
+    "applicationName": "pocode",
+    "dataFolderName": ".pocode",
+    "serverApplicationName": "pocode-server",
+    "serverDataFolderName": ".pocode-server",
+    "sharedDataFolderName": ".pocode-shared",
+    "urlProtocol": "pocode",
     "quality": "stable",
     "linkProtectionTrustedDomains": [
       "https://open-vsx.org",

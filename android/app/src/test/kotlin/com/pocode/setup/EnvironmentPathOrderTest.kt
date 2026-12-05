@@ -65,7 +65,7 @@ class EnvironmentPathOrderTest {
         }
         every { context.getExternalFilesDir(null) } returns File(filesDir, "external")
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     @AfterEach
@@ -86,7 +86,7 @@ class EnvironmentPathOrderTest {
             byteArrayOf(0x7F, 'E'.code.toByte(), 'L'.code.toByte(), 'F'.code.toByte()) +
                 ByteArray(64)
         )
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """[{"name":"ruby","installRoot":"usr/lib/ruby",""" +
                 """"binaries":["usr/bin/ruby"],"env":{"RUBYLIB":"${'$'}FILESDIR/usr/lib/ruby"},""" +
                 """"pathDirs":["usr/bin"]}]"""
@@ -142,7 +142,7 @@ class EnvironmentPathOrderTest {
             byteArrayOf(0x7F, 'E'.code.toByte(), 'L'.code.toByte(), 'F'.code.toByte()) +
                 ByteArray(64)
         )
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """[{"name":"java","installRoot":"usr/lib/jvm/java-21-openjdk",""" +
                 """"binaries":["$jdkBin/java"],""" +
                 """"env":{"JAVA_HOME":"${'$'}FILESDIR/usr/lib/jvm/java-21-openjdk"},""" +
@@ -165,10 +165,10 @@ class EnvironmentPathOrderTest {
     fun `the exported table variable names the file the manager writes`() {
         installRuby()
 
-        val named = Environment.buildProcessEnvironment(context, 1234)["VSCODROID_EXEC_TABLE"]
+        val named = Environment.buildProcessEnvironment(context, 1234)["POCODE_EXEC_TABLE"]
         assertEquals(
             Environment.getExecTablePath(context), named,
-            "VSCODROID_EXEC_TABLE does not name the accessor both sides read",
+            "POCODE_EXEC_TABLE does not name the accessor both sides read",
         )
 
         ToolchainManager(context).regenerateDerivedFiles()

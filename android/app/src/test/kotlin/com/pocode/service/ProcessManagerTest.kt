@@ -544,7 +544,7 @@ class ProcessManagerTest {
         File(tempDir, "proc/$pid").mkdirs()
         File(tempDir, "proc/$pid/cmdline")
             .writeText("/lib/libnode.so\u0000/data/server/vscode-reh/out/server-main.js\u0000")
-        File(tempDir, "proc/$pid/environ").writeText("VSCODROID_SERVER_RUN_ID=stop-fixture\u0000")
+        File(tempDir, "proc/$pid/environ").writeText("POCODE_SERVER_RUN_ID=stop-fixture\u0000")
         manager.procDirField = File(tempDir, "proc")
         manager.editorsDieOfTheirSigterm(File(tempDir, "proc"))
     }
@@ -721,7 +721,7 @@ class ProcessManagerTest {
             // The reader is anchored to the start of a line, so a fixture that put
             // the key beside the brace would be rejected for a reason that has
             // nothing to do with the wiring under test.
-            writeText("{\n    \"vscodroid.server.heapCeilingMb\": 4096,\n}\n")
+            writeText("{\n    \"pocode.server.heapCeilingMb\": 4096,\n}\n")
         }
         every { Environment.getMachineSettingsPath(any()) } returns settings.path
 
@@ -793,7 +793,7 @@ class ProcessManagerTest {
 
         val settings = File(tempDir, "Machine/settings.json").apply {
             parentFile!!.mkdirs()
-            writeText("{\n    \"vscodroid.server.heapCeilingMb\": 4096,\n}\n")
+            writeText("{\n    \"pocode.server.heapCeilingMb\": 4096,\n}\n")
         }
         every { Environment.getMachineSettingsPath(any()) } returns settings.path
 
@@ -858,7 +858,7 @@ class ProcessManagerTest {
 
         val settings = File(tempDir, "Machine/settings.json").apply {
             parentFile!!.mkdirs()
-            writeText("{\n    \"vscodroid.server.heapCeilingMb\": 4096,\n}\n")
+            writeText("{\n    \"pocode.server.heapCeilingMb\": 4096,\n}\n")
         }
         every { Environment.getMachineSettingsPath(any()) } returns settings.path
 
@@ -925,7 +925,7 @@ class ProcessManagerTest {
 
         val settings = File(tempDir, "Machine/settings.json").apply {
             parentFile!!.mkdirs()
-            writeText("{\n    \"vscodroid.server.heapCeilingMb\": 1024,\n}\n")
+            writeText("{\n    \"pocode.server.heapCeilingMb\": 1024,\n}\n")
         }
         every { Environment.getMachineSettingsPath(any()) } returns settings.path
 
@@ -1058,7 +1058,7 @@ class ProcessManagerTest {
 
         val settings = File(tempDir, "Machine/settings.json").apply {
             parentFile!!.mkdirs()
-            writeText("{\n    \"vscodroid.server.heapCeilingMb\": 384,\n}\n")
+            writeText("{\n    \"pocode.server.heapCeilingMb\": 384,\n}\n")
         }
         every { Environment.getMachineSettingsPath(any()) } returns settings.path
 
@@ -1117,7 +1117,7 @@ class ProcessManagerTest {
 
         val settings = File(tempDir, "Machine/settings.json").apply {
             parentFile!!.mkdirs()
-            writeText("{\n    \"vscodroid.server.heapCeilingMb\": 640,\n}\n")
+            writeText("{\n    \"pocode.server.heapCeilingMb\": 640,\n}\n")
         }
         every { Environment.getMachineSettingsPath(any()) } returns settings.path
         assertEquals(
@@ -1164,7 +1164,7 @@ class ProcessManagerTest {
 
         val settings = File(tempDir, "Machine/settings.json").apply {
             parentFile!!.mkdirs()
-            writeText("{\n    \"vscodroid.server.heapCeilingMb\": 4096,\n}\n")
+            writeText("{\n    \"pocode.server.heapCeilingMb\": 4096,\n}\n")
         }
         every { Environment.getMachineSettingsPath(any()) } returns settings.path
 
@@ -2869,7 +2869,7 @@ class AdoptionTest {
         // zero from a clean one.
         File(tempDir, "proc/$pid/cmdline")
             .writeText("/lib/libnode.so\u0000/data/server/vscode-reh/out/$entry\u0000")
-        File(tempDir, "proc/$pid/environ").writeText("VSCODROID_SERVER_RUN_ID=$runId\u0000")
+        File(tempDir, "proc/$pid/environ").writeText("POCODE_SERVER_RUN_ID=$runId\u0000")
         manager.procDirField = File(tempDir, "proc")
         manager.editorsDieOfTheirSigterm(File(tempDir, "proc"))
         stub?.proofKey = runId
@@ -3050,7 +3050,7 @@ class AdoptionTest {
         )
         val asked = holder.lastRequestLine()
         assertTrue(
-            Regex("GET /vscodroid-server-proof/[a-f0-9]{32} HTTP/1\\.0").matches(asked.orEmpty()),
+            Regex("GET /pocode-server-proof/[a-f0-9]{32} HTTP/1\\.0").matches(asked.orEmpty()),
             "adoption must send only a fresh challenge to the listener: $asked",
         )
         assertFalse(asked.orEmpty().contains("run-4242"), "the challenge disclosed the private run identity")
@@ -3543,7 +3543,7 @@ class AdoptionTest {
         val holder = StubServer(null).also { stub = it }
         remember(holder.port)
         recordEditorServer(pid = 7311, port = holder.port)
-        if (!sameRun) File(tempDir, "proc/7311/environ").writeText("VSCODROID_SERVER_RUN_ID=another-run\u0000")
+        if (!sameRun) File(tempDir, "proc/7311/environ").writeText("POCODE_SERVER_RUN_ID=another-run\u0000")
         val killed = mutableListOf<Int>()
         manager.killRecordedProcess = { killed += it }
         val gateway = EditorGateway()
@@ -4093,7 +4093,7 @@ class AdoptionTest {
         val holder = serving(200)
         recordEditorServer(pid = 4242, port = holder.port)
         assertTrue(manager.startServer())
-        File(tempDir, "proc/4242/environ").writeText("VSCODROID_SERVER_RUN_ID=replacement\u0000")
+        File(tempDir, "proc/4242/environ").writeText("POCODE_SERVER_RUN_ID=replacement\u0000")
 
         stopAndAwaitWatchdog()
 
@@ -4410,7 +4410,7 @@ class AdoptionTest {
         recordEditorServer(pid = 4242, port = foreign.port)
         val currentOwner = UUID.randomUUID().toString()
         foreign.proofKey = currentOwner
-        File(tempDir, "proc/4242/environ").writeText("VSCODROID_SERVER_RUN_ID=$currentOwner\u0000")
+        File(tempDir, "proc/4242/environ").writeText("POCODE_SERVER_RUN_ID=$currentOwner\u0000")
         val killed = AtomicBoolean(false)
         manager.killRecordedProcess = { killed.set(true) }
         assertTrue(manager.startServer())
@@ -4505,7 +4505,7 @@ private class StubServer(initialStatus: Int?, initialBody: String = "") {
                             if (line.isNullOrEmpty()) break
                         }
                         beforeAnswer?.invoke()
-                        val challenge = requestLine.get()?.substringAfter("/vscodroid-server-proof/", "")
+                        val challenge = requestLine.get()?.substringAfter("/pocode-server-proof/", "")
                             ?.substringBefore(' ')
                         val proof = if (proofKey != null && !challenge.isNullOrEmpty()) {
                             if (replayProof && previousProof != null) previousProof else {
@@ -4780,7 +4780,7 @@ class HeapOverrideReaderTest {
         val doc = """
             {
                 "terminal.integrated.defaultProfile.linux": "bash",
-                "vscodroid.server.heapCeilingMb": 1024,
+                "pocode.server.heapCeilingMb": 1024,
                 "extensions.verifySignature": false,
             }
         """.trimIndent()
@@ -4796,7 +4796,7 @@ class HeapOverrideReaderTest {
         // failure message rather than a plausible number.
         val doc = """
             {
-                // "vscodroid.server.heapCeilingMb": 8192,
+                // "pocode.server.heapCeilingMb": 8192,
                 "extensions.verifySignature": false,
             }
         """.trimIndent()
@@ -4814,7 +4814,7 @@ class HeapOverrideReaderTest {
         val doc = """
             {
                 /*
-                "vscodroid.server.heapCeilingMb": 8192,
+                "pocode.server.heapCeilingMb": 8192,
                 */
                 "extensions.verifySignature": false,
             }
@@ -4831,7 +4831,7 @@ class HeapOverrideReaderTest {
         val doc = """
             {
                 /* the derived value was too small for this workspace */
-                "vscodroid.server.heapCeilingMb": 1024,
+                "pocode.server.heapCeilingMb": 1024,
                 /* "extensions.verifySignature": false, */
             }
         """.trimIndent()
@@ -4861,7 +4861,7 @@ class HeapOverrideReaderTest {
                         }
                     ]
                 },
-                "vscodroid.server.heapCeilingMb": 1024,
+                "pocode.server.heapCeilingMb": 1024,
                 "files.exclude": { "**/node_modules": true },
             }
         """.trimIndent()
@@ -4880,7 +4880,7 @@ class HeapOverrideReaderTest {
             {
                 // careful with "this
                 /*
-                "vscodroid.server.heapCeilingMb": 8192,
+                "pocode.server.heapCeilingMb": 8192,
                 */
                 "extensions.verifySignature": false,
             }
@@ -4901,7 +4901,7 @@ class HeapOverrideReaderTest {
         val doc = """
             {
                 /* ignore "**/build" for now */
-                "vscodroid.server.heapCeilingMb": 1536,
+                "pocode.server.heapCeilingMb": 1536,
             }
         """.trimIndent()
         assertEquals(1536, heapOverrideFromSettings(doc))
@@ -4914,7 +4914,7 @@ class HeapOverrideReaderTest {
         // line-start anchor is not what rejects it and the quoting is.
         val doc = """
             {
-                "note": "set \"vscodroid.server.heapCeilingMb\": 4096 to tune it",
+                "note": "set \"pocode.server.heapCeilingMb\": 4096 to tune it",
             }
         """.trimIndent()
         assertNull(heapOverrideFromSettings(doc))
@@ -4932,7 +4932,7 @@ class HeapOverrideReaderTest {
         // a commented-out example is not. If this ever has to change, it must
         // change without letting `a commented-out key is not honoured` go green on
         // a comment.
-        assertNull(heapOverrideFromSettings("""{"vscodroid.server.heapCeilingMb": 1024}"""))
+        assertNull(heapOverrideFromSettings("""{"pocode.server.heapCeilingMb": 1024}"""))
     }
 
     @Test
@@ -4949,9 +4949,9 @@ class HeapOverrideReaderTest {
         //
         // Each on its own line, so a failure here means the type check failed and
         // not that the anchor did the work.
-        assertNull(heapOverrideFromSettings("{\n    \"vscodroid.server.heapCeilingMb\": \"1024\",\n}"))
-        assertNull(heapOverrideFromSettings("{\n    \"vscodroid.server.heapCeilingMb\": true,\n}"))
-        assertNull(heapOverrideFromSettings("{\n    \"vscodroid.server.heapCeilingMb\": null,\n}"))
+        assertNull(heapOverrideFromSettings("{\n    \"pocode.server.heapCeilingMb\": \"1024\",\n}"))
+        assertNull(heapOverrideFromSettings("{\n    \"pocode.server.heapCeilingMb\": true,\n}"))
+        assertNull(heapOverrideFromSettings("{\n    \"pocode.server.heapCeilingMb\": null,\n}"))
     }
 
     @Test
@@ -4961,7 +4961,7 @@ class HeapOverrideReaderTest {
         // which the floor then raises to 256. Both are safe: the clamp is what
         // stands between any misreading here and the device, which is the reason
         // the reader is allowed to be this simple.
-        assertEquals(1024, heapOverrideFromSettings("{\n    \"vscodroid.server.heapCeilingMb\": 1024.9,\n}"))
+        assertEquals(1024, heapOverrideFromSettings("{\n    \"pocode.server.heapCeilingMb\": 1024.9,\n}"))
         assertEquals(
             HEAP_CEILING_MIN_MB,
             heapCeilingMb(3700, isLowRam = false, requestedMb = 10),
@@ -5324,7 +5324,7 @@ class HomePortTest {
         )
         File(tempDir, "proc/4242").mkdirs()
         File(tempDir, "proc/4242/cmdline").writeText("/lib/libnode.so\u0000/data/server/vscode-reh/out/server-main.js\u0000")
-        File(tempDir, "proc/4242/environ").writeText("VSCODROID_SERVER_RUN_ID=$runId\u0000")
+        File(tempDir, "proc/4242/environ").writeText("POCODE_SERVER_RUN_ID=$runId\u0000")
         val gateway = spyk(EditorGateway()).also { gateways += it }
         val manager = manager(gateway)
         manager.procDirField = File(tempDir, "proc")

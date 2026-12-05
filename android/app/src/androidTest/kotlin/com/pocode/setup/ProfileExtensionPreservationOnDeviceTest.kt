@@ -46,9 +46,9 @@ class ProfileExtensionPreservationOnDeviceTest {
     /** A file of the fixture's own that a stale copy would not match. */
     private lateinit var codeFile: String
     private val oldVersion = "0.0.0"
-    private val extensionsDir get() = File(sandbox, "home/.vscodroid/extensions")
+    private val extensionsDir get() = File(sandbox, "home/.pocode/extensions")
     private val defaultManifest get() = File(extensionsDir, "extensions.json")
-    private val profileManifest get() = File(sandbox, "home/.vscodroid/data/User/profiles/saved/extensions.json")
+    private val profileManifest get() = File(sandbox, "home/.pocode/data/User/profiles/saved/extensions.json")
 
     @Before
     fun setUp() {
@@ -57,7 +57,7 @@ class ProfileExtensionPreservationOnDeviceTest {
         assertTrue("could not clear the previous sandbox", sandbox.deleteRecursively())
         assertTrue("could not create the sandbox", sandbox.mkdirs())
         context = isolatedContext()
-        assertTrue(context.getSharedPreferences("vscodroid_setup", Context.MODE_PRIVATE).edit().clear().commit())
+        assertTrue(context.getSharedPreferences("pocode_setup", Context.MODE_PRIVATE).edit().clear().commit())
         assertEquals(sandbox, context.applicationContext.filesDir)
     }
 
@@ -65,7 +65,7 @@ class ProfileExtensionPreservationOnDeviceTest {
      * One of OUR extensions, which an update replaces everywhere: the process monitor,
      * always unpacked and small.
      */
-    private fun useOwnExtension() = useFixture("vscodroid.vscodroid-process-monitor-", "extension.js")
+    private fun useOwnExtension() = useFixture("pocode.pocode-process-monitor-", "extension.js")
 
     /**
      * One the user could have installed, which the build fetches and an update leaves
@@ -97,7 +97,7 @@ class ProfileExtensionPreservationOnDeviceTest {
     @After
     fun tearDown() {
         assertTrue("could not remove the test sandbox", sandbox.deleteRecursively())
-        assertTrue(appContext.getSharedPreferences("${preferencePrefix}vscodroid_setup", Context.MODE_PRIVATE)
+        assertTrue(appContext.getSharedPreferences("${preferencePrefix}pocode_setup", Context.MODE_PRIVATE)
             .edit().clear().commit())
     }
 

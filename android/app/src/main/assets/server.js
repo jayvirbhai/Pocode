@@ -24,7 +24,7 @@ const SERVER_DIR = path.dirname(__filename);
 const REH_DIR = path.join(SERVER_DIR, 'vscode-reh');
 const SOCKET_PATH = args['socket-path'];
 if (SOCKET_PATH) {
-    const owner = process.env.VSCODROID_SERVER_RUN_ID || '';
+    const owner = process.env.POCODE_SERVER_RUN_ID || '';
     const name = crypto.createHash('sha256').update(owner).digest('hex').slice(0, 32);
     if (!process.env.TERMUX_APP__DATA_DIR) throw new Error('The private app data root is unavailable');
     const appRoot = fs.realpathSync(process.env.TERMUX_APP__DATA_DIR);
@@ -40,7 +40,7 @@ if (SOCKET_PATH) {
 
 // The tail of the intent address the same page navigates to, with or without the
 // package a previous start pinned into it, for the same idempotence.
-const CALLBACK_INTENT = /#Intent;scheme=vscodroid;(?:package=[A-Za-z0-9._]+;)?end/;
+const CALLBACK_INTENT = /#Intent;scheme=pocode;(?:package=[A-Za-z0-9._]+;)?end/;
 
 // Which external addresses open without the "Do you want Pocode to open the
 // external website?" confirmation.
@@ -62,7 +62,7 @@ const TRUSTED_LINK_DOMAINS = ['https://open-vsx.org', 'https://github.com', 'htt
 
 // What says the workbench page has already been given the list above, so a second
 // start does not stack a second copy of the same script into it.
-const TRUSTED_DOMAINS_MARKER = 'vscodroid-trusted-domains';
+const TRUSTED_DOMAINS_MARKER = 'pocode-trusted-domains';
 
 // The extensions the editor offers to install, and the reason this list exists at
 // all rather than leaving people to search.
@@ -93,18 +93,18 @@ const EXTENSION_RECOMMENDATIONS = {
 
 // What says the page already carries the recommendations. Separate from the marker
 // above so either script can be added to a page that already has the other.
-const RECOMMENDATIONS_MARKER = 'vscodroid-extension-recommendations';
+const RECOMMENDATIONS_MARKER = 'pocode-extension-recommendations';
 
 // What says the page already starts on the last theme; see the block that adds it.
-const INITIAL_THEME_MARKER = 'vscodroid-initial-theme';
+const INITIAL_THEME_MARKER = 'pocode-initial-theme';
 
 // What says the page already carries the first-layout defaults; see the block that
 // adds them.
-const CONFIGURATION_DEFAULTS_MARKER = 'vscodroid-configuration-defaults';
+const CONFIGURATION_DEFAULTS_MARKER = 'pocode-configuration-defaults';
 
 // The object the app gives the page to post the colour it paints itself with,
 // PAGE_COLOR_OBJECT in PocodeWebView.kt; see the block that adds the script.
-const PAGE_COLOR_OBJECT = 'vscodroidPageColor';
+const PAGE_COLOR_OBJECT = 'pocodePageColor';
 
 // The theme type for each base theme, as the workbench names it in its splash
 // and in a class of its own element.
@@ -276,8 +276,8 @@ const CHILD_KILL_AFTER_SIGTERM_MS = 700;
 const productOverrides = {
     nameShort: 'Pocode',
     nameLong: 'Pocode',
-    applicationName: 'vscodroid',
-    dataFolderName: '.vscodroid',
+    applicationName: 'pocode',
+    dataFolderName: '.pocode',
     quality: 'stable',
     extensionsGallery: {
         serviceUrl: 'https://open-vsx.org/vscode/gallery',
@@ -415,13 +415,13 @@ if (!fs.existsSync(rehEntryPoint)) {
 
     // Pin the sign-in callback intent to this app's package.
     //
-    // The `vscodroid://callback` scheme is one any installed app can declare, and
+    // The `pocode://callback` scheme is one any installed app can declare, and
     // `callback.html` runs in the browser, so an unpinned intent resolves to every
     // app declaring it and the browser shows a chooser: picking the wrong entry
     // hands that app the provider's result. A debug and a release build installed
     // side by side declare it twice with nothing malicious involved.
     //
-    // VSCODROID_PACKAGE comes from Environment.kt, so a debug build pins its own
+    // POCODE_PACKAGE comes from Environment.kt, so a debug build pins its own
     // `.debug` id. A missing or malformed value leaves the intent unpinned, which
     // is how it always was.
     //
@@ -445,16 +445,16 @@ if (!fs.existsSync(rehEntryPoint)) {
     try { fs.unlinkSync(path.join(SERVER_DIR, 'auth-callback.nonce')); } catch { /* already gone */ }
     try {
         const html = fs.readFileSync(callbackHtmlPath, 'utf8');
-        const pkg = process.env.VSCODROID_PACKAGE || '';
+        const pkg = process.env.POCODE_PACKAGE || '';
         if (!/^[A-Za-z]\w*(\.[A-Za-z]\w*)+$/.test(pkg)) {
-            throw new Error('VSCODROID_PACKAGE is missing or malformed');
+            throw new Error('POCODE_PACKAGE is missing or malformed');
         }
         if (!CALLBACK_INTENT.test(html)) {
             throw new Error('the callback page does not build the intent this pins');
         }
         writeThroughRename(
             callbackHtmlPath,
-            html.replace(CALLBACK_INTENT, `#Intent;scheme=vscodroid;package=${pkg};end`)
+            html.replace(CALLBACK_INTENT, `#Intent;scheme=pocode;package=${pkg};end`)
         );
         log('info', 'Sign-in callback intent pinned to ' + pkg);
     } catch (e) {
@@ -753,7 +753,7 @@ if (!fs.existsSync(rehEntryPoint)) {
                 '\t\t\t\t\t\t\t}',
                 '\t\t\t\t\t\t} catch (e) { named = undefined; }',
                 '\t\t\t\t\t}',
-                "\t\t\t\t\tvar seen = JSON.parse(localStorage.getItem('vscodroid-folder-themes')) || {};",
+                "\t\t\t\t\tvar seen = JSON.parse(localStorage.getItem('pocode-folder-themes')) || {};",
                 '\t\t\t\t\tvar keys = Object.keys(seen), mine = seen[where];',
                 "\t\t\t\t\tvar shared = JSON.parse(localStorage.getItem('monaco-parts-splash'));",
                 '\t\t\t\t\tvar user = seen[keys.filter(function (k) { return !seen[k].own; }).pop()] || (keys.length ? undefined : shared);',
@@ -766,8 +766,8 @@ if (!fs.existsSync(rehEntryPoint)) {
                 `\t\t\t\t\tvar ids = ${JSON.stringify(SPLASH_COLOR_IDS)};`,
                 '\t\t\t\t\tvar hex = /^#[0-9a-f]{6}([0-9a-f]{2})?$/i;',
                 "\t\t\t\t\tvar mode = function () { return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; };",
-                "\t\t\t\t\tvar scheme = mode(), last = localStorage.getItem('vscodroid-device-scheme');",
-                "\t\t\t\t\tlocalStorage.setItem('vscodroid-device-scheme', scheme);",
+                "\t\t\t\t\tvar scheme = mode(), last = localStorage.getItem('pocode-device-scheme');",
+                "\t\t\t\t\tlocalStorage.setItem('pocode-device-scheme', scheme);",
                 "\t\t\t\t\tvar blank = type === 'light' || type === 'hcLight' ? '#ffffff' : '#1e1e1e';",
                 `\t\t\t\t\tvar sink = window.${PAGE_COLOR_OBJECT}, told;`,
                 '\t\t\t\t\tvar paint = function (color) {',
@@ -812,7 +812,7 @@ if (!fs.existsSync(rehEntryPoint)) {
                 '\t\t\t\t\t\tseen[where] = shown;',
                 '\t\t\t\t\t\tvar kept = Object.keys(seen);',
                 '\t\t\t\t\t\tif (kept.length > 20) { delete seen[kept[0]]; }',
-                "\t\t\t\t\t\ttry { localStorage.setItem('vscodroid-folder-themes', JSON.stringify(seen)); } catch (e) { /* full: only the record is lost */ }",
+                "\t\t\t\t\t\ttry { localStorage.setItem('pocode-folder-themes', JSON.stringify(seen)); } catch (e) { /* full: only the record is lost */ }",
                 '\t\t\t\t\t}).observe(document.head, { childList: true, subtree: true, characterData: true });',
             ];
         });
@@ -835,7 +835,7 @@ if (!fs.existsSync(rehEntryPoint)) {
     // if it is absent, writes it back with mode 0600, and then requires it on
     // editor routes except /version, /delay-shutdown and /callback. The callback
     // is reached by the system browser at the end of an OAuth redirect and carries
-    // neither cookie nor token. The bounded /vscodroid-server-proof/<nonce> route
+    // neither cookie nor token. The bounded /pocode-server-proof/<nonce> route
     // also precedes that check and returns only a per-run keyed challenge response.
     // Passing --connection-token-file here instead would be
     // worse in a specific way: the forwarding list below is a whitelist, so an
@@ -943,7 +943,7 @@ if (!fs.existsSync(rehEntryPoint)) {
     // server, where the contract is that it costs musl clients their DNS and
     // nothing else. Loading it here proves it parses and does nothing further --
     // the self-start block at the bottom of that file gates on
-    // VSCODROID_DNS_PROXY, which is set on the child's environment below and
+    // POCODE_DNS_PROXY, which is set on the child's environment below and
     // never on this process's.
     //
     // One token, not `--require` followed by the path. process-monitor.js names
@@ -958,7 +958,7 @@ if (!fs.existsSync(rehEntryPoint)) {
     try {
         require(dnsProxyPath);
         execArgv.push(`--require=${dnsProxyPath}`);
-        childEnv.VSCODROID_DNS_PROXY = '1';
+        childEnv.POCODE_DNS_PROXY = '1';
     } catch (e) {
         log('warn', `dns-proxy not usable at ${dnsProxyPath} (${e.message}); ` +
             'musl clients will not resolve names');
@@ -967,22 +967,22 @@ if (!fs.existsSync(rehEntryPoint)) {
     // The process monitor is preloaded into the editor server for the same
     // reason as dns-proxy.js: this bootstrap is SIGKILLed routinely while the
     // forked editor server survives and is adopted on the next launch. Running
-    // the monitor in the bootstrap left TMPDIR/vscodroid-processes.json stale
+    // the monitor in the bootstrap left TMPDIR/pocode-processes.json stale
     // for the rest of an adopted session. Loading it here first proves it
     // parses without starting a scan (its self-start block gates on
-    // VSCODROID_PROCESS_MONITOR, set only on childEnv), and passing one
+    // POCODE_PROCESS_MONITOR, set only on childEnv), and passing one
     // `--require=<path>` token keeps process-monitor.js naming the row
     // server-main.js.
     // Clear any inherited flag from this process's own environment before
     // requiring process-monitor.js so the parse check never triggers its
     // self-start branch inside the bootstrap and creates a second writer.
-    delete process.env.VSCODROID_PROCESS_MONITOR;
-    delete childEnv.VSCODROID_PROCESS_MONITOR;
+    delete process.env.POCODE_PROCESS_MONITOR;
+    delete childEnv.POCODE_PROCESS_MONITOR;
     const monitorPath = path.join(SERVER_DIR, 'process-monitor.js');
     try {
         require(monitorPath);
         execArgv.push(`--require=${monitorPath}`);
-        childEnv.VSCODROID_PROCESS_MONITOR = '1';
+        childEnv.POCODE_PROCESS_MONITOR = '1';
     } catch (e) {
         log('warn', `process-monitor not usable at ${monitorPath} (${e.message}); ` +
             'process monitoring will be unavailable');
@@ -1059,7 +1059,7 @@ if (!fs.existsSync(rehEntryPoint)) {
     // earlier run on a different port must not vouch for this one.
     const pidFile = path.join(SERVER_DIR, 'editor-server.pid');
     const pidNote = JSON.stringify({
-        pid: server.pid, port: PORT, runId: process.env.VSCODROID_SERVER_RUN_ID,
+        pid: server.pid, port: PORT, runId: process.env.POCODE_SERVER_RUN_ID,
         ...(SOCKET_PATH ? { socketPath: SOCKET_PATH } : {}),
     });
 

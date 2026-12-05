@@ -114,7 +114,7 @@ class ExecTrampolineOnDeviceTest {
             "make --version",
             mapOf(
                 "PATH" to tcBin.absolutePath,
-                "VSCODROID_EXEC_TABLE" to table.absolutePath,
+                "POCODE_EXEC_TABLE" to table.absolutePath,
             ),
         )
 
@@ -142,15 +142,15 @@ class ExecTrampolineOnDeviceTest {
     @Test
     fun a_variable_in_the_table_reaches_the_program_the_trampoline_starts() {
         val probe = File(probeRoot, "probe.mk").apply {
-            writeText("\$(info probe=\$(VSCODROID_PROBE))\nall: ;\n")
+            writeText("\$(info probe=\$(POCODE_PROBE))\nall: ;\n")
         }
-        table.writeText("\tVSCODROID_PROBE\tset-by-table\nmake\t${payload.absolutePath}\n")
+        table.writeText("\tPOCODE_PROBE\tset-by-table\nmake\t${payload.absolutePath}\n")
 
         val result = runByName(
             "make -f ${probe.absolutePath}",
             mapOf(
                 "PATH" to tcBin.absolutePath,
-                "VSCODROID_EXEC_TABLE" to table.absolutePath,
+                "POCODE_EXEC_TABLE" to table.absolutePath,
             ),
         )
 
@@ -170,16 +170,16 @@ class ExecTrampolineOnDeviceTest {
     @Test
     fun a_variable_the_caller_already_has_is_not_overwritten() {
         val probe = File(probeRoot, "probe.mk").apply {
-            writeText("\$(info probe=\$(VSCODROID_PROBE))\nall: ;\n")
+            writeText("\$(info probe=\$(POCODE_PROBE))\nall: ;\n")
         }
-        table.writeText("\tVSCODROID_PROBE\tset-by-table\nmake\t${payload.absolutePath}\n")
+        table.writeText("\tPOCODE_PROBE\tset-by-table\nmake\t${payload.absolutePath}\n")
 
         val result = runByName(
             "make -f ${probe.absolutePath}",
             mapOf(
                 "PATH" to tcBin.absolutePath,
-                "VSCODROID_EXEC_TABLE" to table.absolutePath,
-                "VSCODROID_PROBE" to "from-the-caller",
+                "POCODE_EXEC_TABLE" to table.absolutePath,
+                "POCODE_PROBE" to "from-the-caller",
             ),
         )
 
@@ -203,7 +203,7 @@ class ExecTrampolineOnDeviceTest {
             "nosuch",
             mapOf(
                 "PATH" to tcBin.absolutePath,
-                "VSCODROID_EXEC_TABLE" to table.absolutePath,
+                "POCODE_EXEC_TABLE" to table.absolutePath,
             ),
         )
 

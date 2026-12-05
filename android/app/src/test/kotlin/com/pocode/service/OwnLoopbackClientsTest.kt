@@ -77,7 +77,7 @@ class OwnLoopbackClientsTest {
     fun `only sockets are looked at, each through a duplicate that is closed, and the clients of the listener come back`() {
         descriptor(0, "/dev/null")
         descriptor(3, "pipe:[77]")
-        descriptor(9, "/data/data/com.pocode/files/home/.vscodroid/toolchains.json")
+        descriptor(9, "/data/data/com.pocode/files/home/.pocode/toolchains.json")
         File(fds, "not-a-number").createNewFile()
         socket(4, address(40000), listener)
         // The end this process accepted for that client: its local address is the listener's own.

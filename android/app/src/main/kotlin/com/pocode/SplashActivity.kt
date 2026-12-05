@@ -791,12 +791,12 @@ class SplashActivity : AppCompatActivity() {
 
     private fun shouldShowPicker(): Boolean {
         if (downloadQueueRunning) return false
-        val prefs = getSharedPreferences("vscodroid", MODE_PRIVATE)
+        val prefs = getSharedPreferences("pocode", MODE_PRIVATE)
         return !prefs.getBoolean("toolchain_picker_shown", false)
     }
 
     private fun markPickerShown() {
-        getSharedPreferences("vscodroid", MODE_PRIVATE).edit() {
+        getSharedPreferences("pocode", MODE_PRIVATE).edit() {
             putBoolean("toolchain_picker_shown", true)
         }
     }

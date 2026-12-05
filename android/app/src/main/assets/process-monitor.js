@@ -228,7 +228,7 @@ const lsCpuTracker = new Map();
 // tree and selects nothing is a false lead for whoever reads this next.
 function start(options) {
     const tmpDir = process.env.TMPDIR || '/tmp';
-    outputPath = path.join(tmpDir, 'vscodroid-processes.json');
+    outputPath = path.join(tmpDir, 'pocode-processes.json');
     myUid = process.getuid();
     procRoot = (options && options.procRoot) || '/proc';
 
@@ -663,8 +663,8 @@ module.exports = { start, stop, REH_ROOT, SCAN_INTERVAL_MS };
 // before server-main.js loads, because fork() inherits process.execArgv by
 // default and the server forwards it to worker_threads too; leaving either in
 // place would start duplicate writers in forked helpers or worker threads.
-if (process.env.VSCODROID_PROCESS_MONITOR === '1') {
-    delete process.env.VSCODROID_PROCESS_MONITOR;
+if (process.env.POCODE_PROCESS_MONITOR === '1') {
+    delete process.env.POCODE_PROCESS_MONITOR;
     const isMonitorPath = (arg) => {
         const value = String(arg || '');
         return (

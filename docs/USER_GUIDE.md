@@ -34,8 +34,8 @@ A practical guide to using Pocode, the full VS Code IDE running natively on your
 | Item | Path |
 |------|------|
 | Projects folder | `~/projects/` |
-| Extensions and editor data | `~/.vscodroid/` |
-| Settings on the **Remote** tab of Settings | `~/.vscodroid/data/Machine/settings.json` |
+| Extensions and editor data | `~/.pocode/` |
+| Settings on the **Remote** tab of Settings | `~/.pocode/data/Machine/settings.json` |
 | Settings and keybindings on the **User** tab | Inside the WebView's storage, not a file |
 | SSH keys | `~/.ssh/` |
 
@@ -217,7 +217,7 @@ Open the Command Palette (**Ctrl+Shift+P**) and run `Preferences: Open Settings 
 Settings you change on the **User** tab, the one Settings opens on, are kept by
 the editor inside the WebView's storage, not in a file. The tab labelled **Remote
 [127.0.0.1:13337]** (the port can differ on your device) edits
-`~/.vscodroid/data/Machine/settings.json`, the file Pocode writes its own
+`~/.pocode/data/Machine/settings.json`, the file Pocode writes its own
 settings into. Key defaults:
 
 - Word wrap is on, in the editor and in the diff editor.
@@ -229,7 +229,7 @@ To edit settings as JSON, use the Command Palette: `Preferences: Open User Setti
 
 ### Text Size
 
-**Pocode: UI Scale**, in the Command Palette, sets the size of the whole interface: the side bar, tabs, menus, status bar, panels and editor together. It offers 100%, 110%, 125% and 150%, but only the sizes that keep the page at least 320 CSS pixels wide, so most phones go up to 110% or 125% and tablets to 150%. The room is checked against the screen when you choose a size and when the page loads, not when the window is resized, so entering split-screen at a large size can leave the page narrower than that until you choose a smaller one. The side bar closing by itself on a small screen goes by the screen's size and does not follow this size; set `vscodroid.layout.autoHideSideBar` to `on` to have it close at any size. The size is kept when the window reloads and when the app restarts. A size that does not take effect on your device is put back to 100%, and the command says so when you pick it.
+**Pocode: UI Scale**, in the Command Palette, sets the size of the whole interface: the side bar, tabs, menus, status bar, panels and editor together. It offers 100%, 110%, 125% and 150%, but only the sizes that keep the page at least 320 CSS pixels wide, so most phones go up to 110% or 125% and tablets to 150%. The room is checked against the screen when you choose a size and when the page loads, not when the window is resized, so entering split-screen at a large size can leave the page narrower than that until you choose a smaller one. The side bar closing by itself on a small screen goes by the screen's size and does not follow this size; set `pocode.layout.autoHideSideBar` to `on` to have it close at any size. The size is kept when the window reloads and when the app restarts. A size that does not take effect on your device is put back to 100%, and the command says so when you pick it.
 
 To change the text in one place only, use the `editor.fontSize` and `terminal.integrated.fontSize` settings, which are remembered. **Increase Editor Font Size** in the Command Palette also works, but it is not bound to a key and it resets when the window reloads.
 
@@ -1911,7 +1911,7 @@ python3 -m pip cache purge
 
 # Check disk usage
 du -sh ~/projects/*
-du -sh ~/.vscodroid/extensions/*
+du -sh ~/.pocode/extensions/*
 ```
 
 To remove an installed toolchain, run **Pocode: Manage Toolchains** from the

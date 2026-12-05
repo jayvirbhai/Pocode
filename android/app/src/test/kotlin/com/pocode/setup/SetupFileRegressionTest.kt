@@ -261,22 +261,22 @@ class SetupFileRegressionTest {
 
     @Test
     fun `a gallery install in both profiles survives the first retirement pass and later startup`() {
-        val shipped = "vscodroid.vscodroid-welcome-1.0.0"
+        val shipped = "pocode.pocode-welcome-1.0.0"
         val assets = mockk<AssetManager>()
         every { assets.list(any()) } returns emptyArray()
         every { assets.list("extensions") } returns arrayOf(shipped)
         every { assets.list("extensions/$shipped") } returns arrayOf("package.json")
         every { assets.open("extensions/$shipped/package.json") } answers {
-            ByteArrayInputStream("""{"publisher":"vscodroid","name":"vscodroid-welcome","version":"1.0.0"}""".toByteArray())
+            ByteArrayInputStream("""{"publisher":"pocode","name":"pocode-welcome","version":"1.0.0"}""".toByteArray())
         }
-        val extensions = File(files, "home/.vscodroid/extensions").apply { mkdirs() }
+        val extensions = File(files, "home/.pocode/extensions").apply { mkdirs() }
         val gallery = File(extensions, "eamodio.gitlens-2026.8.1-universal")
         val oldBundle = File(extensions, "eamodio.gitlens-2026.2.1114").apply { mkdirs() }
         File(oldBundle, "package.json").writeText("""{"publisher":"eamodio","name":"gitlens","version":"2026.2.1114"}""")
         val default = File(extensions, "extensions.json")
-        val named = File(files, "home/.vscodroid/data/User/profiles/named/extensions.json")
+        val named = File(files, "home/.pocode/data/User/profiles/named/extensions.json")
         named.parentFile.mkdirs()
-        val state = File(files, "home/.vscodroid/data/User/globalStorage/eamodio.gitlens/state.json")
+        val state = File(files, "home/.pocode/data/User/globalStorage/eamodio.gitlens/state.json")
         state.parentFile.mkdirs()
         state.writeText("user preferences")
 

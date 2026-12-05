@@ -156,24 +156,24 @@ jobs:
           }
           trap cleanup_keystore EXIT
 
-          if [ ! -f android/signing.properties ] && [ -z "${VSCODROID_KEYSTORE_FILE:-}" ]; then
+          if [ ! -f android/signing.properties ] && [ -z "${POCODE_KEYSTORE_FILE:-}" ]; then
             SMOKE_KEYSTORE="${RUNNER_TEMP:-/tmp}/smoke-release.jks"
             SMOKE_PASS=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
             rm -f "$SMOKE_KEYSTORE"
             keytool -genkeypair \
               -keystore "$SMOKE_KEYSTORE" \
               -storetype PKCS12 \
-              -alias vscodroid-smoke \
+              -alias pocode-smoke \
               -keyalg RSA \
               -keysize 2048 \
               -validity 1 \
               -storepass "$SMOKE_PASS" \
               -keypass "$SMOKE_PASS" \
               -dname "CN=Pocode Smoke,OU=CI,O=Pocode,L=Local,ST=Local,C=US"
-            export VSCODROID_KEYSTORE_FILE="$SMOKE_KEYSTORE"
-            export VSCODROID_KEYSTORE_PASSWORD="$SMOKE_PASS"
-            export VSCODROID_KEY_ALIAS="vscodroid-smoke"
-            export VSCODROID_KEY_PASSWORD="$SMOKE_PASS"
+            export POCODE_KEYSTORE_FILE="$SMOKE_KEYSTORE"
+            export POCODE_KEYSTORE_PASSWORD="$SMOKE_PASS"
+            export POCODE_KEY_ALIAS="pocode-smoke"
+            export POCODE_KEY_PASSWORD="$SMOKE_PASS"
           fi
 
           (cd android && ./gradlew :app:assembleRelease)

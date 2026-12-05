@@ -77,7 +77,7 @@ class ToolchainOwnedPathsTest {
         every { context.assets } returns assets
         every { context.packageName } returns "com.pocode"
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     @AfterEach
@@ -92,7 +92,7 @@ class ToolchainOwnedPathsTest {
         Files.exists(File(filesDir, rel).toPath(), LinkOption.NOFOLLOW_LINKS)
 
     private fun record(body: String) =
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(body)
+        File(filesDir, "home/.pocode/toolchains.json").writeText(body)
 
     private fun manager() = ToolchainManager(context)
 
@@ -111,7 +111,7 @@ class ToolchainOwnedPathsTest {
     }
 
     private fun plantMarker(pack: String, body: String) =
-        File(filesDir, "home/.vscodroid/toolchain-installing/$pack.json").apply {
+        File(filesDir, "home/.pocode/toolchain-installing/$pack.json").apply {
             parentFile?.mkdirs()
             writeText(body)
         }
@@ -251,7 +251,7 @@ class ToolchainOwnedPathsTest {
             assertTrue(exists(kept), "$kept belongs to someone else and went with the reclaim")
         }
         assertFalse(
-            File(filesDir, "home/.vscodroid/toolchain-installing/toolchain_cpp.json").exists(),
+            File(filesDir, "home/.pocode/toolchain-installing/toolchain_cpp.json").exists(),
             "the marker outlived the reclaim it asked for",
         )
     }

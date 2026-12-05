@@ -11,7 +11,7 @@ import javax.xml.parsers.DocumentBuilderFactory
  * What has to be true of an editor launched from outside the launcher.
  *
  * `MainActivity` carries an exported, BROWSABLE VIEW filter for
- * `vscodroid://callback`, which is how a sign-in finished in the system browser
+ * `pocode://callback`, which is how a sign-in finished in the system browser
  * gets back in. That filter is also a way for anything on the device, and any
  * page the user taps a link on, to start the editor directly, past
  * `SplashActivity`. On an install whose setup has never run there is nothing
@@ -244,7 +244,7 @@ class EditorEntryTest {
             }
             .map { "${it.getAttribute("android:scheme")}://${it.getAttribute("android:host")}" }
 
-        assertTrue(schemes.contains("vscodroid://callback")) {
+        assertTrue(schemes.contains("pocode://callback")) {
             "MainActivity no longer answers the sign-in callback; the relay that gets " +
                 "an OAuth result out of the system browser and into the workbench has " +
                 "no way in. Found: $schemes"

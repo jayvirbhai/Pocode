@@ -133,7 +133,7 @@ class CrossPortLoopbackIsolationTest {
 
     private fun expectRedirectDocument(expectedTargetUrlEscaped: String) {
         val expectedBody = "<!doctype html>" +
-            "<meta name=\"vscodroid-target\" content=\"$expectedTargetUrlEscaped\">" +
+            "<meta name=\"pocode-target\" content=\"$expectedTargetUrlEscaped\">" +
             "<script>${PocodeWebViewClient.LOCALHOST_REDIRECT_SCRIPT}</script>" +
             "<noscript><meta http-equiv=\"refresh\" content=\"0;url=$expectedTargetUrlEscaped\"></noscript>"
         val expectedHeaders = mapOf(

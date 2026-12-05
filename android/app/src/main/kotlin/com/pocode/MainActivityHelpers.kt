@@ -105,7 +105,7 @@ internal fun memoryPressureOf(level: Int): String = when (level) {
  * delivers this is exported and BROWSABLE, so any installed app and any web page
  * the user taps can fire it, and what rides in the `data` parameter is written
  * into the workbench's `localStorage`. Relaxed to either half on its own
- * (`vscodroid://` with any host, or any scheme pointed at `callback`), the relay
+ * (`pocode://` with any host, or any scheme pointed at `callback`), the relay
  * starts accepting shapes the flow it exists for never sends.
  *
  * Taking the two parts rather than the Uri is what makes this reachable: `Uri`
@@ -113,7 +113,7 @@ internal fun memoryPressureOf(level: Int): String = when (level) {
  * one works in a plain JVM test, and the decision here is about two strings.
  */
 internal fun isExtensionCallback(scheme: String?, host: String?): Boolean =
-    scheme.equals("vscodroid", ignoreCase = true) && host.equals("callback", ignoreCase = true)
+    scheme.equals("pocode", ignoreCase = true) && host.equals("callback", ignoreCase = true)
 
 /**
  * The workbench request id a callback payload names, or null if it names none.
@@ -149,7 +149,7 @@ internal fun callbackRequestId(data: String?): String? {
  *
  * It rides in the query, because that is the one part of the callback the
  * workbench minted and the provider handed back: patch 0019 puts
- * `vscodroid-nonce` in the callback URL beside `vscode-reqid`, `callback.html`
+ * `pocode-nonce` in the callback URL beside `vscode-reqid`, `callback.html`
  * strips only the `vscode-` parameters, and what is left becomes `uri.query` in
  * the payload. Null covers a payload this cannot read, one whose `uri` is not an
  * object, one with no query and one whose query has no such parameter, which are
@@ -165,7 +165,7 @@ internal fun callbackNonce(data: String?): String? {
 }
 
 /** The name the workbench mints the per-request secret under. See patch 0019. */
-internal const val CALLBACK_NONCE_PARAM = "vscodroid-nonce"
+internal const val CALLBACK_NONCE_PARAM = "pocode-nonce"
 
 /**
  * The longest `data` parameter [MainActivity.receiveCallbackIntent] will parse.
@@ -179,7 +179,7 @@ internal const val MAX_CALLBACK_PAYLOAD_CHARS = 8192
 /**
  * The secret in a callback query, read without `Uri`, which a plain JVM test
  * cannot build. Split on the two separators a query uses and compared whole, so
- * a parameter merely ending in the name (`x-vscodroid-nonce`) is not it.
+ * a parameter merely ending in the name (`x-pocode-nonce`) is not it.
  */
 internal fun callbackNonceParam(query: String): String? = query.split('&')
     .firstOrNull { it.substringBefore('=') == CALLBACK_NONCE_PARAM }
@@ -1002,7 +1002,7 @@ internal fun uiScaleScript(): String =
         // page is scaled: the top frame at / on http://127.0.0.1:<port>.
         if (window.top !== window || location.pathname !== '/' ||
             location.protocol !== 'http:' || location.hostname !== '127.0.0.1' || !location.port) return;
-        var KEY = 'vscodroid.uiScale';
+        var KEY = 'pocode.uiScale';
         var SCALES = [1, 1.1, 1.25, 1.5];
         // The narrowest the page may get at a size offered, in CSS px. At 329, a
         // 411 dp phone at 125%, the editor beside an open side bar was 111 wide.
@@ -1061,7 +1061,7 @@ internal fun uiScaleScript(): String =
         }
 
         // What the relay's getUiScale and setUiScale answer with.
-        window.__vscodroidUiScale = {
+        window.__pocodeUiScale = {
             state: function() { return { scale: current, choices: offered() }; },
             set: function(s, done) {
                 if (offered().indexOf(s) < 0) { done(current); return; }

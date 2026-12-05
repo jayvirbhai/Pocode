@@ -30,7 +30,7 @@ class PipGuidanceOnDeviceTest {
     private val home get() = File(sandbox, "home")
     private val bashrc get() = File(home, ".bashrc")
     private val temporary get() = File(sandbox, "tmp")
-    private val buildNote = "vscodroid: a package failed to build"
+    private val buildNote = "pocode: a package failed to build"
     private val buildError = "ERROR: Failed building wheel for sample"
 
     private val failingPython = """
@@ -58,7 +58,7 @@ class PipGuidanceOnDeviceTest {
                 super.getSharedPreferences("$preferencePrefix$name", mode)
         }
         assertEquals(sandbox, context.applicationContext.filesDir)
-        assertTrue(context.getSharedPreferences("vscodroid_setup", Context.MODE_PRIVATE).edit().clear().commit())
+        assertTrue(context.getSharedPreferences("pocode_setup", Context.MODE_PRIVATE).edit().clear().commit())
         bash = File(context.applicationInfo.nativeLibraryDir, "libbash.so")
         assertTrue("the APK's bash binary is missing: $bash", bash.isFile)
         assertTrue("the APK's bash binary is not executable", bash.canExecute())
@@ -88,7 +88,7 @@ class PipGuidanceOnDeviceTest {
     @After
     fun tearDown() {
         assertTrue("could not remove the test sandbox", sandbox.deleteRecursively())
-        assertTrue(appContext.getSharedPreferences("${preferencePrefix}vscodroid_setup", Context.MODE_PRIVATE)
+        assertTrue(appContext.getSharedPreferences("${preferencePrefix}pocode_setup", Context.MODE_PRIVATE)
             .edit().clear().commit())
     }
 
@@ -151,7 +151,7 @@ class PipGuidanceOnDeviceTest {
         assertEquals(listOf("pip-error:$missingError", "pip-error:$buildError", "pip-error:$buildError"),
             result.stderr.lineSequence().filter { it.startsWith("pip-error:") }.toList())
         assertFalse("a missing package received build advice",
-            result.stderr.substringBefore("pip-error:$buildError").contains("vscodroid:"))
+            result.stderr.substringBefore("pip-error:$buildError").contains("pocode:"))
         assertBuildGuidance(result.stderr)
         assertEquals("pip left an error record behind", emptyList<String>(), temporary.list()!!.toList())
     }

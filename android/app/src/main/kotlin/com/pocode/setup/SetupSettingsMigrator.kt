@@ -84,9 +84,9 @@ internal fun FirstRunSetup.refreshSettings(settingsFile: File) {
     //
     // One case has a settings file on disk before any setup has ever been
     // recorded in SharedPreferences: an Android Auto Backup restore onto a
-    // new device (backup_rules.xml includes only home/.vscodroid/data/Machine,
+    // new device (backup_rules.xml includes only home/.pocode/data/Machine,
     // where this document lives, and nothing of shared_prefs/). When the restored document already carries
-    // `vscodroid.layout.compactScreen`, it was written by a post-migration
+    // `pocode.layout.compactScreen`, it was written by a post-migration
     // build, so any pair in it matching [MOVED_DEFAULTS] was put there by
     // the user and must not be stripped.
     val document = refreshed ?: current
@@ -192,7 +192,7 @@ internal fun FirstRunSetup.migrateSettingsToMachinePathImpl() {
 
 
 /** Where this app wrote settings.json before the workbench's machine path; see [migrateSettingsToMachinePath]. */
-internal fun FirstRunSetup.legacySettingsFile() = File(context.filesDir, "home/.vscodroid/User/settings.json")
+internal fun FirstRunSetup.legacySettingsFile() = File(context.filesDir, "home/.pocode/User/settings.json")
 
 
 internal fun FirstRunSetup.createDefaultSettingsImpl() {
@@ -231,7 +231,7 @@ internal fun FirstRunSetup.createDefaultSettingsImpl() {
 
 
 /**
- * Turns `vscodroid.antigravity.runEngine` off in a machine settings file
+ * Turns `pocode.antigravity.runEngine` off in a machine settings file
  * that came with a backup or a move from another phone.
  *
  * `data/Machine` travels in both (data_extraction_rules.xml), and the
@@ -331,7 +331,7 @@ internal fun FirstRunSetup.writeDefaultSettings(): Boolean {
     // file, which is what a default is. What stays here is what belongs
     // here: machine facts (the shell, git, the Claude wrapper, the Python
     // interpreter), keys only the server reads, and the inert ones named
-    // below. `vscodroid.layout.compactScreen` is the one addition and it is
+    // below. `pocode.layout.compactScreen` is the one addition and it is
     // a machine fact too: nothing in the extension API reports how wide the
     // window is, so the one process that knows writes it down, and the
     // extension reads it only when the user has expressed no preference.
@@ -376,7 +376,7 @@ internal fun FirstRunSetup.writeDefaultSettings(): Boolean {
     // is on disk.
     val defaults = """
         {
-            "vscodroid.layout.compactScreen": ${isCompactScreen()},
+            "pocode.layout.compactScreen": ${isCompactScreen()},
             "terminal.integrated.defaultProfile.linux": "bash",
             "terminal.integrated.profiles.linux": {
                 "bash": {
@@ -736,7 +736,7 @@ internal fun refreshManagedPaths(
 /**
  * Holds the one layout fact the editor cannot work out for itself.
  *
- * `vscodroid.layout.compactScreen` is not a preference and is not offered as
+ * `pocode.layout.compactScreen` is not a preference and is not offered as
  * one: it says whether the editor has to share a phone-width window. Nothing in
  * the extension API reports how wide the window is, so the one process that
  * knows writes it down, and the bundled welcome extension reads it only where
@@ -753,14 +753,14 @@ internal fun refreshManagedPaths(
  * beside it in [refreshManagedPaths] and is right for the same reason those are
  * not: a device fact that has gone stale is worse than absent, and there is no
  * user decision here to keep. The user's decision lives in
- * `vscodroid.layout.autoHideSideBar`, in their own settings file, where this
+ * `pocode.layout.autoHideSideBar`, in their own settings file, where this
  * function never reaches.
  */
-internal val COMPACT_SCREEN_KEY = Regex(""""vscodroid\.layout\.compactScreen"\s*:""")
+internal val COMPACT_SCREEN_KEY = Regex(""""pocode\.layout\.compactScreen"\s*:""")
 
 
 internal fun settingsWithLayoutDefaults(content: String, compactScreen: Boolean): String? =
-    SettingPin("vscodroid.layout.compactScreen", """(?:true|false)""", compactScreen.toString())
+    SettingPin("pocode.layout.compactScreen", """(?:true|false)""", compactScreen.toString())
         .applyTo(content)
         .takeIf { it != content }
 
@@ -775,7 +775,7 @@ internal fun settingsWithLayoutDefaults(content: String, compactScreen: Boolean)
  * keep the override for ever, and the override is what beats the user's own
  * setting.
  *
- * `vscodroid.layout.autoHideSideBar` is not here because its value is the
+ * `pocode.layout.autoHideSideBar` is not here because its value is the
  * device's; [pruneMovedDefaults] takes it as an argument instead.
  *
  * Drawn from EVERY shipped release's writer, not from the most recent one. The
@@ -795,7 +795,7 @@ private val MOVED_DEFAULTS = listOf(
     "diffEditor.wordWrap" to "\"on\"",
     "terminal.integrated.fontSize" to "13",
     "terminal.integrated.shellIntegration.enabled" to "true",
-    // v1.0.0 wrote these six into `home/.vscodroid/User/settings.json`, and
+    // v1.0.0 wrote these six into `home/.pocode/User/settings.json`, and
     // `migrateSettingsToMachinePath` moved that whole document, comments and
     // all, into the machine file on the upgrade to v1.1.0. v1.1.0 stopped
     // writing them and nothing has removed them since, so an install that began
@@ -863,7 +863,7 @@ internal fun pruneMovedDefaults(content: String, autoHideSideBar: Boolean): Stri
         cursor++
     }
     val moved = MOVED_DEFAULTS +
-        ("vscodroid.layout.autoHideSideBar" to autoHideSideBar.toString())
+        ("pocode.layout.autoHideSideBar" to autoHideSideBar.toString())
     val cuts = mutableListOf<IntRange>()
     for ((key, value) in moved) {
         val needle = "\n$indent\"$key\": $value,"
@@ -975,12 +975,12 @@ private fun jsonStringEnd(text: String, start: Int): Int {
 
 
 /**
- * [content] with every `true` that can give `vscodroid.antigravity.runEngine` its value made `false`,
+ * [content] with every `true` that can give `pocode.antigravity.runEngine` its value made `false`,
  * or null when there is none to change.
  *
  * The three spellings platform-fix.js reads as the setting, which is how VS Code builds its settings
- * from a file: the root key `vscodroid.antigravity.runEngine`, the key `runEngine` of an object under
- * the root key `vscodroid.antigravity`, and `runEngine` under `antigravity` under `vscodroid`. A key may
+ * from a file: the root key `pocode.antigravity.runEngine`, the key `runEngine` of an object under
+ * the root key `pocode.antigravity`, and `runEngine` under `antigravity` under `pocode`. A key may
  * be spelled with escapes. One in a comment, in another object, a language block included, or inside
  * a string is not the setting. Every copy is turned off and not only the last, which can only turn
  * off a `true` that a later key already replaced: the answer a restore leaves behind is then "off"
@@ -1066,9 +1066,9 @@ private fun namesEngineConsent(keys: List<String?>, key: String?): Boolean =
 
 
 private val ENGINE_CONSENT_PATHS = listOf(
-    listOf("vscodroid.antigravity.runEngine"),
-    listOf("vscodroid.antigravity", "runEngine"),
-    listOf("vscodroid", "antigravity", "runEngine"),
+    listOf("pocode.antigravity.runEngine"),
+    listOf("pocode.antigravity", "runEngine"),
+    listOf("pocode", "antigravity", "runEngine"),
 )
 
 
