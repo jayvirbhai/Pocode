@@ -99,9 +99,8 @@
     },
     {
       "name": "cryptography",
-      "version": "50.0.2",
-      "url": "https://mirror.mwt.me/termux/main/pool/main/p/python-cryptography/python-cryptography_50.0.2_aarch64.deb",
-      "source-sha256": "14c13359867626d15e457c8b8359c063b950ae96c7449b9c3d8551f4a35fe88f"
+      "version": "51.0.1",
+      "url": "https://mirror.mwt.me/termux/main/pool/main/p/python-cryptography/python-cryptography_51.0.1_aarch64.deb"
     },
     {
       "name": "cffi",
