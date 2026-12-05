@@ -46,7 +46,7 @@ class ExtensionCallbackTest {
 
     @Test
     fun `the callback relay is recognised`() {
-        assertTrue(isExtensionCallback("Pocode", "callback"))
+        assertTrue(isExtensionCallback("pocode", "callback"))
     }
 
     @Test
@@ -56,7 +56,7 @@ class ExtensionCallbackTest {
         // anything under the app's own scheme, or to any scheme at all pointed
         // at the word "callback".
         assertFalse(isExtensionCallback("pocode", "anything-else"))
-        assertFalse(isExtensionCallback("Pocode", "callback"))
+        assertFalse(isExtensionCallback("https", "callback"))
     }
 
     @Test
@@ -72,7 +72,7 @@ class ExtensionCallbackTest {
     fun `the scheme and host are matched case-insensitively while rejecting whitespace`() {
         assertTrue(isExtensionCallback("Pocode", "callback"))
         assertTrue(isExtensionCallback("pocode", "Callback"))
-        assertTrue(isExtensionCallback("POCODE", "CALLBACK"))
+        assertTrue(isExtensionCallback("VSCODROID", "CALLBACK"))
         assertFalse(isExtensionCallback("pocode ", "callback"))
         assertFalse(isExtensionCallback("pocode", " callback"))
     }
