@@ -55,7 +55,7 @@ class StartColorTest {
         val editor = mockk<SharedPreferences.Editor>(relaxed = true)
         val prefs = mockk<SharedPreferences> { every { edit() } returns editor }
         val context = mockk<Context> {
-            every { getSharedPreferences("vscodroid", Context.MODE_PRIVATE) } returns prefs
+            every { getSharedPreferences("pocode", Context.MODE_PRIVATE) } returns prefs
         }
 
         every { prefs.getInt("page_color", 0) } returns 0
@@ -156,7 +156,7 @@ class StartColorTest {
         // Whole lines, so the two themes swapped, or the guard turned round, does not pass.
         val main = SourceScan.withoutComments(
             SourceScan.body(
-                SourceScan.read("src/main/kotlin/com/pocode/webview/VSCodroidWebView.kt"),
+                SourceScan.read("src/main/kotlin/com/pocode/webview/PocodeWebView.kt"),
                 "internal fun Activity.keepStartColor(",
             )
         ).lines().map { it.trim() }
@@ -167,21 +167,21 @@ class StartColorTest {
             "keepStartColor no longer chooses the starting window only when the kept colour changes, so it " +
                 "follows a change one post late and is chosen again on every load"
         }
-        assertTrue("if (isLightColor(color)) R.style.Theme_VSCodroid_LightStart else Resources.ID_NULL" in main) {
+        assertTrue("if (isLightColor(color)) R.style.Theme_Pocode_LightStart else Resources.ID_NULL" in main) {
             "keepStartColor no longer gives a light colour alone the white starting window, so the next start " +
                 "under a light theme begins dark, or under a dark one white"
         }
         // From values-v31: the attribute is API 31, and a values entry would hand it to a
         // platform that has none. The base declaration stays empty and is asserted below,
         // so the white background is not silently back in the file Android 10 and 11 parse.
-        val style = Regex("""<style\s+name="Theme\.VSCodroid\.LightStart".*?</style>""", RegexOption.DOT_MATCHES_ALL)
+        val style = Regex("""<style\s+name="Theme\.Pocode\.LightStart".*?</style>""", RegexOption.DOT_MATCHES_ALL)
             .find(File("src/main/res/values-v31/themes.xml").readText())?.value
         assertTrue(style != null && "<item name=\"android:windowSplashScreenBackground\">@android:color/white</item>" in style) {
-            "Theme.VSCodroid.LightStart no longer gives the starting window a white background on API 31 and later"
+            "Theme.Pocode.LightStart no longer gives the starting window a white background on API 31 and later"
         }
         val base = File("src/main/res/values/themes.xml").readText()
-        assertTrue(Regex("""<style\s+name="Theme\.VSCodroid\.LightStart"\s*/>""").containsMatchIn(base)) {
-            "values/themes.xml no longer declares an empty Theme.VSCodroid.LightStart, so the resource has " +
+        assertTrue(Regex("""<style\s+name="Theme\.Pocode\.LightStart"\s*/>""").containsMatchIn(base)) {
+            "values/themes.xml no longer declares an empty Theme.Pocode.LightStart, so the resource has " +
                 "no default below API 31, or the API 31 attribute is back in a file Android 10 and 11 read"
         }
         assertTrue("windowSplashScreen" !in base.replace(Regex("<!--.*?-->", RegexOption.DOT_MATCHES_ALL), "")) {
@@ -211,7 +211,7 @@ class StartColorTest {
 
         val prefs = mockk<SharedPreferences>()
         val context = mockk<Context> {
-            every { getSharedPreferences("vscodroid", Context.MODE_PRIVATE) } returns prefs
+            every { getSharedPreferences("pocode", Context.MODE_PRIVATE) } returns prefs
         }
         every { prefs.contains("page_color") } returns false
         assertFalse(hasKeptPageColor(context)) { "a colour is taken as kept where none is" }
@@ -263,7 +263,7 @@ class StartColorTest {
         // off and answers null.
         // Without the comment strip, which takes the `//` of the address for one.
         val read = SourceScan.body(
-            SourceScan.read("src/main/kotlin/com/pocode/webview/VSCodroidWebView.kt"),
+            SourceScan.read("src/main/kotlin/com/pocode/webview/PocodeWebView.kt"),
             "internal fun readSavedPageColor(",
         ).lines().map { it.trim() }
         val noColor = "it reads no colour, or another origin's"

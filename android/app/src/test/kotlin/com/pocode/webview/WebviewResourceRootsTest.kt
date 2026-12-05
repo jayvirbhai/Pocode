@@ -41,14 +41,14 @@ private fun canonical(path: String) = File(path).canonicalPath
  */
 private val ROOTS = listOf(
     "$FILES/server",
-    "$FILES/home/.vscodroid/extensions",
+    "$FILES/home/.pocode/extensions",
     "$FILES/projects",
     "$FILES/saf-mirrors",
 ).map(::canonical)
 
 /** What must stay unreadable no matter which folder the user opens. */
 private val SENSITIVE = listOf(
-    "$FILES/home/.vscodroid/data/token",
+    "$FILES/home/.pocode/data/token",
     "$FILES/home/.ssh",
 ).map(::canonical)
 
@@ -82,7 +82,7 @@ class WebviewResourceResolutionTest {
      */
     @Test
     fun `the connection token is not a webview resource`() {
-        assertNull(resolveWebviewResource("$FILES/home/.vscodroid/data/token", ROOTS))
+        assertNull(resolveWebviewResource("$FILES/home/.pocode/data/token", ROOTS))
     }
 
     /**
@@ -94,7 +94,7 @@ class WebviewResourceResolutionTest {
      */
     @Test
     fun `an installed extension's own media is served`() {
-        val path = "$FILES/home/.vscodroid/extensions/vscodroid.vscodroid-welcome-1.2.1/media/logo.png"
+        val path = "$FILES/home/.pocode/extensions/pocode.pocode-welcome-1.2.1/media/logo.png"
         assertEquals(canonical(path), resolveWebviewResource(path, ROOTS)?.path)
     }
 
@@ -138,7 +138,7 @@ class WebviewResourceResolutionTest {
     @Test
     fun `a sibling directory sharing a name prefix is refused`() {
         assertNull(resolveWebviewResource("$FILES/server-backup/leak.css", ROOTS))
-        assertNull(resolveWebviewResource("$FILES/home/.vscodroid/extensions-old/leak.css", ROOTS))
+        assertNull(resolveWebviewResource("$FILES/home/.pocode/extensions-old/leak.css", ROOTS))
         assertNull(resolveWebviewResource("$FILES/saf-mirrors-tmp/leak.css", ROOTS))
     }
 
@@ -263,7 +263,7 @@ class PublishedResourceRootsTest {
         val roots = publishedResourceRoots(contextWith(externalDir))
 
         assertNull(resolveWebviewResource(File(filesDir, "home/.ssh/id_ed25519").path, roots))
-        assertNull(resolveWebviewResource(File(filesDir, "home/.vscodroid/data/token").path, roots))
+        assertNull(resolveWebviewResource(File(filesDir, "home/.pocode/data/token").path, roots))
     }
 
     /**
@@ -312,7 +312,7 @@ class PublishedResourceRootsTest {
 
         assertNotNull(
             resolveWebviewResource(
-                File(filesDir, "home/.vscodroid/extensions/pub.ext-1.0.0/media/main.css").path, roots
+                File(filesDir, "home/.pocode/extensions/pub.ext-1.0.0/media/main.css").path, roots
             ),
             "an installed extension's own media"
         )
@@ -484,13 +484,13 @@ class PublishedResourceRootsTest {
 
         assertEquals(
             listOf(
-                File(filesDir, "home/.vscodroid/data/token"),
+                File(filesDir, "home/.pocode/data/token"),
                 File(filesDir, "home/.ssh"),
                 File(dataDir, "no_backup"),
-                File(dataDir, "app_webview_vscodroid"),
+                File(dataDir, "app_webview_pocode"),
                 File(dataDir, "shared_prefs"),
                 File(dataDir, "databases"),
-                File(dataDir, "cache/webview_vscodroid"),
+                File(dataDir, "cache/webview_pocode"),
             ).map { it.canonicalPath } + listOf(
                 ".aws", ".gnupg", ".config/gh", ".docker", ".kube", ".git-credentials", ".netrc", ".npmrc",
                 ".config/git", ".config/gcloud", ".azure", ".cargo", ".m2", ".gradle", ".pypirc",
@@ -558,7 +558,7 @@ class WorkspaceRootTest {
      */
     @Test
     fun `a folder holding the connection token is refused`() {
-        assertNull(workspaceRootOrNull("$FILES/home/.vscodroid/data", SENSITIVE))
+        assertNull(workspaceRootOrNull("$FILES/home/.pocode/data", SENSITIVE))
     }
 
     /**

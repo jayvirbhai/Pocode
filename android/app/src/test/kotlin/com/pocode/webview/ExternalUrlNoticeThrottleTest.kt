@@ -61,7 +61,7 @@ class ExternalUrlNoticeThrottleTest {
 
     private lateinit var context: Context
     private lateinit var view: WebView
-    private lateinit var client: VSCodroidWebViewClient
+    private lateinit var client: PocodeWebViewClient
 
     /** Every hand-off failure the client passed to its presenter, in order. */
     private val announced = mutableListOf<HandoffFailure>()
@@ -122,7 +122,7 @@ class ExternalUrlNoticeThrottleTest {
         // scheme, so the launch throws and the catch runs.
         every { context.startActivity(any()) } throws ActivityNotFoundException("no handler")
 
-        client = VSCodroidWebViewClient(
+        client = PocodeWebViewClient(
             allowedPort = { ALLOWED_PORT },
             resourceRules = noResourceRules(),
             openFolder = { null },

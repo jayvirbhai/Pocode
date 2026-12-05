@@ -69,7 +69,7 @@ class GitSshCommandTest {
         every { context.applicationInfo } returns ApplicationInfo().apply { nativeLibraryDir = this@GitSshCommandTest.nativeLibDir.path }
         every { context.getExternalFilesDir(null) } returns File(filesDir, "external")
 
-        File(home, ".vscodroid").mkdirs()
+        File(home, ".pocode").mkdirs()
         val ssh = File(nativeLibDir, "libssh.so")
         ssh.writeText(
             "#!/bin/sh\nprintf '%s\\n' \"\$*\" >> '${calls.path}'\ncase \" \$* \" in *' -G '*) exit 0 ;; esac\nexit 1\n",

@@ -70,7 +70,7 @@ class ToolchainListenerLockOrderTest {
         every { context.filesDir } returns filesDir
         every { context.cacheDir } returns File(filesDir, "cache")
         every { context.packageName } returns "com.pocode"
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     @AfterEach

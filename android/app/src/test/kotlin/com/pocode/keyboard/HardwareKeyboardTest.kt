@@ -139,7 +139,7 @@ class HardwareKeyboardTest {
         // the one where the view tree declined the key, and the two clients close
         // the one the workbench takes, which never reaches the Activity at all.
         val activity = "src/main/kotlin/com/pocode/MainActivity.kt"
-        val client = "src/main/kotlin/com/pocode/webview/VSCodroidWebViewClient.kt"
+        val client = "src/main/kotlin/com/pocode/webview/PocodeWebViewClient.kt"
         // The fourth sees the Back key before the soft keyboard does, so that a keyboard
         // closed with Back is told from one a turn of the screen took down, and passes
         // every key on.

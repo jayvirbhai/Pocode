@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test
  * Which localhost requests are the page asking for a translated interface
  * bundle, and which are the editor server's own traffic.
  *
- * `shouldInterceptRequest` asks [VSCodroidWebViewClient.nlsBundleRequested] about
+ * `shouldInterceptRequest` asks [PocodeWebViewClient.nlsBundleRequested] about
  * every request to our own origin before it does anything else with it, and every
  * asset, route and WebSocket upgrade the workbench makes goes there. So the two
  * directions cost different things: a request this fails to recognise leaves the
@@ -37,7 +37,7 @@ class WebViewClientNlsPathTest {
     private fun requested(vararg segments: String): String? {
         val uri = mockk<Uri>()
         every { uri.pathSegments } returns segments.toList()
-        return VSCodroidWebViewClient.nlsBundleRequested(uri)
+        return PocodeWebViewClient.nlsBundleRequested(uri)
     }
 
     @Test

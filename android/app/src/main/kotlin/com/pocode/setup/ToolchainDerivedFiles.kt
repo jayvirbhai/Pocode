@@ -10,8 +10,8 @@ import java.io.File
 
 /**
  * Generates derived files from `toolchains.json`:
- *   - `home/.vscodroid/toolchain-env.sh` (sourced by `.bashrc` and `BASH_ENV`)
- *   - `home/.vscodroid/toolchain-exec.tsv` (read by the native execution trampoline)
+ *   - `home/.pocode/toolchain-env.sh` (sourced by `.bashrc` and `BASH_ENV`)
+ *   - `home/.pocode/toolchain-exec.tsv` (read by the native execution trampoline)
  *   - trampoline symlinks in `usr/libexec/tcbin/`, git helper wrappers, npm/codex launchers, and server node link
  *   - resolved environment variables for [ToolchainManager.getAllToolchainEnv]
  */
@@ -31,7 +31,7 @@ internal class ToolchainDerivedFiles(private val manager: ToolchainManager) {
         private const val REMOTE_CLI_DIR = "$SERVER_TREE/bin/remote-cli"
 
         /** The client's name there, which is `applicationName` in the product config. */
-        private const val REMOTE_CLI = "vscodroid"
+        private const val REMOTE_CLI = "pocode"
 
         /**
          * Every script the git extension may name in `GIT_ASKPASS`, `SSH_ASKPASS`
@@ -280,9 +280,9 @@ internal class ToolchainDerivedFiles(private val manager: ToolchainManager) {
         if (extraPaths.isNotEmpty()) {
             sb.appendLine("# Toolchain PATH additions")
             sb.appendLine(
-                "for __vscodroid_d in ${extraPaths.distinct().joinToString(" ") { "\"$it\"" }}; do " +
-                    "case \":\$PATH:\" in *\":\$__vscodroid_d:\"*) ;; *) PATH=\"\$PATH:\$__vscodroid_d\" ;; esac; done; " +
-                    "export PATH; unset __vscodroid_d"
+                "for __pocode_d in ${extraPaths.distinct().joinToString(" ") { "\"$it\"" }}; do " +
+                    "case \":\$PATH:\" in *\":\$__pocode_d:\"*) ;; *) PATH=\"\$PATH:\$__pocode_d\" ;; esac; done; " +
+                    "export PATH; unset __pocode_d"
             )
         }
 
@@ -496,7 +496,7 @@ internal class ToolchainDerivedFiles(private val manager: ToolchainManager) {
                 |    *"/server/platform-fix.js"*) ;;
                 |    *) export NODE_OPTIONS="--require=$platformFix${'$'}{NODE_OPTIONS:+ ${'$'}NODE_OPTIONS}" ;;
                 |esac
-                |export VSCODROID_PLATFORM_FIX=1
+                |export POCODE_PLATFORM_FIX=1
                 |exec '$node' '$cliDir/$cli'$flags "${'$'}@"
                 |""".trimMargin()
             launcher.parentFile?.mkdirs()

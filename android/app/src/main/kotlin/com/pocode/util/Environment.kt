@@ -81,7 +81,7 @@ object Environment {
 
         // Preload that corrects two platform checks on Android, and nothing else.
         // process.platform reads "linux" only when the npm/npx functions or their
-        // exec-table launchers opt in with VSCODROID_PLATFORM_FIX=1 or node's entry
+        // exec-table launchers opt in with POCODE_PLATFORM_FIX=1 or node's entry
         // script is node-gyp, so Rollup/esbuild still see "android". os.platform()
         // reads "linux" only inside the Jupyter extension's bundle, with no opt-in,
         // so its pidtree can signal a kernel's children. VS Code deletes NODE_OPTIONS
@@ -169,7 +169,7 @@ object Environment {
             // its readers are not shells: a direct execve from an extension,
             // mksh running a make recipe, or a "type": "process" task. See
             // [getExecTablePath] for why it is exported rather than compiled in.
-            "VSCODROID_EXEC_TABLE" to getExecTablePath(context),
+            "POCODE_EXEC_TABLE" to getExecTablePath(context),
             "TERM" to term,
             "TERMINFO" to "$filesDir/usr/share/terminfo",
             "LANG" to "en_US.UTF-8",
@@ -305,11 +305,11 @@ object Environment {
             // even one built from source; zeromq 6.1 and later load through
             // cmake-ts and ignore it.
             "ZEROMQ_PREBUILD" to "$filesDir/usr/lib/node-addons/zeromq",
-            "VSCODROID_PORT" to port.toString(),
-            "VSCODROID_VERSION" to getVersionName(context),
+            "POCODE_PORT" to port.toString(),
+            "POCODE_VERSION" to getVersionName(context),
             // server.js pins the sign-in callback intent to it. packageName and
             // not a literal, because a debug build carries the `.debug` suffix.
-            "VSCODROID_PACKAGE" to context.packageName,
+            "POCODE_PACKAGE" to context.packageName,
         )
 
         // The variable requests reads, and what makes a CA the device owner
@@ -485,7 +485,7 @@ object Environment {
     )
 
     fun getUserDataDir(context: Context): String =
-        "${context.filesDir}/home/.vscodroid"
+        "${context.filesDir}/home/.pocode"
 
     /**
      * The settings file the workbench actually reads from this side.
@@ -512,7 +512,7 @@ object Environment {
      * scoped and which only the server reads, does take effect. A key that is
      * APPLICATION-scoped AND read only by the workbench cannot be defaulted from
      * here at all, and the file says nothing when one is dropped. The third is
-     * `ProcessManager`, which reads `vscodroid.server.heapCeilingMb` out of the
+     * `ProcessManager`, which reads `pocode.server.heapCeilingMb` out of the
      * same document before the server starts.
      *
      * ⚠️ **This is not a defaults file, and this paragraph said it was.** The
@@ -622,10 +622,10 @@ object Environment {
         "${context.applicationInfo.nativeLibraryDir}/libmove-noreplace.so"
 
     fun getExtensionsDir(context: Context): String =
-        "${context.filesDir}/home/.vscodroid/extensions"
+        "${context.filesDir}/home/.pocode/extensions"
 
     fun getLogsDir(context: Context): String =
-        "${context.filesDir}/home/.vscodroid/data/logs"
+        "${context.filesDir}/home/.pocode/data/logs"
 
     fun getServerDir(context: Context): String =
         "${context.filesDir}/server"

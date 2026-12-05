@@ -42,7 +42,7 @@ class ToolchainOwnershipLifecycleTest {
     private val newRoot = "usr/lib/jvm/java-21-openjdk"
     private val ruby = """{"name":"ruby","installRoot":"usr/lib/ruby"}"""
     private val damaged = """[{"name":"ruby","installRoot":"usr/lib/ruby"},{"name":"""
-    private val stateFile get() = File(filesDir, "home/.vscodroid/toolchains.json")
+    private val stateFile get() = File(filesDir, "home/.pocode/toolchains.json")
 
     @BeforeEach
     fun setUp() {
@@ -114,7 +114,7 @@ class ToolchainOwnershipLifecycleTest {
     }
 
     private fun marker(pack: String, manifest: String) =
-        file("home/.vscodroid/toolchain-installing/$pack.json", manifest)
+        file("home/.pocode/toolchain-installing/$pack.json", manifest)
 
     private fun reclaim(m: ToolchainManager = manager()) {
         ToolchainManager::class.java.getDeclaredMethod("reclaimInterruptedInstallsSync")
@@ -379,7 +379,7 @@ class ToolchainOwnershipLifecycleTest {
         assertEquals(previous, stateFile.readText())
         assertEquals("old java payload", File(filesDir, "$oldRoot/bin/java").readText())
         assertEquals(listOf(AssetPackStatus.FAILED), reports.map { it.first })
-        assertSettledOrNamed(newRoot, File(filesDir, "home/.vscodroid/toolchain-installing/toolchain_java.json"))
+        assertSettledOrNamed(newRoot, File(filesDir, "home/.pocode/toolchain-installing/toolchain_java.json"))
 
         blocker.close()
         reports.clear()
@@ -415,7 +415,7 @@ class ToolchainOwnershipLifecycleTest {
         assertEquals(oldRoot, JSONArray(stateFile.readText()).getJSONObject(0).getString("installRoot"))
         assertEquals(listOf(AssetPackStatus.FAILED), reports.map { it.first })
         assertEquals(ToolchainFailure.STORAGE, reports.single().second)
-        assertSettledOrNamed(newRoot, File(filesDir, "home/.vscodroid/toolchain-installing/toolchain_java.json"))
+        assertSettledOrNamed(newRoot, File(filesDir, "home/.pocode/toolchain-installing/toolchain_java.json"))
     }
 
     /**
@@ -457,7 +457,7 @@ class ToolchainOwnershipLifecycleTest {
             assertEquals(before, stateFile.readText(), "$why: the record changed for a copy that never started")
             assertEquals("old java payload", File(filesDir, "$oldRoot/bin/java").readText(), why)
             assertFalse(
-                File(filesDir, "home/.vscodroid/toolchain-installing/toolchain_java.json").exists(),
+                File(filesDir, "home/.pocode/toolchain-installing/toolchain_java.json").exists(),
                 "$why: a marker was left for a copy that never started",
             )
             assertFalse(File(filesDir, "home/project/java").exists(), "$why: the copy wrote through the link")
@@ -525,7 +525,7 @@ class ToolchainOwnershipLifecycleTest {
         assertEquals(emptySet<String>(), m.getInstalledToolchains().toSet(), "a tree with no library link was recorded")
     }
 
-    private val pendingMarker get() = File(filesDir, "home/.vscodroid/toolchain-installing/toolchain_java.json")
+    private val pendingMarker get() = File(filesDir, "home/.pocode/toolchain-installing/toolchain_java.json")
 
     private fun repairedMark(): Boolean = JSONArray(stateFile.readText()).getJSONObject(0).getBoolean("execBitsChecked")
 
@@ -599,7 +599,7 @@ class ToolchainOwnershipLifecycleTest {
         assertFalse(install(manager(), javaPack()))
 
         assertFalse(File(filesDir, newRoot).exists())
-        assertFalse(File(filesDir, "home/.vscodroid/toolchain-installing/toolchain_java.json").exists())
+        assertFalse(File(filesDir, "home/.pocode/toolchain-installing/toolchain_java.json").exists())
         assertFalse(stateFile.exists())
         assertEquals(listOf(AssetPackStatus.FAILED), reports.map { it.first })
     }
@@ -730,7 +730,7 @@ class ToolchainOwnershipLifecycleTest {
         if ((0 until recorded.length()).any { manifestOwnsTree(recorded.getJSONObject(it), root) }) {
             return true
         }
-        return File(filesDir, "home/.vscodroid/toolchain-installing").listFiles().orEmpty().any { mark ->
+        return File(filesDir, "home/.pocode/toolchain-installing").listFiles().orEmpty().any { mark ->
             mark.name.endsWith(".json") && runCatching {
                 manifestOwnsTree(JSONObject(mark.readText()), root)
             }.getOrDefault(false)
@@ -791,7 +791,7 @@ class ToolchainOwnershipLifecycleTest {
         assertEquals(newRoot, JSONArray(stateFile.readText()).getJSONObject(0).getString("installRoot"))
         assertFalse(File(filesDir, oldRoot).exists())
         assertEquals("new java payload", File(filesDir, "$newRoot/bin/java").readText())
-        assertFalse(File(filesDir, "home/.vscodroid/toolchain-installing/toolchain_java.json").exists())
+        assertFalse(File(filesDir, "home/.pocode/toolchain-installing/toolchain_java.json").exists())
         assertEquals(listOf(AssetPackStatus.COMPLETED), reports.map { it.first })
     }
 

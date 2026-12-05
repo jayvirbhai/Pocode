@@ -9,7 +9,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.pocode.ToolchainActivity
-import com.pocode.webview.VSCodroidWebView
+import com.pocode.webview.PocodeWebView
 import java.io.File
 import java.io.FilterOutputStream
 import java.util.concurrent.CountDownLatch
@@ -90,7 +90,7 @@ class WebViewVisualArrowInstrumentedTest {
         scenario.onActivity { activity ->
             if (!::webView.isInitialized) {
                 webView = WebView(activity)
-                VSCodroidWebView.configure(webView)
+                PocodeWebView.configure(webView)
                 activity.setContentView(webView)
                 injector = KeyInjector(webView)
             }
@@ -256,7 +256,7 @@ class WebViewVisualArrowInstrumentedTest {
                 var field=null, spec=null, down=null, records=[];
                 function snapshot(){return {active:document.activeElement && document.activeElement.id,
                     value:field && field.value,start:field && field.selectionStart,end:field && field.selectionEnd,
-                    guarded:window.__vscodroid_modifier_interceptor===true,
+                    guarded:window.__pocode_modifier_interceptor===true,
                     selectionModify:!!(window.getSelection && typeof window.getSelection().modify==='function'),
                     userAgent:navigator.userAgent,events:records};}
                 function show(){document.getElementById('status').textContent=JSON.stringify({spec:spec,state:snapshot()},null,2);}

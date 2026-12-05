@@ -1,0 +1,19 @@
+{
+  "displayName": "Pocode Android-Brücke",
+  "description": "Befehle, die Android erreichen: Geräteordner, Browser, SSH-Schlüssel, Speicher, Info",
+  "command.openFolderFromDevice": "Pocode: Ordner vom Gerät öffnen",
+  "command.openRecentFolder": "Pocode: Zuletzt verwendeten Ordner öffnen",
+  "command.openInBrowser": "Pocode: Im Browser öffnen",
+  "command.generateSshKey": "Pocode: SSH-Schlüssel erzeugen",
+  "command.copySshPublicKey": "Pocode: Öffentlichen SSH-Schlüssel kopieren",
+  "command.showStorageUsage": "Pocode: Speicherbelegung anzeigen",
+  "command.manageDeviceFolders": "Pocode: Speicher der Geräteordner verwalten",
+  "command.clearCaches": "Pocode: Zwischenspeicher leeren",
+  "command.manageToolchains": "Pocode: Toolchains verwalten",
+  "command.toggleExtraKeyRow": "Pocode: Zusatztastenleiste ein- oder ausblenden",
+  "command.uiScale": "Pocode: Skalierung der Oberfläche",
+  "command.about": "Pocode: Info",
+  "command.copyBugReport": "Pocode: Fehlerbericht kopieren",
+  "command.runFile": "Pocode: Datei ausführen",
+  "viewsWelcome.explorer.deviceFolder": "Um mit einem Ordner im Gerätespeicher zu arbeiten, etwa einem Ordner in Documents oder Download, öffnen Sie ihn vom Gerät, damit auch die Dateien angezeigt werden, die andere Apps darin gespeichert haben.\n[Ordner vom Gerät öffnen](command:pocode.openFolderFromDevice)"
+}

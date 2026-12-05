@@ -46,7 +46,7 @@ class ExtensionsCreditTest {
     private lateinit var context: Context
 
     /** Where the server and this app both write. */
-    private val extensionsDir get() = File(filesDir, "home/.vscodroid/extensions")
+    private val extensionsDir get() = File(filesDir, "home/.pocode/extensions")
 
     private val bundledPython = "ms-python.python-2026.4.0"
 

@@ -133,7 +133,7 @@ class DownloadHoldBudgetTest {
 
     /**
      * NEGATIVE CONTROL: delete the `release` entry from the injected
-     * `window.__vscodroidDownload`, and this case fails at the extraction rather
+     * `window.__pocodeDownload`, and this case fails at the extraction rather
      * than at the assertion, saying so.
      */
     @Test
@@ -164,7 +164,7 @@ class DownloadHoldBudgetTest {
                 "If it moved, point this at wherever the page is told to let go now."
         }
         val body = override.joinToString("\n")
-        assertTrue(body.contains("__vscodroidDownload") && body.contains(".release(")) {
+        assertTrue(body.contains("__pocodeDownload") && body.contains(".release(")) {
             "releaseBytes does not reach the capture script's release, so every download " +
                 "that dies before it is read keeps its bytes pinned in the page:\n$body"
         }

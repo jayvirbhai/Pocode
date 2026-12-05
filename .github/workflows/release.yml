@@ -337,7 +337,7 @@ jobs:
           # The Android plugin ignores ANDROID_NDK_HOME and picks its own default
           # NDK, which this image may not have: it then packaged every library
           # unstripped and extracted no symbols. See ndkVersion in app/build.gradle.kts.
-          echo "VSCODROID_NDK_VERSION=${NDK_VERSION}" >> "$GITHUB_ENV"
+          echo "POCODE_NDK_VERSION=${NDK_VERSION}" >> "$GITHUB_ENV"
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -925,10 +925,10 @@ jobs:
       - name: Build signed APK
         working-directory: android
         env:
-          VSCODROID_KEYSTORE_FILE: ${{ github.workspace }}/android/keystore.jks
-          VSCODROID_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          VSCODROID_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          VSCODROID_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          POCODE_KEYSTORE_FILE: ${{ github.workspace }}/android/keystore.jks
+          POCODE_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          POCODE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          POCODE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: ./gradlew assembleRelease
 
       # The core figures the documents quote, against the APK just built: the bytes the
@@ -1017,10 +1017,10 @@ jobs:
       - name: Build signed AAB
         working-directory: android
         env:
-          VSCODROID_KEYSTORE_FILE: ${{ github.workspace }}/android/keystore.jks
-          VSCODROID_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          VSCODROID_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          VSCODROID_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          POCODE_KEYSTORE_FILE: ${{ github.workspace }}/android/keystore.jks
+          POCODE_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          POCODE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          POCODE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: ./gradlew bundleRelease
 
       # The decoded signing key is read by the two signing builds above and by

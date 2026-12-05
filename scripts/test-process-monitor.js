@@ -62,12 +62,12 @@ const REH = monitor.REH_ROOT;
 const SRV = path.dirname(REH);
 // Marketplace and bundled-by-us extensions are extracted here, which is a
 // different tree from the editor's own extensions under REH.
-const EXT = '/data/user/0/com.pocode/files/home/.vscodroid/extensions';
+const EXT = '/data/user/0/com.pocode/files/home/.pocode/extensions';
 // The ceiling ProcessManager derives from device RAM and puts on the command
 // line. It is on the real processes and it belongs on the fixtures, because it
 // is the argument that used to be the only thing the details view printed.
 const HEAP = '--max-old-space-size=488';
-const DATA = '/data/user/0/com.pocode/files/home/.vscodroid/data';
+const DATA = '/data/user/0/com.pocode/files/home/.pocode/data';
 // The local copy of one folder opened through the SAF picker, named by the hash
 // Environment.getSafMirrorDir builds. It is where the editor is pointed, so
 // every path under it is a workspace path the user chose.
@@ -93,7 +93,7 @@ Module._resolveFilename = function (request, ...rest) {
 };
 require.cache.vscode = { id: 'vscode', filename: 'vscode', loaded: true, exports: {} };
 const { TYPE_LABELS, STALE_AFTER_MS } = require(path.join(
-    newestExtensionDir('vscodroid.vscodroid-process-monitor-'), 'extension.js',
+    newestExtensionDir('pocode.pocode-process-monitor-'), 'extension.js',
 ));
 
 /**
@@ -293,7 +293,7 @@ function checkRehAnchorFollowsTheTree(baseTmp) {
     relocated.start({ procRoot: proc });
     relocated.stop();
 
-    const snapshot = JSON.parse(fs.readFileSync(path.join(out, 'vscodroid-processes.json'), 'utf8'));
+    const snapshot = JSON.parse(fs.readFileSync(path.join(out, 'pocode-processes.json'), 'utf8'));
     const type = (pid) => (snapshot.tree.find((e) => e.pid === pid) || {}).type;
     assert.strictEqual(
         type(2001), 'langserver',
@@ -328,7 +328,7 @@ function checkSnapshotSurvivesReclaim(baseTmp, proc) {
     const out = path.join(baseTmp, 'reclaimed');
     fs.mkdirSync(out);
     process.env.TMPDIR = out;
-    const snapshotPath = path.join(out, 'vscodroid-processes.json');
+    const snapshotPath = path.join(out, 'pocode-processes.json');
 
     monitor.start({ procRoot: proc });
     monitor.stop();
@@ -373,7 +373,7 @@ function checkSnapshotIsReplacedWhole(baseTmp) {
     writeProc(proc, 3001, [NODE, `${REH}/out/server-main.js`, '--host', '127.0.0.1']);
     writeProc(proc, 3002, ['/data/data/com.pocode/lib/arm64/libbash.so', '-l']);
     process.env.TMPDIR = out;
-    const snapshotPath = path.join(out, 'vscodroid-processes.json');
+    const snapshotPath = path.join(out, 'pocode-processes.json');
 
     monitor.start({ procRoot: proc });
     monitor.stop();
@@ -400,7 +400,7 @@ function checkSnapshotIsReplacedWhole(baseTmp) {
     );
     assert.deepStrictEqual(
         fs.readdirSync(out).filter((name) => name !== 'proc'),
-        ['vscodroid-processes.json'],
+        ['pocode-processes.json'],
         `the failed write left files beside the snapshot: ${fs.readdirSync(out).join(', ')}`,
     );
 
@@ -417,14 +417,14 @@ function checkSnapshotIsReplacedWhole(baseTmp) {
     monitor.stop();
     assert.deepStrictEqual(
         fs.readdirSync(out).filter((name) => name !== 'proc'),
-        ['vscodroid-processes.json'],
+        ['pocode-processes.json'],
         'a temporary file left behind by an interrupted write is still there after a completed ' +
             `scan, so one accumulates per kill: ${fs.readdirSync(out).join(', ')}`,
     );
 }
 
 /**
- * When preloaded into server-main.js via VSCODROID_PROCESS_MONITOR=1, the
+ * When preloaded into server-main.js via POCODE_PROCESS_MONITOR=1, the
  * monitor removes both its env flag and its --require option (in joined and
  * two-token forms) from process.execArgv so forked helpers and worker_threads
  * never inherit it and duplicate writes.
@@ -435,7 +435,7 @@ function checkPreloadStripsItself(baseTmp) {
     fs.writeFileSync(noopPreload, "'use strict';\n");
 
     const script = 'process.stdout.write(JSON.stringify({ ' +
-        'flag: process.env.VSCODROID_PROCESS_MONITOR ?? null, ' +
+        'flag: process.env.POCODE_PROCESS_MONITOR ?? null, ' +
         'execArgv: process.execArgv ' +
         '}));';
 
@@ -445,7 +445,7 @@ function checkPreloadStripsItself(baseTmp) {
     ]) {
         const res = spawnSync(process.execPath, [...args, '-e', script], {
             encoding: 'utf8',
-            env: { ...process.env, TMPDIR: out, VSCODROID_PROCESS_MONITOR: '1' },
+            env: { ...process.env, TMPDIR: out, POCODE_PROCESS_MONITOR: '1' },
             timeout: 10_000,
         });
         assert.strictEqual(res.status, 0, `${label} preload exited ${res.status}: ${res.stderr}`);
@@ -453,7 +453,7 @@ function checkPreloadStripsItself(baseTmp) {
         const observed = JSON.parse(jsonLine);
         assert.strictEqual(
             observed.flag, null,
-            `${label} preload left VSCODROID_PROCESS_MONITOR in process.env: ${JSON.stringify(observed)}`,
+            `${label} preload left POCODE_PROCESS_MONITOR in process.env: ${JSON.stringify(observed)}`,
         );
         assert.deepStrictEqual(
             observed.execArgv.filter((arg) => arg.includes('process-monitor') || arg === '--require'),
@@ -497,7 +497,7 @@ function checkSymlinkedBootstrapPath(baseTmp) {
     relocated.start({ procRoot: proc });
     relocated.stop();
 
-    const snapshot = JSON.parse(fs.readFileSync(path.join(out, 'vscodroid-processes.json'), 'utf8'));
+    const snapshot = JSON.parse(fs.readFileSync(path.join(out, 'pocode-processes.json'), 'utf8'));
     const type = (pid) => (snapshot.tree.find((e) => e.pid === pid) || {}).type;
     assert.strictEqual(
         type(2101), 'bootstrap',
@@ -510,7 +510,7 @@ function checkSymlinkedBootstrapPath(baseTmp) {
 }
 
 function main() {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vscodroid-monitor-'));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pocode-monitor-'));
     const proc = path.join(tmp, 'proc');
     process.env.TMPDIR = tmp;
 
@@ -741,7 +741,7 @@ function run(tmp, proc, signals) {
         [1062, ['/data/app/pkg/lib/arm64/libldmusl.so', '--library-path', '/data/user/0/com.pocode/files/usr/lib', '--preload', '/data/user/0/com.pocode/files/usr/lib/libclaude-proc.so', NODE, '/extensions/tsserver.js'], 'langserver'],
         [1063, ['-bash'], 'unknown'],
         [1064, ['/data/app/pkg/lib/arm64/libldmusl.so', '--preload'], 'unknown'],
-        [1065, ['/data/app/pkg/lib/arm64/libldmusl.so', '--preload=/data/user/0/com.pocode/files/usr/lib/libseccomp-shim.so', '/data/user/0/com.pocode/files/home/.vscodroid/extensions/anthropic.claude-code-2.1.112-linux-arm64/resources/native-binary/claude'], 'unknown'],
+        [1065, ['/data/app/pkg/lib/arm64/libldmusl.so', '--preload=/data/user/0/com.pocode/files/usr/lib/libseccomp-shim.so', '/data/user/0/com.pocode/files/home/.pocode/extensions/anthropic.claude-code-2.1.112-linux-arm64/resources/native-binary/claude'], 'unknown'],
         // Programs stored in the app's files directory as a device really starts them: the system loader is
         // argv[0] and the program argv[1]. Read as the loader, every one of these was 'unknown' and listed as
         // 'linker64', clangd included, so the one language server of the C/C++ toolchain was never marked idle.
@@ -788,7 +788,7 @@ function run(tmp, proc, signals) {
     monitor.start({ procRoot: proc });
     monitor.stop();
 
-    const snapshot = JSON.parse(fs.readFileSync(path.join(tmp, 'vscodroid-processes.json'), 'utf8'));
+    const snapshot = JSON.parse(fs.readFileSync(path.join(tmp, 'pocode-processes.json'), 'utf8'));
     const byPid = new Map(snapshot.tree.map((entry) => [entry.pid, entry]));
 
     for (const [pid, argv, want] of cases) {
@@ -927,7 +927,7 @@ function run(tmp, proc, signals) {
     } finally {
         Date.now = realNow;
     }
-    const later = JSON.parse(fs.readFileSync(path.join(tmp, 'vscodroid-processes.json'), 'utf8'));
+    const later = JSON.parse(fs.readFileSync(path.join(tmp, 'pocode-processes.json'), 'utf8'));
     const stillBusy = later.tree
         .filter((e) => e.type === 'langserver' && e.pid !== BUSY && e.idle !== true)
         .map((e) => e.pid);
@@ -973,7 +973,7 @@ function run(tmp, proc, signals) {
     // upgraded from that build may still hold. Written with the word that used
     // to mean "shed work", at the same instant as the scan above so the same
     // rows are idle and the busy one is still busy.
-    fs.writeFileSync(path.join(tmp, 'vscodroid-memory-pressure'), 'critical\n');
+    fs.writeFileSync(path.join(tmp, 'pocode-memory-pressure'), 'critical\n');
     Date.now = () => realNow() + 6 * 60 * 1000;
     try {
         monitor.start({ procRoot: proc });
@@ -981,7 +981,7 @@ function run(tmp, proc, signals) {
     } finally {
         Date.now = realNow;
     }
-    const pressured = JSON.parse(fs.readFileSync(path.join(tmp, 'vscodroid-processes.json'), 'utf8'));
+    const pressured = JSON.parse(fs.readFileSync(path.join(tmp, 'pocode-processes.json'), 'utf8'));
     const stillIdle = pressured.tree
         .filter((e) => e.type === 'langserver' && e.idle === true)
         .map((e) => e.pid);

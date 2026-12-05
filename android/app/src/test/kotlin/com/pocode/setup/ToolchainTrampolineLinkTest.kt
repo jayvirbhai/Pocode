@@ -94,8 +94,8 @@ class ToolchainTrampolineLinkTest {
             ApplicationInfo().apply { nativeLibraryDir = this@ToolchainTrampolineLinkTest.nativeLibDir }
         }
 
-        File(filesDir, "home/.vscodroid").mkdirs()
-        stateFile = File(filesDir, "home/.vscodroid/toolchains.json")
+        File(filesDir, "home/.pocode").mkdirs()
+        stateFile = File(filesDir, "home/.pocode/toolchains.json")
         tcBinDir = File(filesDir, "usr/libexec/tcbin")
     }
 
@@ -222,7 +222,7 @@ class ToolchainTrampolineLinkTest {
         uninstallSync.isAccessible = true
         uninstallSync.invoke(manager, "ruby")
 
-        val table = File(filesDir, "home/.vscodroid/toolchain-exec.tsv")
+        val table = File(filesDir, "home/.pocode/toolchain-exec.tsv")
         assertEquals(
             emptyList<String>(),
             table.readText().lines().filter { it.isNotEmpty() && !it.startsWith("xdg-open\t") },

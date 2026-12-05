@@ -791,12 +791,12 @@ class SplashActivity : AppCompatActivity() {
 
     private fun shouldShowPicker(): Boolean {
         if (downloadQueueRunning) return false
-        val prefs = getSharedPreferences("vscodroid", MODE_PRIVATE)
+        val prefs = getSharedPreferences("pocode", MODE_PRIVATE)
         return !prefs.getBoolean("toolchain_picker_shown", false)
     }
 
     private fun markPickerShown() {
-        getSharedPreferences("vscodroid", MODE_PRIVATE).edit() {
+        getSharedPreferences("pocode", MODE_PRIVATE).edit() {
             putBoolean("toolchain_picker_shown", true)
         }
     }
@@ -1304,7 +1304,7 @@ class SplashActivity : AppCompatActivity() {
      * appearance decided the toolchains permanently.
      *
      * There are two routes now. `saf-bridge` declares `browser`, so it reaches
-     * the relay, and its `VSCodroid: Manage Toolchains` command is the sender
+     * the relay, and its `Pocode: Manage Toolchains` command is the sender
      * that command never had. This shortcut is the other one, and it is the one
      * that survives a workbench that has not loaded: reaching this screen
      * matters most when the editor layer is the thing that is broken, which is

@@ -56,7 +56,7 @@ class ToolchainRepairBinariesTest {
         context = mockk(relaxed = true)
         every { context.filesDir } returns filesDir
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     @AfterEach
@@ -72,7 +72,7 @@ class ToolchainRepairBinariesTest {
         setExecutable(false, false)
     }
 
-    private fun stateFile() = File(filesDir, "home/.vscodroid/toolchains.json")
+    private fun stateFile() = File(filesDir, "home/.pocode/toolchains.json")
 
     /** A Ruby install as it is actually recorded, minus what this does not read. */
     private fun recordRuby() = stateFile().writeText(

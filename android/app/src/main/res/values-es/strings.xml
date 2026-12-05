@@ -69,7 +69,7 @@
          settings.json inside the editor, which is the surface this message is
          about to become reachable again, and a user who is not told which
          setting to look for has nothing to search on. -->
-    <string name="heap_override_suspended">El límite de memoria personalizado de settings.json se desactivó después de varios fallos seguidos. Cambia vscodroid.server.heapCeilingMb y reinicia la aplicación para probar otro valor.</string>
+    <string name="heap_override_suspended">El límite de memoria personalizado de settings.json se desactivó después de varios fallos seguidos. Cambia pocode.server.heapCeilingMb y reinicia la aplicación para probar otro valor.</string>
     <string name="notice_editor_away_from_home">Tu configuración y tus inicios de sesión no se cargaron porque otra aplicación está usando el puerto %1$d. Están a salvo: cierra esa aplicación, toca Detener servidor (o detén Pocode desde su notificación) y vuelve a abrirlo.</string>
     <!-- The figure is passed in rather than written here, and it is the
          SHORTFALL the refusal measured, not the size of the unpack: this asks
@@ -526,7 +526,7 @@
          quoted exactly as the palette lists it because the reader's next action
          is to type it, and it is the one part of this sentence a translator must
          leave in English. -->
-    <string name="storage_low_warning">Queda poco almacenamiento (%1$s disponible). Ejecuta \"VSCodroid: Manage Device Folder Storage\" desde la Paleta de comandos.</string>
+    <string name="storage_low_warning">Queda poco almacenamiento (%1$s disponible). Ejecuta \"Pocode: Manage Device Folder Storage\" desde la Paleta de comandos.</string>
 
     <!-- An Android System WebView older than the one this app is tested against.
          Both versions are arguments: the installed one is read off the device and

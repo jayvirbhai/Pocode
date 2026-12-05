@@ -108,10 +108,10 @@ class ToolchainExecTableTest {
             }
         }
 
-        File(filesDir, "home/.vscodroid").mkdirs()
-        stateFile = File(filesDir, "home/.vscodroid/toolchains.json")
-        execTable = File(filesDir, "home/.vscodroid/toolchain-exec.tsv")
-        envFile = File(filesDir, "home/.vscodroid/toolchain-env.sh")
+        File(filesDir, "home/.pocode").mkdirs()
+        stateFile = File(filesDir, "home/.pocode/toolchains.json")
+        execTable = File(filesDir, "home/.pocode/toolchain-exec.tsv")
+        envFile = File(filesDir, "home/.pocode/toolchain-env.sh")
     }
 
     @AfterEach
@@ -907,7 +907,7 @@ class ToolchainExecTableTest {
     private val remoteCliDir get() = File(filesDir, "server/vscode-reh/bin/remote-cli")
 
     private fun remoteCli(body: String = "#!/usr/bin/env sh\nshipped\n") =
-        File(remoteCliDir, "vscodroid").apply {
+        File(remoteCliDir, "pocode").apply {
             parentFile?.mkdirs()
             writeText(body)
         }
@@ -918,19 +918,19 @@ class ToolchainExecTableTest {
 
         regenerate()
 
-        val link = File(remoteCliDir, "vscodroid")
+        val link = File(remoteCliDir, "pocode")
         assertEquals(trampoline, Files.readSymbolicLink(link.toPath()).toString())
         // Beside the link and nowhere else: the script finds the server tree
         // from three dirnames of its own path.
-        val kept = File(remoteCliDir, "vscodroid.script")
+        val kept = File(remoteCliDir, "pocode.script")
         assertEquals("#!/usr/bin/env sh\nshipped\n", kept.readText(), "the shipped script was not kept")
         assertTrue(
-            tableLines().contains("vscodroid\t/system/bin/sh\t${kept.absolutePath}"),
+            tableLines().contains("pocode\t/system/bin/sh\t${kept.absolutePath}"),
             "no row runs the kept script through the shell:\n" + execTable.readText(),
         )
         assertFalse(
-            Files.exists(File(filesDir, "usr/libexec/tcbin/vscodroid").toPath(), LinkOption.NOFOLLOW_LINKS),
-            "vscodroid was put on PATH a second time",
+            Files.exists(File(filesDir, "usr/libexec/tcbin/pocode").toPath(), LinkOption.NOFOLLOW_LINKS),
+            "pocode was put on PATH a second time",
         )
     }
 
@@ -964,7 +964,7 @@ class ToolchainExecTableTest {
         File(npmBin, "npx-cli.js").writeText("#!/usr/bin/env node\n")
     }
 
-    private fun launcher(command: String) = File(filesDir, "home/.vscodroid/$command.sh")
+    private fun launcher(command: String) = File(filesDir, "home/.pocode/$command.sh")
 
     @Test
     fun `npm and npx are commands a program can start by name`() {
@@ -987,7 +987,7 @@ class ToolchainExecTableTest {
     /**
      * What the launcher runs, read off a stand-in for Node that prints what it was
      * given. It has to be the command the npm() function runs: the same script,
-     * `--prefer-offline` for npm and not for npx, VSCODROID_PLATFORM_FIX for that
+     * `--prefer-offline` for npm and not for npx, POCODE_PLATFORM_FIX for that
      * one process, and the platform-fix preload put back for a caller whose
      * environment lacks it, which is what a spawn from the extension host has.
      */
@@ -999,7 +999,7 @@ class ToolchainExecTableTest {
         File(nativeLibDir, "libnode.so").apply {
             writeText(
                 "#!/bin/sh\nfor a in \"\$@\"; do echo \"arg=\$a\"; done\n" +
-                    "echo \"fix=\$VSCODROID_PLATFORM_FIX\"\necho \"options=\$NODE_OPTIONS\"\n"
+                    "echo \"fix=\$POCODE_PLATFORM_FIX\"\necho \"options=\$NODE_OPTIONS\"\n"
             )
             setExecutable(true)
         }
@@ -1010,7 +1010,7 @@ class ToolchainExecTableTest {
             val builder = ProcessBuilder(listOf("/bin/sh", launcher(command).path) + args)
                 .redirectErrorStream(true)
             builder.environment().apply {
-                remove("VSCODROID_PLATFORM_FIX")
+                remove("POCODE_PLATFORM_FIX")
                 remove("NODE_OPTIONS")
                 if (nodeOptions != null) put("NODE_OPTIONS", nodeOptions)
             }

@@ -41,9 +41,9 @@ class OrphanedBundledSweepTest {
     private val bundledDir = "ms-python.python-2026.4.0"
     private val galleryDir = "ms-python.python-2026.5.0-universal"
 
-    private val extensionsDir by lazy { File(filesDir, "home/.vscodroid/extensions") }
+    private val extensionsDir by lazy { File(filesDir, "home/.pocode/extensions") }
     private val manifest by lazy { File(extensionsDir, "extensions.json") }
-    private val profiles by lazy { File(filesDir, "home/.vscodroid/data/User/profiles") }
+    private val profiles by lazy { File(filesDir, "home/.pocode/data/User/profiles") }
 
     @BeforeEach
     fun setUp() {

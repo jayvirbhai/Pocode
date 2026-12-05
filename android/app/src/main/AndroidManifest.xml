@@ -45,7 +45,7 @@
            adb shell dumpsys meminfo com.pocode -d | grep -A4 'App Summary'
          The renderer is a separate process and is not the subject here. -->
     <application
-        android:name=".VSCodroidApp"
+        android:name=".PocodeApp"
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -57,7 +57,7 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:hardwareAccelerated="true"
         android:largeHeap="true"
-        android:theme="@style/Theme.VSCodroid"
+        android:theme="@style/Theme.Pocode"
         tools:targetApi="34">
 
         <!-- Splash screen: shown during setup (first-run extraction, the
@@ -136,7 +136,7 @@
             android:name=".SplashActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|screenLayout|smallestScreenSize|uiMode"
-            android:theme="@style/Theme.VSCodroid">
+            android:theme="@style/Theme.Pocode">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -150,23 +150,23 @@
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|screenLayout|smallestScreenSize|uiMode|density"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.VSCodroid">
+            android:theme="@style/Theme.Pocode">
 
-            <!-- Extension callback relay: vscodroid://callback?data=... -->
+            <!-- Extension callback relay: pocode://callback?data=... -->
             <!-- Bridges localStorage gap between Chrome (callback.html) and WebView -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="vscodroid" android:host="callback" />
+                <data android:scheme="pocode" android:host="callback" />
             </intent-filter>
 
             <!-- No VIEW filter for file:// or content:// here, and that is deliberate.
                  Two of them used to advertise this app for about twenty source-file
                  extensions, and nothing ever opened one: handleIntent() called
-                 window.__vscodroid.onFileOpen, which has had no consumer since the
-                 initial commit. Choosing VSCodroid from "Open with" brought up the
+                 window.__pocode.onFileOpen, which has had no consumer since the
+                 initial commit. Choosing Pocode from "Open with" brought up the
                  editor on the default folder with no file, no message and nothing in
                  the log to attach to a bug report.
 
@@ -184,7 +184,7 @@
             android:name=".ToolchainActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity"
-            android:theme="@style/Theme.VSCodroid" />
+            android:theme="@style/Theme.Pocode" />
 
         <!-- Node.js server service: runs the Code - OSS server locally -->
         <service

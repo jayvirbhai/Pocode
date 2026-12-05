@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test
  * the language the editor comes up in.
  *
  * [EditorLocale.resolveTag] answers for both halves of the feature: the page's
- * request, arriving at `VSCodroidWebViewClient`, and the single bundle unpacked
+ * request, arriving at `PocodeWebViewClient`, and the single bundle unpacked
  * for the server process. So a wrong answer here is not a mistranslation, it is
  * either an editor in two languages at once or, far more likely, an editor in
  * English with nothing said about why.

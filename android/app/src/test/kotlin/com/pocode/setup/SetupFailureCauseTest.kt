@@ -172,7 +172,7 @@ class SetupFailureCauseTest {
     fun `a long unpack message with a deep path keeps the trailing errno cause`() {
         val deepMsg =
             "could not unpack bundled extension github.copilot-chat-0.43.2026033101: " +
-                "home/.vscodroid/extensions/github.copilot-chat-0.43.2026033101/node_modules/" +
+                "home/.pocode/extensions/github.copilot-chat-0.43.2026033101/node_modules/" +
                 "@github/copilot/node_modules/@ Sharp/some/very/deep/nested/file.js: " +
                 "open failed: ENOSPC (No space left on device)"
         assertTrue(deepMsg.length > FirstRunSetup.DETAIL_LIMIT)
@@ -222,7 +222,7 @@ class SetupFailureCauseTest {
      */
     @Test
     fun `a long message with one separator keeps a short reason at the tail`() {
-        val path = "server/vscode-reh/" + "deep/".repeat(30) + ".vscodroid-1a2b-rg.tmp~"
+        val path = "server/vscode-reh/" + "deep/".repeat(30) + ".pocode-1a2b-rg.tmp~"
         val failure = FirstRunSetup.describeFailure(
             "Extracting tools...", java.nio.file.FileSystemException(path, null, "No space left on device"),
         )

@@ -175,7 +175,7 @@ class ToolchainManifestSignatureTest {
         every { source.installingPackageName } returns "com.example.sideloader"
         every { packageManager.getInstallSourceInfo(any()) } returns source
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
 
         server = SignatureLoopbackServer()
         server.start()

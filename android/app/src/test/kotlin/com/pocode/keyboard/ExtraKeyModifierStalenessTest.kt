@@ -21,7 +21,7 @@ import java.io.File
  * The half that outlives the wrong shortcut is worse. This callback is the one
  * place a modifier is cleared without pushing the new value out, so after it
  * clears a flag the page has just been told is held, nothing corrects either
- * side: the row goes dark, `window.__vscodroid.ctrl` stays true, and the next
+ * side: the row goes dark, `window.__pocode.ctrl` stays true, and the next
  * ordinary character typed on the soft keyboard is cancelled by the interceptor
  * and dispatched as a chord instead, so `a` selects the whole document and the
  * character after it replaces the selection.

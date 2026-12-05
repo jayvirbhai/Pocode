@@ -45,7 +45,7 @@
 # thing describing the new behaviour was a CHANGELOG line.
 #
 # That half is now covered by something other than a row. build-vscode-oss.sh
-# writes vscodroid-patches.json into the tree it produces, recording the sha256
+# writes pocode-patches.json into the tree it produces, recording the sha256
 # of each patch's diff, and check-patch-fingerprints.py recomputes those hashes
 # from patches/ and compares. A tarball built from different patch text is
 # refused wherever that check runs, which includes the fetch and the Gradle
@@ -108,7 +108,7 @@
 0008 activitybar first gap|out/vs/code/browser/workbench/workbench.js|.getPropertyValue('--activity-bar-action-gap')
 0009 alpine target|out/server-main.js|Android: requesting the alpine target platform
 0010 moduleignore keep|-|edits build/.moduleignore, so its proof is the file surviving into the tree; verify-server-tree.py requires that path
-0011 walkthrough brand|out/nls.messages.js|Get Started with VSCodroid
+0011 walkthrough brand|out/nls.messages.js|Get Started with Pocode
 0012 callback route|out/server-main.js|==="/callback"
 0013 level grace|out/server-main.js|while another client is connected
 # 0014 gates on the CLAMPED change flags. The pattern is the negated pair the
@@ -150,12 +150,12 @@
 # literal, so neither is renamed.
 0017 menu pan ownership|out/vs/code/browser/workbench/workbench.js|closest('.monaco-submenu')
 0018 debug terminal env|out/vs/workbench/api/node/extensionHostProcess.js|unset ${
-0019 callback nonce|out/vs/code/browser/workbench/workbench.js|vscodroid-nonce=
+0019 callback nonce|out/vs/code/browser/workbench/workbench.js|pocode-nonce=
 0019 callback issuance|out/vs/code/browser/workbench/workbench.js|registerAuthCallback
 # 0019's readiness row is its own listener for the bridge's ready event. 0035 listens for the same event,
 # twice, so the event's name alone stayed matched with 0019's listener gone; the handler 0019 writes inline is its own.
-0019 callback readiness|out/vs/code/browser/workbench/workbench.js|'vscodroid-bridge-ready', () =>
-0019 callback document|out/vs/code/browser/workbench/workbench.js|__vscodroidCallbackDocumentId
+0019 callback readiness|out/vs/code/browser/workbench/workbench.js|'pocode-bridge-ready', () =>
+0019 callback document|out/vs/code/browser/workbench/workbench.js|__pocodeCallbackDocumentId
 # 0020 gates on the log line it adds, the only text in its hunk a minifier keeps:
 # the cut itself compiles to `&&!` against a renamed binding. workbench.js is
 # where WebAgentHostEnablementService lands, through workbench.web.main.internal.
@@ -369,7 +369,7 @@
 # 0031's pattern is the command id it adds. The literal is 0 times in the shipped
 # 1.139.1 workbench.js, so a match means the patch arrived. It cannot tell a patch
 # that kept the id and dropped the prompt; the manifest hash covers an edited patch.
-0031 open folder offers the system picker|out/vs/code/browser/workbench/workbench.js|vscodroid.openFolderFromDevice
+0031 open folder offers the system picker|out/vs/code/browser/workbench/workbench.js|pocode.openFolderFromDevice
 0031 open folder starts in projects, not in a device copy|out/vs/code/browser/workbench/workbench.js|saf-mirrors(
 
 # 0032's pattern is the name of the constant it adds. Member names survive the bundler
@@ -397,7 +397,7 @@
 0037 current startup state|out/vs/code/browser/workbench/workbench.js x3|loadedConfigurationGeneration
 0038 workspace resource publication|out/vs/code/browser/workbench/workbench.js x2|publishWorkspaceRoots
 0038 workspace publication caught|out/vs/code/browser/workbench/workbench.js x2|Could not publish workspace resource roots
-0039 editor listener run proof|out/server-main.js|vscodroid-server-proof
+0039 editor listener run proof|out/server-main.js|pocode-server-proof
 0040 wrapped terminal link row end|out/vs/code/browser/workbench/workbench.js|end.x : this._terminal.cols
 0041 narrow horizontal panel width|out/vs/code/browser/workbench/workbench.js|getMaximumEditorDimensions(this.layoutService.mainContainer).width
 0042 workspace folders list check|out/vs/code/browser/workbench/workbench.js x2|Array.isArray(this.workspaceConfiguration.getFolders())

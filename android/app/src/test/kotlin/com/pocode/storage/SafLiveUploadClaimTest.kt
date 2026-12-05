@@ -170,7 +170,7 @@ class SafLiveUploadClaimTest {
         mirrorFileExists()
         val other = File(filesDir, "saf-mirrors/abc123def456/other.md").apply { writeText("another edit") }.absolutePath
         val journal = File(filesDir, SafSyncEngine.UPLOADS_IN_FLIGHT_FILE)
-        val header = "#vscodroid-saf-uploads 1"
+        val header = "#pocode-saf-uploads 1"
         journal.writeText(listOf(header, other, "unwritten\\t" + SafSyncEngine.escapeRecordPath(path)).joinToString("\n"))
 
         assertEquals(setOf(other), engine.uploadsInFlight(), "the escaped mark of a retired line was read as a path")

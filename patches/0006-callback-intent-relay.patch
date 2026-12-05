@@ -36,7 +36,7 @@ diff --git a/src/vs/code/browser/workbench/callback.html b/src/vs/code/browser/w
  		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
  
 -		<title>Visual Studio Code</title>
-+		<title>VSCodroid</title>
++		<title>Pocode</title>
  
  		<!-- Scripts -->
  		<script>
@@ -89,7 +89,7 @@ diff --git a/src/vs/code/browser/workbench/callback.html b/src/vs/code/browser/w
 +				// time a timeout would fire.
 +				try {
 +					const payload = encodeURIComponent(JSON.stringify({ id: id, uri: uri }));
-+					window.location.href = 'intent://callback?data=' + payload + '#Intent;scheme=vscodroid;end';
++					window.location.href = 'intent://callback?data=' + payload + '#Intent;scheme=pocode;end';
 +				} catch (e) { }
 +			}
  		</script>
@@ -100,7 +100,7 @@ diff --git a/src/vs/code/browser/workbench/callback.html b/src/vs/code/browser/w
  	<body>
  		<span class="branding">
 -			Visual Studio Code
-+			VSCodroid
++			Pocode
  		</span>
  		<div class="message-container">
  			<div class="message">

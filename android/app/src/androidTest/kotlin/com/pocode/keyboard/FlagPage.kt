@@ -7,7 +7,7 @@ import android.webkit.ValueCallback
 import android.webkit.WebView
 
 /**
- * A page holding the three flags the row pushes, `window.__vscodroid`'s,
+ * A page holding the three flags the row pushes, `window.__pocode`'s,
  * and answering the row's poll from them a turn later, as a page does.
  * Nothing else of a page: no script it is sent is run.
  *
@@ -41,6 +41,6 @@ internal class FlagPage(context: Context) : WebView(context) {
 
     private companion object {
         /** `KeyInjector.setModifierState`'s script, which is the only push there is. */
-        val PUSH = Regex("""\.ctrl=(\w+),window\.__vscodroid\.alt=(\w+),window\.__vscodroid\.shift=(\w+)""")
+        val PUSH = Regex("""\.ctrl=(\w+),window\.__pocode\.alt=(\w+),window\.__pocode\.shift=(\w+)""")
     }
 }

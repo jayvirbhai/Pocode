@@ -46,11 +46,11 @@ class ToolchainManager(internal val context: Context) {
 
     internal val tag = "ToolchainManager"
     private val assetPackManager = AssetPackManagerFactory.getInstance(context)
-    internal val stateFile = File(context.filesDir, "home/.vscodroid/toolchains.json")
-    internal val envFile = File(context.filesDir, "home/.vscodroid/toolchain-env.sh")
+    internal val stateFile = File(context.filesDir, "home/.pocode/toolchains.json")
+    internal val envFile = File(context.filesDir, "home/.pocode/toolchain-env.sh")
 
     /** Where an install records the tree it is about to write before copying bytes into `usr/`. */
-    internal val installMarkerDir = File(context.filesDir, "home/.vscodroid/toolchain-installing")
+    internal val installMarkerDir = File(context.filesDir, "home/.pocode/toolchain-installing")
 
     internal fun installMarkerFile(packName: String) = File(installMarkerDir, "$packName.json")
 
@@ -58,7 +58,7 @@ class ToolchainManager(internal val context: Context) {
      * Persists a lightweight marker when a Play-delivered toolchain is uninstalled so launch
      * reconciliation retries pack removal instead of reinstalling a pack Play kept on disk.
      */
-    internal val packReleaseMarkerDir = File(context.filesDir, "home/.vscodroid/toolchain-uninstalled")
+    internal val packReleaseMarkerDir = File(context.filesDir, "home/.pocode/toolchain-uninstalled")
 
     /**
      * The two derived files that make a toolchain command reachable from something that is not bash.

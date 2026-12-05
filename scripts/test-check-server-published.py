@@ -42,7 +42,7 @@ def file_for(pattern):
 
 class Repo:
     def __init__(self, test):
-        scratch = tempfile.TemporaryDirectory(prefix="vscodroid-server-published-")
+        scratch = tempfile.TemporaryDirectory(prefix="pocode-server-published-")
         test.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name) / "repo"
         self.root.mkdir()

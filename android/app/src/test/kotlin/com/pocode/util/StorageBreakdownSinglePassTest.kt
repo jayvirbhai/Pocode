@@ -85,9 +85,9 @@ class StorageBreakdownSinglePassTest {
     @Test
     fun `getStorageBreakdown walks filesDir and cacheDir in a single pass with exact category totals`() {
         val serverFile = writeFile(filesDir, "server/bin/node.js", 100)
-        writeFile(filesDir, "home/.vscodroid/extensions/ext/main.js", 200)
-        writeFile(filesDir, "home/.vscodroid/data/User/settings.json", 300)
-        writeFile(filesDir, "home/.vscodroid/data/logs/server.log", 400)
+        writeFile(filesDir, "home/.pocode/extensions/ext/main.js", 200)
+        writeFile(filesDir, "home/.pocode/data/User/settings.json", 300)
+        writeFile(filesDir, "home/.pocode/data/logs/server.log", 400)
         writeFile(filesDir, "usr/bin/script.sh", 500)
         writeFile(filesDir, "saf-mirrors/0123456789ab/readme.md", 600)
         writeFile(filesDir, "projects/app/index.ts", 700)
@@ -98,7 +98,7 @@ class StorageBreakdownSinglePassTest {
 
         val cacheFile = writeFile(cacheDir, "npm-cache/pkg.tgz", 800)
         writeFile(cacheDir, "pip/wheel.whl", 90)
-        writeFile(cacheDir, "webview_vscodroid/cache.dat", 1_000)
+        writeFile(cacheDir, "webview_pocode/cache.dat", 1_000)
 
         val (entryVisits, rootOpens) = installVisitCounters()
 

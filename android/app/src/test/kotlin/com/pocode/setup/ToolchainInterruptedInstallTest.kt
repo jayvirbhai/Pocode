@@ -69,7 +69,7 @@ class ToolchainInterruptedInstallTest {
         every { context.cacheDir } returns File(filesDir, "cache")
         every { context.packageName } returns "com.pocode"
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     @AfterEach
@@ -93,7 +93,7 @@ class ToolchainInterruptedInstallTest {
 
     /** What an install writes before it copies a byte. */
     private fun plantMarker(pack: String, body: String): File =
-        File(filesDir, "home/.vscodroid/toolchain-installing/$pack.json").apply {
+        File(filesDir, "home/.pocode/toolchain-installing/$pack.json").apply {
             parentFile?.mkdirs()
             writeText(body)
         }
@@ -107,7 +107,7 @@ class ToolchainInterruptedInstallTest {
     }
 
     private fun record(body: String) =
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(body)
+        File(filesDir, "home/.pocode/toolchains.json").writeText(body)
 
     @Test
     fun `a tree no record names is reclaimed at the next launch`() {
@@ -202,7 +202,7 @@ class ToolchainInterruptedInstallTest {
         // directory JUnit is deleting. Failing here is deterministic; the flake
         // it replaces was not, and took the whole suite with it when it landed.
         assertTrue(
-            File(filesDir, "home/.vscodroid/toolchain-env.sh").exists(),
+            File(filesDir, "home/.pocode/toolchain-env.sh").exists(),
             "the pass had not reached regenerateDerivedFiles when this case ended, so it " +
                 "is still writing into the @TempDir that is about to be deleted",
         )

@@ -107,8 +107,8 @@ class DataDirectorySpellingTest {
         listOf(
             "$LEGACY_DATA/files/home/.ssh/id_ed25519",
             "$LEGACY_DATA/no_backup/secret-storage.key",
-            "$LEGACY_DATA/app_webview_vscodroid/Default/Local Storage/leveldb/000003.log",
-            "$LEGACY_DATA/files/home/.vscodroid/data/token",
+            "$LEGACY_DATA/app_webview_pocode/Default/Local Storage/leveldb/000003.log",
+            "$LEGACY_DATA/files/home/.pocode/data/token",
         ).forEach { assertEquals(ResourceOutcome.Refused, resourceOutcome(it, roots), "$it was published: $roots") }
         assertEquals(
             ResourceOutcome.Missing, resourceOutcome("$LEGACY_DATA/files/projects/app/diagram.png", roots),

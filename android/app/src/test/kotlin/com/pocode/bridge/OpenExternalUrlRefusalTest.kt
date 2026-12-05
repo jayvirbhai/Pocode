@@ -102,7 +102,7 @@ class OpenExternalUrlRefusalTest {
          */
         const val REMOTE =
             "https://github.com/login/oauth/authorize?client_id=abc" +
-                "&state=http%253A%252F%252F127.0.0.1%253A13337%252Fcallback%253Fvscode-reqid%253D707&vscodroid-nonce=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                "&state=http%253A%252F%252F127.0.0.1%253A13337%252Fcallback%253Fvscode-reqid%253D707&pocode-nonce=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 
         /** The id [REMOTE] carries, matched against what the window recorded. */
         const val REMOTE_REQUEST_ID = "707"
@@ -110,7 +110,7 @@ class OpenExternalUrlRefusalTest {
         /** A plain-http sign-in, the LAN shape that leaves through ACTION_VIEW. */
         const val REMOTE_HTTP =
             "http://192.168.1.50/signin?redirect_uri=" +
-                "http%3A%2F%2F127.0.0.1%3A13337%2Fcallback%3Fvscode-reqid%3D808&vscodroid-nonce=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                "http%3A%2F%2F127.0.0.1%3A13337%2Fcallback%3Fvscode-reqid%3D808&pocode-nonce=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 
         const val REMOTE_HTTP_REQUEST_ID = "808"
 
@@ -243,7 +243,7 @@ class OpenExternalUrlRefusalTest {
     fun `the Microsoft sign-in is launched with its whole callback in state`() {
         val handedOver = "https://login.microsoftonline.com/common/oauth2/v2.0/authorize" +
             "?client_id=abc&state=http://127.0.0.1:13337/callback%253Fvscode-reqid=606" +
-            "&vscodroid-nonce=${"a".repeat(32)}&vscode-scheme=vscodroid" +
+            "&pocode-nonce=${"a".repeat(32)}&vscode-scheme=pocode" +
             "&vscode-authority=vscode.microsoft-authentication"
 
         bridge.openExternalUrl(handedOver, security.getSessionToken())
@@ -258,7 +258,7 @@ class OpenExternalUrlRefusalTest {
      * `AuthTabWindow.arm()` is called before `launchUrl` on purpose -- a
      * browser that answers instantly could otherwise return before the window
      * it needs is open -- so a launch that then fails had already widened it.
-     * For ten minutes after that, a `vscodroid://callback` naming that request
+     * For ten minutes after that, a `pocode://callback` naming that request
      * is accepted from anything on the device, through an exported BROWSABLE
      * filter, for a sign-in nobody started. Nothing could tell before, because
      * the method could not report that the launch had failed.
@@ -283,12 +283,12 @@ class OpenExternalUrlRefusalTest {
         mockkConstructor(Intent::class)
         every { anyConstructed<Intent>().addFlags(any()) } returns mockk(relaxed = true)
         val prefix = "http://example.com/?vscode-reqid=1"
-        bridge.openExternalUrl("$prefix&vscodroid-nonce=${"b".repeat(32)}", security.getSessionToken())
+        bridge.openExternalUrl("$prefix&pocode-nonce=${"b".repeat(32)}", security.getSessionToken())
         bridge.openExternalUrl(prefix, security.getSessionToken())
         assertNull(AuthTabWindow.nonceFor("1"))
         assertNull(AuthTabWindow.armedAt("1"))
         assertTrue(bridge.registerAuthCallback("1", "a".repeat(32), "d".repeat(32), AuthTabWindow.pageGeneration(), security.getSessionToken()))
-        assertEquals("", bridge.openExternalUrl("$prefix&vscodroid-nonce=${"a".repeat(32)}", security.getSessionToken()))
+        assertEquals("", bridge.openExternalUrl("$prefix&pocode-nonce=${"a".repeat(32)}", security.getSessionToken()))
         assertEquals("a".repeat(32), AuthTabWindow.nonceFor("1"))
         assertEquals(1L, AuthTabWindow.armedAt("1"))
     }
@@ -315,7 +315,7 @@ class OpenExternalUrlRefusalTest {
         assertEquals("", bridge.openExternalUrl(address, security.getSessionToken()))
         every { context.startActivity(any()) } throws ActivityNotFoundException()
 
-        for (other in listOf(REMOTE_HTTP.substringBefore("&vscodroid-nonce="), REMOTE_HTTP.replace(original, "b".repeat(32)))) {
+        for (other in listOf(REMOTE_HTTP.substringBefore("&pocode-nonce="), REMOTE_HTTP.replace(original, "b".repeat(32)))) {
             assertEquals(NO_HANDLER, bridge.openExternalUrl(other, security.getSessionToken()))
             assertEquals(original, AuthTabWindow.nonceFor(REMOTE_HTTP_REQUEST_ID))
             assertEquals(1L, AuthTabWindow.armedAt(REMOTE_HTTP_REQUEST_ID))
@@ -380,7 +380,7 @@ class OpenExternalUrlRefusalTest {
         assertNull(
             AuthTabWindow.armedAt(REMOTE_REQUEST_ID),
             "a launch that threw left the callback window armed. For the next ten minutes any " +
-                "app on the device can post a vscodroid://callback naming that request and this " +
+                "app on the device can post a pocode://callback naming that request and this " +
                 "app will accept it, with no sign-in in flight to justify it.",
         )
     }
@@ -389,7 +389,7 @@ class OpenExternalUrlRefusalTest {
      * The app's own sign-in callback is refused, and refused before anything is
      * armed.
      *
-     * `vscodroid://callback` is the address the browser fires to hand a finished
+     * `pocode://callback` is the address the browser fires to hand a finished
      * sign-in back, and its VIEW filter is exported and BROWSABLE. Handing one to
      * this method used to arm every request id in it and then `startActivity` it,
      * so one call both opened the ten-minute window and delivered the callback
@@ -406,14 +406,14 @@ class OpenExternalUrlRefusalTest {
     @Test
     fun `the app's own sign-in callback is refused, and arms nothing`() {
         val callback = mockk<Uri>(relaxed = true)
-        every { callback.scheme } returns "vscodroid"
+        every { callback.scheme } returns "pocode"
         every { callback.host } returns "callback"
         every { Uri.parse(any()) } returns callback
 
         mockkObject(AuthTabWindow)
 
         val answer = bridge.openExternalUrl(
-            "vscodroid://callback?vscode-reqid=$OWN_CALLBACK_REQUEST_ID" +
+            "pocode://callback?vscode-reqid=$OWN_CALLBACK_REQUEST_ID" +
                 "&data=%7B%22id%22%3A%22$OWN_CALLBACK_REQUEST_ID%22%7D",
             security.getSessionToken(),
         )
@@ -519,7 +519,7 @@ class OpenExternalUrlRefusalTest {
     fun `an http address opened through the system browser arms the callback window`() {
         // The Custom Tabs branch is not the only way out: plain http, the LAN
         // dev-server shape this method exists to serve, goes through ACTION_VIEW.
-        // Both return by the same `vscodroid://callback`, and a window armed on
+        // Both return by the same `pocode://callback`, and a window armed on
         // one branch only refuses the other's return, a sign-in against a
         // self-hosted IdP over http then hangs with nothing said, because the
         // callback is judged against a window that was never opened.

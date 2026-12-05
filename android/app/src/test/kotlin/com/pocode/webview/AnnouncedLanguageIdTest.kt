@@ -23,7 +23,7 @@ class AnnouncedLanguageIdTest {
     @Test
     fun `the language handed to the page goes through languageId`() {
         val source = SourceScan.withoutComments(
-            SourceScan.read("src/main/kotlin/com/pocode/webview/VSCodroidWebViewClient.kt"),
+            SourceScan.read("src/main/kotlin/com/pocode/webview/PocodeWebViewClient.kt"),
         )
 
         assertTrue(

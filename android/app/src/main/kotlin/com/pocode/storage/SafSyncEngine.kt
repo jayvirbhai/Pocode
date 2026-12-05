@@ -57,7 +57,7 @@ import kotlin.concurrent.thread
  * see [keepsDeviceDocument].
  * External changes are picked up the next time the folder is opened, which is
  * the only refresh that exists: there is no "Refresh from device" action, and the one
- * in-app action on a mirror, "VSCodroid: Manage Device Folder Storage", removes the
+ * in-app action on a mirror, "Pocode: Manage Device Folder Storage", removes the
  * copy rather than refreshing it. Reopening also removes mirror files for documents
  * deleted on the device, under the conditions [reconcileDeletions] spells out, and
  * puts onto the device the files only the mirror has, under the conditions
@@ -936,7 +936,7 @@ class SafSyncEngine(internal val context: Context) {
      * Its own seam rather than a reuse of [onWriteBackFailed], because the two say
      * opposite things. That one means the app holds the only copy; this one means the
      * DEVICE does and the editor simply does not have the file, so a notice worded "the
-     * only copy is inside VSCodroid" would send the user looking after a file that is
+     * only copy is inside Pocode" would send the user looking after a file that is
      * safe where it is. A no-op by default for the reason that one is: no screen here.
      */
     internal var onDocumentsNotCopied: (Int, Boolean) -> Unit = { _, _ -> }
@@ -1158,7 +1158,7 @@ class SafSyncEngine(internal val context: Context) {
      * point: something is deleted once per deletion, and a user who recreates it and
      * deletes it again is owed the notice again. Spending that budget here also costs
      * the notice its owner needs, since the next save of a recreated name is refused
-     * as a write and is the one occasion on which "the only copy is inside VSCodroid"
+     * as a write and is the one occasion on which "the only copy is inside Pocode"
      * is both true and urgent.
      */
     internal fun keepUnread(
@@ -1704,7 +1704,7 @@ class SafSyncEngine(internal val context: Context) {
         @SuppressLint("UsableSpace")
         internal var defaultUsableSpaceOf: (File) -> Long = { it.usableSpace }
 
-        internal const val UPLOAD_JOURNAL_HEADER = "#vscodroid-saf-uploads 1"
+        internal const val UPLOAD_JOURNAL_HEADER = "#pocode-saf-uploads 1"
 
         /** What a journal line of a write that never handed the provider a stream is marked with; see [markUnwritten]. */
         internal const val UNWRITTEN_MARK = "unwritten\t"
@@ -1770,7 +1770,7 @@ class SafSyncEngine(internal val context: Context) {
          * beside the mirror rather than inside it, where nothing else in `saf-mirrors`
          * would ever look at it again.
          */
-        internal const val PARTIAL_SUFFIX = ".vscodroid-partial"
+        internal const val PARTIAL_SUFFIX = ".pocode-partial"
 
         /** The default for [outboundTurnWaitMs]. */
         internal const val OUTBOUND_TURN_WAIT_MS = 120_000L
@@ -2053,7 +2053,7 @@ class SafSyncEngine(internal val context: Context) {
          * leaves one sync copying while its replacement opens the same folder and starts
          * another.
          *
-         * Both used to write the same scratch path, `<name>.vscodroid-partial`, so one
+         * Both used to write the same scratch path, `<name>.pocode-partial`, so one
          * writer's rename into place carried the other writer's open stream with it and
          * the rest of that copy landed inside the finished mirror file, which
          * [recordIdentity] had already vouched for by then. Scratch names are unique per
@@ -2132,7 +2132,7 @@ class SafSyncEngine(internal val context: Context) {
          * [deviceChangedSinceRecord] answer false, the direction that loses an edit. A record
          * from before the digests reads here as it always did.
          */
-        internal const val RECORD_HEADER = "#vscodroid-saf-sync 2"
+        internal const val RECORD_HEADER = "#pocode-saf-sync 2"
 
         /**
          * A relative path as the record spells it: the tab, the two line breaks and the
@@ -2704,7 +2704,7 @@ class SafSyncEngine(internal val context: Context) {
                     // shouldWriteBack drops these for single-file events, and the
                     // recursion was the one route around it -- so a directory
                     // appearing while an editor held a `.swp`, or while a mirror
-                    // copy was still `.vscodroid-partial`, put that scratch file on
+                    // copy was still `.pocode-partial`, put that scratch file on
                     // the user's device folder under its temporary name, where
                     // nothing later removes it.
                     if (!isDir && isMachineTemporary(child.name)) continue

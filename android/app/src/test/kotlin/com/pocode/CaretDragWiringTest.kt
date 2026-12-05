@@ -73,12 +73,12 @@ class CaretDragWiringTest {
         val guard = SourceScan.scriptBody(source, "internal fun MainActivity.injectKeyboardGuard(")
         val script = SourceScan.scriptBody(source, "internal fun MainActivity.injectCaretDrag(")
         assertTrue(
-            script.contains("window.__vscodroidCaretDragged = true;"),
+            script.contains("window.__pocodeCaretDragged = true;"),
             "the script no longer marks the touch it takes, so the guard cannot tell a drag of " +
                 "a character from a tap",
         )
         assertTrue(
-            guard.contains("if (window.__vscodroidCaretDragged) return;"),
+            guard.contains("if (window.__pocodeCaretDragged) return;"),
             "the keyboard guard no longer lets a marked touch go by: a drag of a character or two " +
                 "travels no further than a tap, and the guard raises a held keyboard for a tap",
         )

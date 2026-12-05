@@ -1,6 +1,6 @@
 {
   "_comment": [
-    "The wheels VSCodroid mirrors, so that pip install of a package with a compiled",
+    "The wheels Pocode mirrors, so that pip install of a package with a compiled",
     "part can succeed on a device that has no compiler and cannot run one.",
     "",
     "Most entries are prebuilt Android wheels built by the Termux User Repository,",

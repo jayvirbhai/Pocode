@@ -395,7 +395,7 @@ class SetupAbortsOnIncompleteTreeTest {
 
     @Test
     fun `an upgrade that cannot replace a file under usr keeps the old copy and writes no completion record`() {
-        val prefs = context.getSharedPreferences("vscodroid_setup", Context.MODE_PRIVATE)
+        val prefs = context.getSharedPreferences("pocode_setup", Context.MODE_PRIVATE)
         var storedVersion = "1.0.0"
         var storedCode = 50
         every { prefs.getString(SETUP_VERSION_KEY, any()) } answers { storedVersion }

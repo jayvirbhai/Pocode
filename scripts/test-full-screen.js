@@ -111,7 +111,7 @@ function page({ on = false, token = 'session', bridge = true, times = 1, contain
     class Element {}
     class Document {}
     const context = vm.createContext({
-        window: { __vscodroid: token === null ? {} : { authToken: token } },
+        window: { __pocode: token === null ? {} : { authToken: token } },
         document,
         Element,
         Document,

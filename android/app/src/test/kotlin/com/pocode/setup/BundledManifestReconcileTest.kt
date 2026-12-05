@@ -21,15 +21,15 @@ import org.junit.jupiter.api.Test
  *
  * The only thing that separates them is whether this app has ever bundled that
  * identifier before, which is why the caller has to remember. Before it did, the
- * second case was treated as the first: `vscodroid.vscodroid-serve-network`
+ * second case was treated as the first: `pocode.pocode-serve-network`
  * shipped in v1.1.0 and was invisible to every user upgrading from v1.0.0, while
  * a clean install got it -- so no test on a fresh device could see it.
  */
 class BundledManifestReconcileTest {
 
-    private val welcome = "vscodroid.vscodroid-welcome"
-    private val safBridge = "vscodroid.vscodroid-saf-bridge"
-    private val serveNetwork = "vscodroid.vscodroid-serve-network"
+    private val welcome = "pocode.pocode-welcome"
+    private val safBridge = "pocode.pocode-saf-bridge"
+    private val serveNetwork = "pocode.pocode-serve-network"
 
     /** A marketplace extension this app bundles, which the user may remove for good. */
     private val python = "ms-python.python"
@@ -65,7 +65,7 @@ class BundledManifestReconcileTest {
     }
 
     /**
-     * VSCodroid's own extensions are not a removable preference. They carry the
+     * Pocode's own extensions are not a removable preference. They carry the
      * device folder picker, the toolchain screen and the editor defaults the app
      * contributes, so a removed one takes those with it and nothing inside the
      * editor can put it back.

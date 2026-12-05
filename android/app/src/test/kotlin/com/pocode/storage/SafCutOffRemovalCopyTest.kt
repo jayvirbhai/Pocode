@@ -54,9 +54,9 @@ class SafCutOffRemovalCopyTest : SafInitialSyncTestBase() {
         assertTrue(SafSyncEngine.isRemovalCaptureName(olderName()))
         for (other in listOf(
             "notes.txt",
-            "removed-1234.vscodroid-partial",
+            "removed-1234.pocode-partial",
             "removed-${UUID.randomUUID()}",
-            "removed-${UUID.randomUUID()}.vscodroid-partial.bak",
+            "removed-${UUID.randomUUID()}.pocode-partial.bak",
             "x${newName()}",
             "removed.local-${UUID.randomUUID()}.txt",
             "removed.local-${UUID.randomUUID()}".uppercase(),

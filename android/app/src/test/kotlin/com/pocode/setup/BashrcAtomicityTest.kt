@@ -55,12 +55,12 @@ class BashrcAtomicityTest {
 
     /** The v1.0.0 prompt shape: no versioned markers, `PS1` left empty. */
     private val legacyBashrc = """
-        # VSCodroid bash configuration
+        # Pocode bash configuration
         # Prompt via PROMPT_COMMAND
-        __vscodroid_prompt() {
+        __pocode_prompt() {
             echo -n "${'$'}PWD ${'$'} "
         }
-        PROMPT_COMMAND=__vscodroid_prompt
+        PROMPT_COMMAND=__pocode_prompt
         PS1=''
 
         export PROJECTS_DIR='/data/projects'
@@ -68,7 +68,7 @@ class BashrcAtomicityTest {
     """.trimIndent() + "\n"
 
     /** The marker the prompt rewrite writes, and the guard it reads back. */
-    private val currentMarker = ">>> vscodroid prompt"
+    private val currentMarker = ">>> pocode prompt"
 
     @BeforeEach
     fun setUp() {
@@ -281,7 +281,7 @@ class BashrcAtomicityTest {
 
         val written = bashrc.readText()
         assertTrue(
-            written.contains("__vscodroid_symlink_note()"),
+            written.contains("__pocode_symlink_note()"),
             "an install with the older wrappers never receives a change to them",
         )
         assertTrue(
@@ -315,7 +315,7 @@ class BashrcAtomicityTest {
 
         val written = bashrc.readText()
         assertTrue(
-            written.contains("__vscodroid_pip_explain()"),
+            written.contains("__pocode_pip_explain()"),
             "an install with the older pip wrappers never receives a change to them, so the " +
                 "line explaining why a compiled package cannot install here reaches nobody",
         )
@@ -350,11 +350,11 @@ pip3() { python3 -m pip "${'$'}@"; }
 
         val written = bashrc.readText()
         assertTrue(
-            written.contains("__vscodroid_pip_explain()"),
+            written.contains("__pocode_pip_explain()"),
             "an install with the previous pip block keeps telling a missing package it failed to build",
         )
         assertTrue(
-            written.lastIndexOf("pip() {") > written.indexOf("__vscodroid_pip_note()"),
+            written.lastIndexOf("pip() {") > written.indexOf("__pocode_pip_note()"),
             "the current pip definition does not come last, so the older one is what bash runs",
         )
     }
@@ -366,12 +366,12 @@ pip3() { python3 -m pip "${'$'}@"; }
 pip() {
     python3 -m pip "${'$'}@"
     local __pip_status=${'$'}?
-    [ ${'$'}__pip_status -eq 0 ] || __vscodroid_pip_note "${'$'}@"
+    [ ${'$'}__pip_status -eq 0 ] || __pocode_pip_note "${'$'}@"
     return ${'$'}__pip_status
 }
 pip3() { pip "${'$'}@"; }
-__vscodroid_pip_note() {
-    echo "vscodroid: if that failed while building a package, this device has no C" >&2
+__pocode_pip_note() {
+    echo "pocode: if that failed while building a package, this device has no C" >&2
 }
 """
 
@@ -387,7 +387,7 @@ __vscodroid_pip_note() {
 
         FirstRunSetup(context).createNpmWrappers()
 
-        assertFalse(bashrc.readText().contains("__vscodroid_pip_explain()"), "the user's pip() was overridden")
+        assertFalse(bashrc.readText().contains("__pocode_pip_explain()"), "the user's pip() was overridden")
     }
 
     /**
@@ -409,7 +409,7 @@ __vscodroid_pip_note() {
             FirstRunSetup(context).createNpmWrappers()
 
             assertFalse(
-                bashrc.readText().contains("__vscodroid_pip_explain()"),
+                bashrc.readText().contains("__pocode_pip_explain()"),
                 "the user's `$definition` was overridden",
             )
         }
@@ -448,7 +448,7 @@ __vscodroid_pip_note() {
         FirstRunSetup(context).createNpmWrappers()
 
         val written = bashrc.readText()
-        assertFalse(written.contains("__vscodroid_pip_explain()"), "the user's pip() was overridden")
+        assertFalse(written.contains("__pocode_pip_explain()"), "the user's pip() was overridden")
         assertTrue(written.contains("--user"), "the user's pip() was lost")
     }
 
@@ -860,7 +860,7 @@ __vscodroid_pip_note() {
     fun `a bashrc cut off after our header is cleared and written again`() {
         // The other shape an interrupted write leaves: our first line, and then
         // nothing that should have followed it.
-        bashrc.writeText("# VSCodroid bash configuration\n# >>> vscodroid prompt")
+        bashrc.writeText("# Pocode bash configuration\n# >>> pocode prompt")
 
         FirstRunSetup(context).repairTruncatedSetupFiles()
 
@@ -890,7 +890,7 @@ __vscodroid_pip_note() {
     fun `a plausible-looking partial file is left alone and not guessed at`() {
         // Has our header AND the export, so nothing here can tell it from a
         // complete file that the user later trimmed. Left as it is, on purpose.
-        val partial = "# VSCodroid bash configuration\nexport PROJECTS_DIR='/data/projects'\n"
+        val partial = "# Pocode bash configuration\nexport PROJECTS_DIR='/data/projects'\n"
         bashrc.writeText(partial)
 
         FirstRunSetup(context).repairTruncatedSetupFiles()

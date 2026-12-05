@@ -62,7 +62,7 @@ class FirstRunSetup(
     internal val bundledExtensionBytes: Long = BuildConfig.BUNDLED_EXTENSION_BYTES,
 ) {
     internal val tag = "FirstRunSetup"
-    private val prefs = context.getSharedPreferences("vscodroid_setup", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("pocode_setup", Context.MODE_PRIVATE)
 
     /**
      * Where [reportProgress] sends its updates, backed by [progressSink] so that
@@ -212,7 +212,7 @@ class FirstRunSetup(
         }
         val extensionsToExtract = if (bundledExtensions.isNotEmpty()) {
             bundledExtensionsToExtract(
-                File(context.filesDir, "home/.vscodroid/extensions"),
+                File(context.filesDir, "home/.pocode/extensions"),
                 bundledExtensions.toList(),
             )
         } else {
@@ -221,7 +221,7 @@ class FirstRunSetup(
         val destinations = listOf(
             "vscode-reh" to "server/vscode-reh",
             "usr" to "usr",
-            "extensions" to "home/.vscodroid/extensions",
+            "extensions" to "home/.pocode/extensions",
         ) + listOf("server.js", "process-monitor.js", "platform-fix.js", "dns-proxy.js", "xdg-open.js")
             .map { it to "server/$it" }
         var largestExistingFile = 0L
@@ -350,7 +350,7 @@ class FirstRunSetup(
      * ([hasUnredirectedParent]).
      */
     private fun sweepStrayExtractionTemps(): Long =
-        listOf("server", "usr", "home/.vscodroid/extensions")
+        listOf("server", "usr", "home/.pocode/extensions")
             .map { File(context.filesDir, it) }
             .filter { hasUnredirectedParent(it) }
             .sumOf { sweepStrayTempsUnder(it) }
@@ -741,7 +741,7 @@ class FirstRunSetup(
      * directory, for encrypted f2fs) was checked against one measurement taken by hand, and what it
      * asks for moves with every pin. Every first run is a measurement of it, on a filesystem this
      * project does not have in its test devices, and the line below is how one is read off a
-     * device: it names the filesystem and goes to logcat (`adb logcat -s VSCodroid.FirstRunSetup`),
+     * device: it names the filesystem and goes to logcat (`adb logcat -s Pocode.FirstRunSetup`),
      * which Copy Bug Report does not carry. [before] is the free space the pre-flight read, after
      * its cache reclaim, and what is read here is a device that other apps were also writing to,
      * so a run that wrote less than [MEASURABLE_PAYLOAD_BYTES] says nothing and is not reported.
@@ -762,10 +762,10 @@ class FirstRunSetup(
         val dirs = listOf(
             "home",
             "home/.ssh",
-            "home/.vscodroid",
-            "home/.vscodroid/extensions",
-            "home/.vscodroid/data/logs",
-            "home/.vscodroid/logs",
+            "home/.pocode",
+            "home/.pocode/extensions",
+            "home/.pocode/data/logs",
+            "home/.pocode/logs",
             "server",
             "usr/bin",
             "usr/lib",

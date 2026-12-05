@@ -14,7 +14,7 @@ import org.json.JSONObject
 /**
  * What proves a sign-in callback answers the launch this app made for it.
  *
- * The `vscodroid://callback` filter is exported and BROWSABLE, so any app on the
+ * The `pocode://callback` filter is exported and BROWSABLE, so any app on the
  * device and any page in any browser can fire it. Everything else the gate checks
  * is guessable from outside: the request id is a counter the workbench starts at
  * one for each page, and the window around it is ten minutes. So a caller that
@@ -36,7 +36,7 @@ class AuthCallbackSecretTest {
         mapOf(
             "id" to "1",
             "uri" to JSONObject(
-                mutableMapOf<String, Any>("scheme" to "vscodroid", "authority" to "ext")
+                mutableMapOf<String, Any>("scheme" to "pocode", "authority" to "ext")
                     .apply { query?.let { put("query", it) } },
             ),
         ),
@@ -90,10 +90,10 @@ class AuthCallbackSecretTest {
     fun `the secret is read out of the query the provider redirected to`() {
         assertEquals(
             ours,
-            callbackNonce(payload("code=abc&vscodroid-nonce=$ours&state=xyz")),
+            callbackNonce(payload("code=abc&pocode-nonce=$ours&state=xyz")),
             "the secret the callback carried was not found, so a real sign-in is refused",
         )
-        assertEquals(ours, callbackNonce(payload("vscodroid-nonce=$ours")))
+        assertEquals(ours, callbackNonce(payload("pocode-nonce=$ours")))
     }
 
     @Test
@@ -112,7 +112,7 @@ class AuthCallbackSecretTest {
             "a query that is not a string was read as one",
         )
         assertNull(
-            callbackNonce(payload("x-vscodroid-nonce=$ours")),
+            callbackNonce(payload("x-pocode-nonce=$ours")),
             "a parameter merely ending in the name was read as the secret",
         )
     }
@@ -129,10 +129,10 @@ class AuthCallbackSecretTest {
      */
     @Test
     fun `the parameter this app added does not travel on to the extension`() {
-        val relayed = callbackUriJson(payload("code=abc&vscodroid-nonce=$ours"))
+        val relayed = callbackUriJson(payload("code=abc&pocode-nonce=$ours"))
         assertEquals("code=abc", JSONObject(relayed!!).optString("query"))
         assertTrue(
-            JSONObject(callbackUriJson(payload("vscodroid-nonce=$ours"))!!).isNull("query"),
+            JSONObject(callbackUriJson(payload("pocode-nonce=$ours"))!!).isNull("query"),
             "a query holding nothing but the secret was relayed as an empty one",
         )
         assertEquals("code=abc", callbackQueryWithoutNonce("code=abc"))
@@ -141,9 +141,9 @@ class AuthCallbackSecretTest {
     @Test
     fun `the golden callback payload produces the exact stored value the Node suite feeds the provider`() {
         val goldenPayload =
-            """{"id":"1","uri":{"scheme":"vscodroid","authority":"example.test","path":"/auth","query":"code=golden-code&state=xyz&vscodroid-nonce=$ours","fragment":"done"}}"""
+            """{"id":"1","uri":{"scheme":"pocode","authority":"example.test","path":"/auth","query":"code=golden-code&state=xyz&pocode-nonce=$ours","fragment":"done"}}"""
         val goldenStoredValue =
-            """{"scheme":"vscodroid","authority":"example.test","path":"/auth","query":"code=golden-code&state=xyz","fragment":"done"}"""
+            """{"scheme":"pocode","authority":"example.test","path":"/auth","query":"code=golden-code&state=xyz","fragment":"done"}"""
         assertEquals(ours, callbackNonce(goldenPayload))
         val actual = JSONObject(callbackUriJson(goldenPayload)!!)
         val expected = JSONObject(goldenStoredValue)

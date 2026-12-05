@@ -1,0 +1,19 @@
+{
+  "displayName": "Pocode Ponte Android",
+  "description": "Comandi che raggiungono Android: cartelle del dispositivo, browser, chiavi SSH, spazio, informazioni",
+  "command.openFolderFromDevice": "Pocode: Apri una cartella dal dispositivo",
+  "command.openRecentFolder": "Pocode: Apri una cartella recente",
+  "command.openInBrowser": "Pocode: Apri nel browser",
+  "command.generateSshKey": "Pocode: Genera una chiave SSH",
+  "command.copySshPublicKey": "Pocode: Copia la chiave pubblica SSH",
+  "command.showStorageUsage": "Pocode: Mostra lo spazio usato",
+  "command.manageDeviceFolders": "Pocode: Gestisci lo spazio delle cartelle del dispositivo",
+  "command.clearCaches": "Pocode: Svuota le cache",
+  "command.manageToolchains": "Pocode: Gestisci le toolchain",
+  "command.toggleExtraKeyRow": "Pocode: Mostra o nascondi la riga di tasti extra",
+  "command.uiScale": "Pocode: Scala dell'interfaccia",
+  "command.about": "Pocode: Informazioni",
+  "command.copyBugReport": "Pocode: Copia il report di errore",
+  "command.runFile": "Pocode: Esegui file",
+  "viewsWelcome.explorer.deviceFolder": "Per lavorare su una cartella della memoria del dispositivo, ad esempio una cartella in Documents o Download, aprila dal dispositivo in modo che vengano mostrati anche i file che altre app vi hanno salvato.\n[Apri una cartella dal dispositivo](command:pocode.openFolderFromDevice)"
+}

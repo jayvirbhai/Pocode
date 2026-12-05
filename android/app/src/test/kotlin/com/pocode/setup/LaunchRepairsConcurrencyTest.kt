@@ -31,12 +31,12 @@ class LaunchRepairsConcurrencyTest {
     lateinit var root: File
 
     private val legacyBashrc = """
-        # VSCodroid bash configuration
+        # Pocode bash configuration
         # Prompt via PROMPT_COMMAND
-        __vscodroid_prompt() {
+        __pocode_prompt() {
             echo -n "${'$'}PWD ${'$'} "
         }
-        PROMPT_COMMAND=__vscodroid_prompt
+        PROMPT_COMMAND=__pocode_prompt
         PS1=''
         export PROJECTS_DIR='/data/projects'
         alias ll='ls -la'

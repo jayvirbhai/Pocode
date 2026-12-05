@@ -39,7 +39,7 @@ class SkippedExtensionSpaceTest {
     private val payload = ByteArray(6 * 1_048_576)
     private val payloadRead = AtomicLong()
     private val tree = linkedMapOf<String, ByteArray>()
-    private val extensions get() = File(filesDir, "home/.vscodroid/extensions")
+    private val extensions get() = File(filesDir, "home/.pocode/extensions")
     private val slack = FirstRunSetup.requiredExtractionBytes(0, 0, 0, 0)
     private val available = slack + 1_048_576
 

@@ -16,8 +16,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
 import com.pocode.keyboard.ExtraKeyRow
 import com.pocode.util.ServerReadyHelper
-import com.pocode.webview.VSCodroidWebChromeClient
-import com.pocode.webview.VSCodroidWebViewClient
+import com.pocode.webview.PocodeWebChromeClient
+import com.pocode.webview.PocodeWebViewClient
 import org.hamcrest.CoreMatchers.containsString
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -127,8 +127,8 @@ class MainActivityTest {
                     isAccessible = true
                 }.invoke(activity, 13337)
                 val view = activity.findViewById<WebView>(R.id.webView)
-                val client = view.webViewClient as VSCodroidWebViewClient
-                val chrome = view.webChromeClient as VSCodroidWebChromeClient
+                val client = view.webViewClient as PocodeWebViewClient
+                val chrome = view.webChromeClient as PocodeWebChromeClient
                 val mark = MainActivity::class.java.getDeclaredMethod("markAppNavigation").apply {
                     isAccessible = true
                 }

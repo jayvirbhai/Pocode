@@ -1,0 +1,19 @@
+{
+  "displayName": "Pocode Android Bridge",
+  "description": "Commands that reach Android: device folders, browser, SSH keys, storage, about",
+  "command.openFolderFromDevice": "Pocode: Open Folder from Device",
+  "command.openRecentFolder": "Pocode: Open Recent Folder",
+  "command.openInBrowser": "Pocode: Open in Browser",
+  "command.generateSshKey": "Pocode: Generate SSH Key",
+  "command.copySshPublicKey": "Pocode: Copy SSH Public Key",
+  "command.showStorageUsage": "Pocode: Show Storage Usage",
+  "command.manageDeviceFolders": "Pocode: Manage Device Folder Storage",
+  "command.clearCaches": "Pocode: Clear Caches",
+  "command.manageToolchains": "Pocode: Manage Toolchains",
+  "command.toggleExtraKeyRow": "Pocode: Toggle Extra Key Row",
+  "command.uiScale": "Pocode: UI Scale",
+  "command.about": "Pocode: About",
+  "command.copyBugReport": "Pocode: Copy Bug Report",
+  "command.runFile": "Pocode: Run File",
+  "viewsWelcome.explorer.deviceFolder": "To work on a folder in your device's storage, such as one in Documents or Download, open it from the device so that the files other apps saved in it show as well.\n[Open Folder from Device](command:pocode.openFolderFromDevice)"
+}

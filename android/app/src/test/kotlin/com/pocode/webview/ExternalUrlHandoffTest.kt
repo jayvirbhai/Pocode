@@ -53,7 +53,7 @@ import org.junit.jupiter.api.Test
  * Change the rule here and the cases below invert; that is the point of them
  * being written down rather than assumed.
  *
- * One address is refused, and it is not a destination: `vscodroid://callback`
+ * One address is refused, and it is not a destination: `pocode://callback`
  * is this app's own sign-in relay, and handed to `startActivity` it comes
  * straight back through the exported filter. Both exits refuse it, and the
  * cases after the pinned rule say why an allow-list is still not what that is.
@@ -80,7 +80,7 @@ class ExternalUrlHandoffTest {
 
     private lateinit var context: Context
     private lateinit var view: WebView
-    private lateinit var client: VSCodroidWebViewClient
+    private lateinit var client: PocodeWebViewClient
 
     private companion object {
         /**
@@ -91,7 +91,7 @@ class ExternalUrlHandoffTest {
          */
         const val SIGN_IN =
             "https://github.com/login/oauth/authorize?client_id=abc" +
-                "&state=http%253A%252F%252F127.0.0.1%253A13337%252Fcallback%253Fvscode-reqid%253D909&vscodroid-nonce=652e5a9f8c1d4b07a3e6f95204c8b71d"
+                "&state=http%253A%252F%252F127.0.0.1%253A13337%252Fcallback%253Fvscode-reqid%253D909&pocode-nonce=652e5a9f8c1d4b07a3e6f95204c8b71d"
 
         /** The id [SIGN_IN] carries. */
         const val SIGN_IN_REQUEST_ID = "909"
@@ -105,7 +105,7 @@ class ExternalUrlHandoffTest {
         const val SIGN_IN_WITH_SECRET =
             "https://github.com/login/oauth/authorize?client_id=abc" +
                 "&state=http%253A%252F%252F127.0.0.1%253A13337%252Fcallback" +
-                "%253Fvscode-reqid%253D909%2526vscodroid-nonce%253D$SIGN_IN_SECRET"
+                "%253Fvscode-reqid%253D909%2526pocode-nonce%253D$SIGN_IN_SECRET"
 
         /** A neighbouring id nothing here launched, and the one that must stay refused. */
         const val UNSOLICITED_REQUEST_ID = "910"
@@ -152,7 +152,7 @@ class ExternalUrlHandoffTest {
          */
         const val OWN_CALLBACK_REQUEST_ID = "911"
         const val OWN_CALLBACK =
-            "vscodroid://callback?data=%7B%22id%22%3A%22911%22%2C%22uri%22%3A%22x%22%7D" +
+            "pocode://callback?data=%7B%22id%22%3A%22911%22%2C%22uri%22%3A%22x%22%7D" +
                 "&vscode-reqid=911"
     }
 
@@ -191,7 +191,7 @@ class ExternalUrlHandoffTest {
 
     /**
      * The decision `MainActivity.receiveCallbackIntent` makes about an arriving
-     * `vscodroid://callback`, in the two steps it makes it in: a request this app
+     * `pocode://callback`, in the two steps it makes it in: a request this app
      * never launched has no reading, and a reading has to be inside the window.
      */
     private fun callbackWouldBeTaken(requestId: String): Boolean {
@@ -260,7 +260,7 @@ class ExternalUrlHandoffTest {
         view = mockk(relaxed = true)
         every { view.context } returns context
 
-        client = VSCodroidWebViewClient(
+        client = PocodeWebViewClient(
             allowedPort = { ALLOWED_PORT },
             resourceRules = noResourceRules(),
             openFolder = { null },
@@ -289,7 +289,7 @@ class ExternalUrlHandoffTest {
      * shown under either of the two clients a WebView wears. Only the bootstrap
      * one used to answer it, so on every session that had reached the editor the
      * button fell through to the branch below and was handed to a system that
-     * has no component for `vscodroid://retry-server`. The exception is caught
+     * has no component for `pocode://retry-server`. The exception is caught
      * and logged, so the only way off that page did nothing and said nothing.
      */
     @Test
@@ -300,7 +300,7 @@ class ExternalUrlHandoffTest {
         retried = false
 
         val handled = client.shouldOverrideUrlLoading(
-            view, request("vscodroid", "retry-server", -1, RETRY_URL)
+            view, request("pocode", "retry-server", -1, RETRY_URL)
         )
 
         assertTrue(handled, "the navigation was allowed to proceed")
@@ -325,7 +325,7 @@ class ExternalUrlHandoffTest {
         copied = false
 
         val handled = client.shouldOverrideUrlLoading(
-            view, request("vscodroid", "copy-diagnostics", -1, COPY_DIAGNOSTICS_URL)
+            view, request("pocode", "copy-diagnostics", -1, COPY_DIAGNOSTICS_URL)
         )
 
         assertTrue(handled, "the navigation was allowed to proceed")
@@ -345,9 +345,9 @@ class ExternalUrlHandoffTest {
         retried = false
         copied = false
 
-        val retry = client.shouldOverrideUrlLoading(view, request("vscodroid", "retry-server", -1, RETRY_URL))
+        val retry = client.shouldOverrideUrlLoading(view, request("pocode", "retry-server", -1, RETRY_URL))
         val diagnostics = client.shouldOverrideUrlLoading(
-            view, request("vscodroid", "copy-diagnostics", -1, COPY_DIAGNOSTICS_URL),
+            view, request("pocode", "copy-diagnostics", -1, COPY_DIAGNOSTICS_URL),
         )
 
         assertTrue(retry && diagnostics, "the navigation was left to proceed")
@@ -363,7 +363,7 @@ class ExternalUrlHandoffTest {
 
         client.shouldOverrideUrlLoading(
             view,
-            request("vscodroid", "copy-diagnostics", -1, COPY_DIAGNOSTICS_URL, fromMainFrame = false)
+            request("pocode", "copy-diagnostics", -1, COPY_DIAGNOSTICS_URL, fromMainFrame = false)
         )
 
         assertFalse(copied, "a page in an iframe put the server log on the clipboard")
@@ -382,7 +382,7 @@ class ExternalUrlHandoffTest {
         retried = false
 
         client.shouldOverrideUrlLoading(
-            view, request("vscodroid", "retry-server", -1, RETRY_URL, fromMainFrame = false)
+            view, request("pocode", "retry-server", -1, RETRY_URL, fromMainFrame = false)
         )
 
         assertFalse(retried, "a page in an iframe restarted the server")
@@ -394,7 +394,7 @@ class ExternalUrlHandoffTest {
         retried = false
 
         client.shouldOverrideUrlLoading(
-            view, request("vscodroid", "retry-server", -1, "$RETRY_URL?reload=1")
+            view, request("pocode", "retry-server", -1, "$RETRY_URL?reload=1")
         )
 
         assertFalse(retried, "a URL that only looks like the retry control was accepted")
@@ -478,7 +478,7 @@ class ExternalUrlHandoffTest {
     /**
      * The one address this route refuses, and the case above is its control:
      * a custom scheme still leaves, so this is not a filter on destinations.
-     * `vscodroid://callback` is not a destination in another app but this app's
+     * `pocode://callback` is not a destination in another app but this app's
      * own front door. Its VIEW filter is exported and BROWSABLE, so handing it
      * to `startActivity` delivers it straight back to `MainActivity`, and the
      * arming that precedes every main-frame launch would first open the window
@@ -496,14 +496,14 @@ class ExternalUrlHandoffTest {
     @Test
     fun `this app's own sign-in callback is refused rather than handed over`() {
         val handled = client.shouldOverrideUrlLoading(
-            view, request("vscodroid", "callback", -1, OWN_CALLBACK)
+            view, request("pocode", "callback", -1, OWN_CALLBACK)
         )
 
         assertTrue(handled, "the WebView was left to navigate to this app's own callback")
         verify(exactly = 0) { context.startActivity(any()) }
         assertNull(
             AuthTabWindow.armedAt(OWN_CALLBACK_REQUEST_ID),
-            "the page chose which vscodroid://callback this app will accept, and the " +
+            "the page chose which pocode://callback this app will accept, and the " +
                 "launch then posted it: the relay was opened and used in one step",
         )
         assertTrue(announced.isEmpty(), "a refusal is not a failed hand-off: announced $announced")
@@ -530,7 +530,7 @@ class ExternalUrlHandoffTest {
         val handled = client.shouldOverrideUrlLoading(
             view,
             request(
-                "vscodroid", "callback", -1, OWN_CALLBACK,
+                "pocode", "callback", -1, OWN_CALLBACK,
                 fromMainFrame = false, withGesture = true,
             ),
         )
@@ -547,7 +547,7 @@ class ExternalUrlHandoffTest {
      * launch. This one is the fallback underneath it, reached when the page
      * holds no session token yet, when the bridge reports no launch, and when
      * the workbench's own opener assigns `location.href` for a scheme that is
-     * not http or https. It recorded nothing, so the `vscodroid://callback` that
+     * not http or https. It recorded nothing, so the `pocode://callback` that
      * came back was judged against a window nobody had opened and refused in the
      * log, with no message anywhere: the sign-in simply never completed.
      *
@@ -590,13 +590,13 @@ class ExternalUrlHandoffTest {
     fun `a main-frame address cannot preseed a callback id the provider has not issued`() {
         val prefix = "https://example.com/?vscode-reqid=1"
         client.shouldOverrideUrlLoading(view, request("https", "example.com", -1,
-            "$prefix&vscodroid-nonce=${"b".repeat(32)}"))
+            "$prefix&pocode-nonce=${"b".repeat(32)}"))
         client.shouldOverrideUrlLoading(view, request("https", "example.com", -1, prefix))
         assertNull(AuthTabWindow.nonceFor("1"))
         assertNull(AuthTabWindow.armedAt("1"))
         AuthTabWindow.register("1", "a".repeat(32), "d".repeat(32), AuthTabWindow.pageGeneration())
         client.shouldOverrideUrlLoading(view, request("https", "example.com", -1,
-            "$prefix&vscodroid-nonce=${"a".repeat(32)}"))
+            "$prefix&pocode-nonce=${"a".repeat(32)}"))
         assertEquals("a".repeat(32), AuthTabWindow.nonceFor("1"))
         assertTrue(callbackWouldBeTaken("1"))
         assertFalse(callbackSecretWouldMatch("1", "b".repeat(32)))
@@ -791,8 +791,8 @@ class ExternalUrlHandoffTest {
     fun `the Microsoft sign-in is handed over with its whole callback in state`() {
         val handedOver = "https://login.microsoftonline.com/common/oauth2/v2.0/authorize" +
             "?client_id=abc&state=http://127.0.0.1:13337/callback%253F" +
-            "vscode-reqid=$SIGN_IN_REQUEST_ID&vscodroid-nonce=$SIGN_IN_SECRET" +
-            "&vscode-scheme=vscodroid&vscode-authority=vscode.microsoft-authentication"
+            "vscode-reqid=$SIGN_IN_REQUEST_ID&pocode-nonce=$SIGN_IN_SECRET" +
+            "&vscode-scheme=pocode&vscode-authority=vscode.microsoft-authentication"
         val repaired = encodeCallbackState(handedOver)
         mockkStatic(Uri::class)
         try {
@@ -819,7 +819,7 @@ class ExternalUrlHandoffTest {
      * The record is written before the launch, because the launch hands off to
      * another process. So a launch that then threw has already opened the window
      * for the ids it named, and for the next ten minutes any app on the device
-     * can post a `vscodroid://callback` naming one of them, through an exported
+     * can post a `pocode://callback` naming one of them, through an exported
      * BROWSABLE filter, for a sign-in that never started.
      */
     @Test
@@ -878,7 +878,7 @@ class ExternalUrlHandoffTest {
         verify(exactly = 0) { context.startActivity(any()) }
         assertFalse(
             callbackWouldBeTaken(SIGN_IN_REQUEST_ID),
-            "a frame this app does not vouch for chose which vscodroid://callback the app " +
+            "a frame this app does not vouch for chose which pocode://callback the app " +
                 "will accept. The filter is exported and BROWSABLE, so that is a sign-in " +
                 "the user never started being taken from whatever is on the device.",
         )
@@ -918,7 +918,7 @@ class ExternalUrlHandoffTest {
         verify(exactly = 1) { context.startActivity(any()) }
         assertFalse(
             callbackWouldBeTaken(SIGN_IN_REQUEST_ID),
-            "a frame this app does not vouch for chose which vscodroid://callback the app " +
+            "a frame this app does not vouch for chose which pocode://callback the app " +
                 "will accept. The filter is exported and BROWSABLE, so that is a sign-in " +
                 "the user never started being taken from whatever is on the device.",
         )
@@ -1082,7 +1082,7 @@ class ExternalUrlHandoffTest {
             AuthTabWindow.armedReadings().contains(LAUNCHED_AT),
             "following a documentation link recorded a launch. Every external link in the " +
                 "editor arrives here, so recording them all reopens the window an unsolicited " +
-                "vscodroid://callback is taken in.",
+                "pocode://callback is taken in.",
         )
     }
 
@@ -1223,7 +1223,7 @@ class ExternalUrlHandoffTest {
         retried = false
 
         client.shouldOverrideUrlLoading(
-            view, request("vscodroid", "retry-server", -1, RETRY_URL)
+            view, request("pocode", "retry-server", -1, RETRY_URL)
         )
 
         assertTrue(retried, "the retry branch did not run")
@@ -1270,7 +1270,7 @@ class ExternalUrlHandoffTest {
     @Test
     fun `this app's own callback refused is reported as declined`() {
         val handled = client.shouldOverrideUrlLoading(
-            view, request("vscodroid", "callback", -1, OWN_CALLBACK)
+            view, request("pocode", "callback", -1, OWN_CALLBACK)
         )
 
         assertTrue(handled)
@@ -1330,7 +1330,7 @@ class ExternalUrlHandoffTest {
     fun `an unissued sign-in address after bootstrap completes is refused with SignInRefused`() {
         val unissued = "https://github.com/login/oauth/authorize?client_id=abc" +
             "&state=http%253A%252F%252F127.0.0.1%253A13337%252Fcallback" +
-            "%253Fvscode-reqid%253D999%2526vscodroid-nonce%253D" + "f".repeat(32)
+            "%253Fvscode-reqid%253D999%2526pocode-nonce%253D" + "f".repeat(32)
 
         val handled = client.shouldOverrideUrlLoading(
             view,

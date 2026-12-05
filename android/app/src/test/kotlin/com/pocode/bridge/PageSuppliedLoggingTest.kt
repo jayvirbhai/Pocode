@@ -444,7 +444,7 @@ class PageSuppliedLoggingTest {
      *
      * The message is redacted and the exception is handed over anyway, and the
      * exception's own message repeats the value. This is the live defect that was
-     * found one file over, in `VSCodroidWebViewClient`, which this class does not
+     * found one file over, in `PocodeWebViewClient`, which this class does not
      * read; the rule is expressed here so a bridge method cannot acquire it.
      */
     @Test

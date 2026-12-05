@@ -15,7 +15,7 @@ import com.pocode.keyboard.KeyInjector
 import com.pocode.keyboard.KeyboardDismissal
 import com.pocode.storage.SafStorageManager
 import com.pocode.util.Logger
-import com.pocode.webview.VSCodroidWebViewClient
+import com.pocode.webview.PocodeWebViewClient
 import org.json.JSONObject
 import kotlin.concurrent.thread
 import kotlinx.coroutines.launch
@@ -23,7 +23,7 @@ import androidx.core.content.edit
 
 internal fun MainActivity.injectBridgeToken() {
     val targetView = webView ?: return
-    val client = targetView.webViewClient as? VSCodroidWebViewClient ?: return
+    val client = targetView.webViewClient as? PocodeWebViewClient ?: return
     val page = client.authPage(targetView) ?: return
     val token = JSONObject.quote(securityManager.getSessionToken())
     val origin = JSONObject.quote(page.origin)
@@ -32,11 +32,11 @@ internal fun MainActivity.injectBridgeToken() {
         (function() {
             if (window !== window.top || location.origin !== $origin || location.pathname !== '/') return null;
             if (!AndroidBridge.isAuthPageCurrent($token, $generation)) return null;
-            var metadata = window.__vscodroid = window.__vscodroid || {};
+            var metadata = window.__pocode = window.__pocode || {};
             metadata.authToken = $token;
             metadata.pageGeneration = $generation;
             metadata.authCallbacksReady = true;
-            window.dispatchEvent(new Event('vscodroid-bridge-ready'));
+            window.dispatchEvent(new Event('pocode-bridge-ready'));
             return [$generation, metadata.authCallbacksReady === true];
         })();
     """.trimIndent()) { result ->
@@ -110,7 +110,7 @@ internal fun MainActivity.injectSafeAreaCSS() {
     webView?.evaluateJavascript(
         """
         (function() {
-            if (document.getElementById('vscodroid-safe-area-css')) return;
+            if (document.getElementById('pocode-safe-area-css')) return;
 
             // Ensure viewport-fit=cover meta tag exists
             var meta = document.querySelector('meta[name="viewport"]');
@@ -127,9 +127,9 @@ internal fun MainActivity.injectSafeAreaCSS() {
             }
 
             var style = document.createElement('style');
-            style.id = 'vscodroid-safe-area-css';
+            style.id = 'pocode-safe-area-css';
             style.textContent = [
-                '/* VSCodroid: Safe area padding for round-corner devices */',
+                '/* Pocode: Safe area padding for round-corner devices */',
                 '.part.activitybar {',
                 '  padding-left: env(safe-area-inset-left, 0px);',
                 '  padding-top: env(safe-area-inset-top, 0px);',
@@ -212,7 +212,7 @@ internal fun MainActivity.applyEditorLanguage() {
  * memory, so every sign-in and API key was gone after the app was closed,
  * reloaded after five minutes in the background, or recovered from a crash.
  * With it, the workbench seals them into its localStorage with a key it asks
- * [VSCodroidWebViewClient] for. Set on every load for the reason the language
+ * [PocodeWebViewClient] for. Set on every load for the reason the language
  * cookie is: it is how the first load of a new process gets it.
  *
  * A missing cookie costs that one session its persistence and nothing more:
@@ -223,7 +223,7 @@ internal fun MainActivity.applySecretStorage() {
     try {
         CookieManager.getInstance().apply {
             setAcceptCookie(true)
-            setCookie("http://127.0.0.1/", VSCodroidWebViewClient.secretStorageCookie())
+            setCookie("http://127.0.0.1/", PocodeWebViewClient.secretStorageCookie())
         }
     } catch (e: Exception) {
         Logger.w(tag, "Could not switch on persistent secret storage: ${e.message}")
@@ -350,7 +350,7 @@ internal fun MainActivity.applySecretStorage() {
  * on a focused editable element, so the next scroll of the file brought it
  * back. [ExtraKeyRow] reports the keyboard going down from its inset
  * listener, and half a second later, if it is still away,
- * `window.__vscodroidKeyboardDismissed` puts the hold back on every host that
+ * `window.__pocodeKeyboardDismissed` puts the hold back on every host that
  * is not composing, which leaves a tap on text as the only way up again. A keyboard that went down because this script held it, or
  * because a touch outside text took focus away, finds nothing to change,
  * except a host that was still composing at that touch: apply() skipped it
@@ -488,7 +488,7 @@ internal fun MainActivity.applySecretStorage() {
  *
  * The same script ends a word the keyboard is still composing when a key or
  * a tap moves the editor's caret, or when [onConfigurationChanged] asks for it on a turn of
- * the screen (`window.__vscodroidFinishCompositionOnTurn`, through
+ * the screen (`window.__pocodeFinishCompositionOnTurn`, through
  * [finishKeyboardCompositionOnTurn]). Chromium
  * keeps an EditContext composition's range where it was when the page moves
  * the selection (crbug 379170477), so with a keyboard that composes, moving
@@ -503,7 +503,7 @@ internal fun MainActivity.applySecretStorage() {
  * types a character (below), from a window capture `keydown`, whatever
  * sends them, for the editor's own `-monaco-gesturetap` and
  * `-monaco-gesturecontextmenu` (a long press) inside `.monaco-editor`, and
- * for `window.__vscodroidFinishComposition`;
+ * for `window.__pocodeFinishComposition`;
  * only for a focused host that has an `editContext` and is in the script's
  * `composing` set, and with `reapplying` set, so the focus handler leaves
  * the refocus and `inputmode` alone.
@@ -595,8 +595,8 @@ internal fun MainActivity.injectKeyboardGuard() {
     webView?.evaluateJavascript(
         """
         (function() {
-            if (window.__vscodroidKeyboardGuard) return;
-            window.__vscodroidKeyboardGuard = true;
+            if (window.__pocodeKeyboardGuard) return;
+            window.__pocodeKeyboardGuard = true;
             // What counts as aiming at text: anywhere inside an editor, and
             // any real input, which covers the Command Palette, the find
             // widget and every extension form.
@@ -761,7 +761,7 @@ internal fun MainActivity.injectKeyboardGuard() {
             // dispatch, and only with the keyboard up: typing on a hardware
             // keyboard is no reason to bring the soft keyboard up.
             document.addEventListener('beforeinput', function(e) {
-                if (e.isTrusted && window.__vscodroidImeVisible && e.target && e.target.closest && e.target.closest(TEXT)) aimedAtText = true;
+                if (e.isTrusted && window.__pocodeImeVisible && e.target && e.target.closest && e.target.closest(TEXT)) aimedAtText = true;
             }, true);
             // An empty commit ends an EditContext composition without a
             // compositionend, and a host left in the set is one apply()
@@ -810,7 +810,7 @@ internal fun MainActivity.injectKeyboardGuard() {
             // is: up, over an editor that takes typing, and not being taken
             // down by this script.
             function keepsTheKeyboard(element) {
-                return window.__vscodroidImeVisible && element !== heldAtFocus && writable(element);
+                return window.__pocodeImeVisible && element !== heldAtFocus && writable(element);
             }
             function apply(element) {
                 watch(element);
@@ -870,7 +870,7 @@ internal fun MainActivity.injectKeyboardGuard() {
             function hideTheKeyboard() {
                 restorePolicy();
                 var host = document.activeElement;
-                if (!window.__vscodroidImeVisible || !navigator.virtualKeyboard ||
+                if (!window.__pocodeImeVisible || !navigator.virtualKeyboard ||
                     !host || !host.matches || !host.matches(EDITING_HOST)) return;
                 host.virtualKeyboardPolicy = 'manual';
                 manualHost = host;
@@ -881,7 +881,7 @@ internal fun MainActivity.injectKeyboardGuard() {
                 if (!manualHost) return;
                 manualHost.virtualKeyboardPolicy = 'auto';
                 manualHost = null;
-                if (window.__vscodroidImeVisible === false && !aimedAtText) applyAll();
+                if (window.__pocodeImeVisible === false && !aimedAtText) applyAll();
             }
             // Whether the workbench's own touch gesture took the touch as a
             // tap. The activity bar, the status bar and the tabs act on that
@@ -967,7 +967,7 @@ internal fun MainActivity.injectKeyboardGuard() {
                 // down below, and the dismissal hook then holds that host.
                 var focused = document.activeElement;
                 document.querySelectorAll(EDITING_HOST).forEach(function(element) {
-                    if (element !== focused || !window.__vscodroidImeVisible) apply(element);
+                    if (element !== focused || !window.__pocodeImeVisible) apply(element);
                 });
             }, true);
             document.addEventListener('pointerup', function(e) {
@@ -998,7 +998,7 @@ internal fun MainActivity.injectKeyboardGuard() {
                 // A caret drag of a character or two travels no further than a tap
                 // does. injectCaretDrag marks the touch it takes, and a touch that
                 // moved the caret is not a request for the keyboard.
-                if (window.__vscodroidCaretDragged) return;
+                if (window.__pocodeCaretDragged) return;
                 // So does a long press, which asked for a menu and not a
                 // keyboard. Both event timestamps come from the same clock,
                 // so this is a duration and not a wall-clock read.
@@ -1060,7 +1060,7 @@ internal fun MainActivity.injectKeyboardGuard() {
                     return;
                 }
                 if (aimedAtText && writable(target)) { target.removeAttribute('inputmode'); return; }
-                if (window.__vscodroidImeVisible) heldAtFocus = target;
+                if (window.__pocodeImeVisible) heldAtFocus = target;
                 if (target.getAttribute('inputmode') === 'none') return;
                 target.setAttribute('inputmode', 'none');
                 reapplying = true;
@@ -1102,7 +1102,7 @@ internal fun MainActivity.injectKeyboardGuard() {
                 refocusing = null;
                 reapplying = false;
             }
-            window.__vscodroidFinishComposition = finishComposition;
+            window.__pocodeFinishComposition = finishComposition;
             function turnUnchanged() {
                 if (!compositionTurn) return false;
                 var element = compositionTurn.element;
@@ -1162,7 +1162,7 @@ internal fun MainActivity.injectKeyboardGuard() {
             // either input connection. Finish in the task after such an event
             // so a commit and its compositionend complete first, while any
             // change to text or selection cancels the turn.
-            window.__vscodroidFinishCompositionOnTurn = function(start) {
+            window.__pocodeFinishCompositionOnTurn = function(start) {
                 var element = document.activeElement;
                 if (start) {
                     cancelCompositionTurn();
@@ -1360,14 +1360,14 @@ internal fun MainActivity.injectKeyboardGuard() {
             // the half second always could.
             var RECENT_FOCUS_MS = 4000;
             var lateCheck = 0;
-            var imeVisible = window.__vscodroidImeVisible;
+            var imeVisible = window.__pocodeImeVisible;
             var stamp = 0;
             var hiddenAt = imeVisible === false ? ++stamp : 0;
             var letUpAt = 0;
             function cancelLateCheck() {
                 if (lateCheck) { clearTimeout(lateCheck); lateCheck = 0; }
             }
-            Object.defineProperty(window, '__vscodroidImeVisible', {
+            Object.defineProperty(window, '__pocodeImeVisible', {
                 configurable: true,
                 enumerable: true,
                 get: function() { return imeVisible; },
@@ -1386,7 +1386,7 @@ internal fun MainActivity.injectKeyboardGuard() {
                 holdAfterComposition = null;
                 cancelLateCheck();
             });
-            window.__vscodroidKeyboardDismissed = function(byPerson, gestureAtMs) {
+            window.__pocodeKeyboardDismissed = function(byPerson, gestureAtMs) {
                 cancelLateCheck();
                 if (hiddenAt && hiddenAt < letUpAt) return;
                 heldAtFocus = null;
@@ -1398,7 +1398,7 @@ internal fun MainActivity.injectKeyboardGuard() {
                     if (wait > 0) {
                         lateCheck = setTimeout(function() {
                             lateCheck = 0;
-                            if (window.__vscodroidImeVisible === false) window.__vscodroidKeyboardDismissed();
+                            if (window.__pocodeImeVisible === false) window.__pocodeKeyboardDismissed();
                         }, Math.ceil(wait));
                         return;
                     }
@@ -1477,7 +1477,7 @@ internal fun MainActivity.injectKeyboardGuard() {
  * be styled from the page: the host is created with `:host { all: initial }`
  * and copies only VS Code's own menu CSS into itself, so the stylesheet
  * [injectTouchTargetCSS] installs never reaches it (measured:
- * `#vscodroid-touch-css` absent from the root, its 40px floor not applied,
+ * `#pocode-touch-css` absent from the root, its 40px floor not applied,
  * the label `display: block`). A sheet adopted by the shadow root is the
  * one channel in, and it is added as the root is created by wrapping
  * `attachShadow` on the host the workbench names, plus once for a host
@@ -1485,7 +1485,7 @@ internal fun MainActivity.injectKeyboardGuard() {
  * injected this script has already attached its shadow root through the
  * unwrapped `attachShadow`. A folder switch is a new document with no
  * hosts in it, and a second run in the same document returns at the
- * `__vscodroidTouchContextMenu` guard. The
+ * `__pocodeTouchContextMenu` guard. The
  * rule mirrors the light-DOM one beside the context-view rules in
  * [injectTouchTargetCSS], and `TouchContextMenuWiringTest` holds the two
  * to the same text.
@@ -1497,9 +1497,9 @@ internal fun MainActivity.injectTouchContextMenu() {
             // A new document starts without the keyboard's state; the last one
             // reported is carried in. Unknown stays unset.
             var reported = ${extraKeyRow?.imeVisible?.toString() ?: "undefined"};
-            if (reported !== undefined) window.__vscodroidImeVisible = reported;
-            if (window.__vscodroidTouchContextMenu) return;
-            window.__vscodroidTouchContextMenu = true;
+            if (reported !== undefined) window.__pocodeImeVisible = reported;
+            if (window.__pocodeTouchContextMenu) return;
+            window.__pocodeTouchContextMenu = true;
             var EDITING_HOST = '.native-edit-context, .monaco-editor textarea.inputarea, .xterm-helper-textarea';
             var COARSE = '(pointer: coarse)';
             // The rule reaches both kinds of menu: a light-DOM one through the
@@ -1534,7 +1534,7 @@ internal fun MainActivity.injectTouchContextMenu() {
                 // `!== false`: until the keyboard's state has been reported,
                 // refuse as before.
                 if (held && held.matches && held.matches(EDITING_HOST) &&
-                    window.__vscodroidImeVisible !== false &&
+                    window.__pocodeImeVisible !== false &&
                     inMenu(this) && window.matchMedia(COARSE).matches) {
                     return;
                 }
@@ -1573,10 +1573,10 @@ internal fun MainActivity.injectTouchContextMenu() {
             document.addEventListener('-monaco-gesturetap', function(e) {
                 var origin = e.initialTarget;
                 if (origin && origin.closest && origin.closest('.menubar-menu-items-holder')) {
-                    e.__vscodroidMenuItemTap = true;
+                    e.__pocodeMenuItemTap = true;
                 }
                 var target = e.target;
-                if (e.__vscodroidMenuItemTap && target && target.classList &&
+                if (e.__pocodeMenuItemTap && target && target.classList &&
                     target.classList.contains('menubar-menu-button')) {
                     e.stopImmediatePropagation();
                 }
@@ -1610,7 +1610,7 @@ internal fun MainActivity.injectTouchContextMenu() {
                 // menu never showed it: the synthetic event is not `composed`,
                 // so it does not leave the shadow tree, which is why the editor
                 // menu closed correctly while the terminal's did not.
-                if (e.__vscodroidForwarded) return;
+                if (e.__pocodeForwarded) return;
                 if (e.key !== 'Escape') return;
                 var bars = actionBars();
                 // Innermost first. Escape closes one level, so with a submenu open
@@ -1630,7 +1630,7 @@ internal fun MainActivity.injectTouchContextMenu() {
                     e.stopImmediatePropagation();
                     e.preventDefault();
                     var forwarded = new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true });
-                    forwarded.__vscodroidForwarded = true;
+                    forwarded.__pocodeForwarded = true;
                     bars[i].dispatchEvent(forwarded);
                     return;
                 }
@@ -1707,7 +1707,7 @@ internal fun MainActivity.injectTouchContextMenu() {
                 window.addEventListener('pointercancel', lifted, true);
                 for (var j = bars.length - 1; j >= 0; j--) {
                     var away = new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true });
-                    away.__vscodroidForwarded = true;
+                    away.__pocodeForwarded = true;
                     bars[j].dispatchEvent(away);
                 }
             }, true);
@@ -1816,8 +1816,8 @@ internal fun MainActivity.injectListEditKeeper() {
     webView?.evaluateJavascript(
         """
         (function() {
-            if (window.__vscodroidListEditKeeper) return;
-            window.__vscodroidListEditKeeper = true;
+            if (window.__pocodeListEditKeeper) return;
+            window.__pocodeListEditKeeper = true;
             window.addEventListener('resize', function() {
                 var input = document.activeElement;
                 var box = input && input.closest && input.closest('.monaco-inputbox');
@@ -2005,8 +2005,8 @@ internal fun MainActivity.injectComposingEnter() {
     webView?.evaluateJavascript(
         """
         (function() {
-            if (window.__vscodroidComposingEnter) return;
-            window.__vscodroidComposingEnter = true;
+            if (window.__pocodeComposingEnter) return;
+            window.__pocodeComposingEnter = true;
             // What the keyboard shows as composed, until the composition ends.
             var composing = '';
             function track(e) { composing = e.data || ''; }
@@ -2023,7 +2023,7 @@ internal fun MainActivity.injectComposingEnter() {
             }
             window.addEventListener('keydown', function(e) {
                 if (e.key === 'Enter' && e.code === '' && !e.isComposing) {
-                    var mod = window.__vscodroid || {};
+                    var mod = window.__pocode || {};
                     if (mod.ctrl || mod.alt) return;
                     Object.defineProperty(e, 'code', { value: 'Enter' });
                     // Spent, never applied. See the KDoc.
@@ -2032,7 +2032,7 @@ internal fun MainActivity.injectComposingEnter() {
                 }
                 if (e.key === 'Enter' && e.code !== '' && !e.isComposing && e.isTrusted &&
                     !e.ctrlKey && !e.altKey && !e.metaKey) {
-                    var latch = window.__vscodroid;
+                    var latch = window.__pocode;
                     if (latch && !latch.ctrl && !latch.alt) latch.shift = false;
                 }
                 if (e.isComposing && e.isTrusted && quickInputBinds(e) &&
@@ -2045,7 +2045,7 @@ internal fun MainActivity.injectComposingEnter() {
                 if (!target || (target.tagName !== 'INPUT' && target.tagName !== 'TEXTAREA')) return;
                 if (target.closest('.monaco-editor, .xterm')) return;
                 e.stopImmediatePropagation();
-                var latch = window.__vscodroid;
+                var latch = window.__pocode;
                 var ctrl = !!(latch && latch.ctrl), alt = !!(latch && latch.alt);
                 var shift = !!(latch && latch.shift && (ctrl || alt));
                 if (latch) latch.ctrl = latch.alt = latch.shift = false;
@@ -2075,8 +2075,8 @@ internal fun MainActivity.injectTerminalTypedCharacters() {
     webView?.evaluateJavascript(
         """
         (function() {
-            if (window.__vscodroidTerminalTypedCharacters) return;
-            window.__vscodroidTerminalTypedCharacters = true;
+            if (window.__pocodeTerminalTypedCharacters) return;
+            window.__pocodeTerminalTypedCharacters = true;
             var timeout = window.setTimeout, cancel = window.clearTimeout;
             var key = null, held = null, ended = [];
             function isTerm(el) {
@@ -2119,7 +2119,7 @@ internal fun MainActivity.injectTerminalTypedCharacters() {
                 // blur commits comes just before it, in the same task: send what is pending while the field holds it.
                 // Not for the blur the key row's chord makes over a composing letter: that one puts the field's
                 // own text back right after, and xterm's send has to read it then, as it always did.
-                if (e.target === window.__vscodroidChordBlur) return;
+                if (e.target === window.__pocodeChordBlur) return;
                 finishEnded(e.target);
             }, true);
             window.addEventListener('compositionend', function(e) {
@@ -2212,7 +2212,7 @@ internal fun MainActivity.injectTerminalTypedCharacters() {
  * The keyboard guard reads a touch that ends within a few pixels of where it began,
  * and soon, as a tap, and raises a keyboard it was holding down. A drag of a
  * character or two is that short, so from the moment it is taken until the next
- * touch it is marked in `window.__vscodroidCaretDragged`, and the guard lets the
+ * touch it is marked in `window.__pocodeCaretDragged`, and the guard lets the
  * touch go by.
  *
  * The caret is moved the way a finger moves it, by the editor's own tap
@@ -2259,8 +2259,8 @@ internal fun MainActivity.injectCaretDrag() {
     webView?.evaluateJavascript(
         """
         (function() {
-            if (window.__vscodroidCaretDrag) return;
-            window.__vscodroidCaretDrag = true;
+            if (window.__pocodeCaretDrag) return;
+            window.__pocodeCaretDrag = true;
             // How far from the caret a touch may go down and still hold it, in CSS px.
             var GRAB_X = 24;
             var GRAB_UP = 8;
@@ -2284,8 +2284,8 @@ internal fun MainActivity.injectCaretDrag() {
 
             var root = document.documentElement;
             var style = document.createElement('style');
-            style.id = 'vscodroid-caret-drag-css';
-            style.textContent = '.vscodroid-caret-drag .monaco-editor.focused .cursors-layer > .cursor { ' +
+            style.id = 'pocode-caret-drag-css';
+            style.textContent = '.pocode-caret-drag .monaco-editor.focused .cursors-layer > .cursor { ' +
                 'box-shadow: 0 0 0 3px var(--vscode-editorCursor-foreground, #aeafad); }';
             document.head.appendChild(style);
 
@@ -2296,7 +2296,7 @@ internal fun MainActivity.injectCaretDrag() {
             // The touch whose drag a pointer event ended, while its own touchend may still
             // arrive and has to be kept from the editor.
             var finished = -1;
-            window.__vscodroidCaretDragged = false;
+            window.__pocodeCaretDragged = false;
 
             function touchOf(list, id) {
                 for (var i = 0; i < list.length; i++) {
@@ -2415,7 +2415,7 @@ internal fun MainActivity.injectCaretDrag() {
             function endDrag() {
                 if (drag.frame) cancelAnimationFrame(drag.frame);
                 drag.frame = 0;
-                root.classList.remove('vscodroid-caret-drag');
+                root.classList.remove('pocode-caret-drag');
             }
 
             // The end of a taken drag, from whichever event reports it first. The editor
@@ -2437,7 +2437,7 @@ internal fun MainActivity.injectCaretDrag() {
                 lastPointer = e.pointerId;
                 lastPointerType = e.pointerType;
                 finished = -1;
-                window.__vscodroidCaretDragged = false;
+                window.__pocodeCaretDragged = false;
             }, true);
 
             window.addEventListener('touchstart', function(e) {
@@ -2500,8 +2500,8 @@ internal fun MainActivity.injectCaretDrag() {
                     }
                     drag.scroller = scroller;
                     drag.claimed = true;
-                    window.__vscodroidCaretDragged = true;
-                    root.classList.add('vscodroid-caret-drag');
+                    window.__pocodeCaretDragged = true;
+                    root.classList.add('pocode-caret-drag');
                 }
                 e.preventDefault();
                 e.stopImmediatePropagation();
@@ -2615,8 +2615,8 @@ internal fun MainActivity.injectLeaveCurtain() {
     webView?.evaluateJavascript(
         """
         (function() {
-            if (window.__vscodroidLeaveCurtain) return;
-            window.__vscodroidLeaveCurtain = true;
+            if (window.__pocodeLeaveCurtain) return;
+            window.__pocodeLeaveCurtain = true;
             var curtain = null;
             var failsafe = 0;
             function lower() {
@@ -2650,7 +2650,7 @@ internal fun MainActivity.injectLeaveCurtain() {
             window.addEventListener('pageshow', lower);
             // The app took the navigation that fired beforeunload for itself, to
             // another app or to a refusal, so nothing is coming to replace this page.
-            window.addEventListener('vscodroid-navigation-declined', lower);
+            window.addEventListener('pocode-navigation-declined', lower);
         })();
         """.trimIndent(),
         null
@@ -2688,14 +2688,14 @@ internal fun MainActivity.injectFullScreenShim() {
     webView?.evaluateJavascript(
         """
         (function() {
-            if (window.__vscodroidFullScreen) return;
+            if (window.__pocodeFullScreen) return;
             // What the app is in, and what the page has been told: the page starts as
             // not full screen and is told only through `fullscreenchange`.
             var on = ${if (on) "true" else "false"};
             var known = false;
             // Whether the workbench is listening, so a change can be told as it happens.
             var armed = false;
-            function token() { return (window.__vscodroid || {}).authToken; }
+            function token() { return (window.__pocode || {}).authToken; }
             function property(name, read) {
                 try { Object.defineProperty(document, name, { configurable: true, get: read }); } catch (e) {}
             }
@@ -2719,7 +2719,7 @@ internal fun MainActivity.injectFullScreenShim() {
             property('fullscreenElement', function() { return known ? document.documentElement : null; });
             Element.prototype.requestFullscreen = function() { return set(true); };
             Document.prototype.exitFullscreen = function() { return set(false); };
-            window.__vscodroidFullScreen = true;
+            window.__pocodeFullScreen = true;
             // The workbench builds its container and restores its layout, which can ask
             // for full screen, before it follows `fullscreenchange`: it registers that
             // listener when its start-up returns, and this runs while it is starting. An
@@ -2747,7 +2747,7 @@ internal fun MainActivity.injectFullScreenShim() {
  */
 internal fun MainActivity.liftLeaveCurtain() {
     webView?.evaluateJavascript(
-        "window.dispatchEvent(new Event('vscodroid-navigation-declined'));",
+        "window.dispatchEvent(new Event('pocode-navigation-declined'));",
         null
     )
 }
@@ -2781,11 +2781,11 @@ internal fun MainActivity.injectTouchTargetCSS() {
     webView?.evaluateJavascript(
         """
         (function() {
-            if (document.getElementById('vscodroid-touch-css')) return;
+            if (document.getElementById('pocode-touch-css')) return;
             var s = document.createElement('style');
-            s.id = 'vscodroid-touch-css';
+            s.id = 'pocode-touch-css';
             s.textContent = [
-                '/* VSCodroid: Enlarged touch targets for touch input */',
+                '/* Pocode: Enlarged touch targets for touch input */',
                 '@media (pointer: coarse) {',
                 // NO height floor on a row, tab or status entry, deliberately.
                 // Three used to be here and all three were measured on an API 36
@@ -2879,7 +2879,7 @@ internal fun MainActivity.injectTouchTargetCSS() {
                 // `font-size` declarations in workbench.css, this build registers
                 // no window zoom action and ignores `window.zoomLevel`, and
                 // `WebSettings.textZoom` is pinned at 100. What does reach it is
-                // VSCodroid: UI Scale, which scales the whole page through its
+                // Pocode: UI Scale, which scales the whole page through its
                 // viewport (addUiScaleScript). These sizes are the 100% it scales.
                 //
                 // Measured on an API 37 emulator through the DevTools protocol, at
@@ -3021,8 +3021,8 @@ internal fun MainActivity.injectWindowOpenOverride() {
     webView?.evaluateJavascript(
         """
         (function() {
-            if (window.__vscodroidOpenPatched) return;
-            window.__vscodroidOpenPatched = true;
+            if (window.__pocodeOpenPatched) return;
+            window.__pocodeOpenPatched = true;
             var orig = window.open;
             window.open = function(url) {
                 // `new URL(...)` is a valid first argument and has no indexOf, so the
@@ -3073,7 +3073,7 @@ internal fun MainActivity.injectWindowOpenOverride() {
                     return window;
                 }
                 if (url && /^https?:/i.test(url) && typeof AndroidBridge !== 'undefined') {
-                    var t = (window.__vscodroid || {}).authToken;
+                    var t = (window.__pocode || {}).authToken;
                     // Only claim the click if the bridge actually opened it.
                     // `openExternalUrl` answers with a reason when the launch itself
                     // fails, not when it disapproves of the destination: SecurityManager
@@ -3152,9 +3152,9 @@ internal fun MainActivity.injectClipboardReadFallback() {
     webView?.evaluateJavascript(
         """
         (function() {
-            if (window.__vscodroidClipboardPatched) return;
+            if (window.__pocodeClipboardPatched) return;
             function fallback(reason) {
-                var t = (window.__vscodroid || {}).authToken;
+                var t = (window.__pocode || {}).authToken;
                 if (!t || typeof AndroidBridge === 'undefined') { throw reason; }
                 var text = AndroidBridge.readFromClipboard(t);
                 return (text === null || text === undefined) ? '' : text;
@@ -3177,7 +3177,7 @@ internal fun MainActivity.injectClipboardReadFallback() {
             } else {
                 return;
             }
-            window.__vscodroidClipboardPatched = true;
+            window.__pocodeClipboardPatched = true;
         })();
         """.trimIndent(),
         null
@@ -3216,7 +3216,7 @@ internal fun MainActivity.injectDownloadCapture() {
     webView?.evaluateJavascript(
         """
         (function() {
-            if (window.__vscodroidDownload) return;
+            if (window.__pocodeDownload) return;
 
             // Long enough to outlast the queue behind it. Only one download
             // holds the create-document picker at a time, so a file clicked as
@@ -3240,7 +3240,7 @@ internal fun MainActivity.injectDownloadCapture() {
             var made = new Map();
             var held = new Map();
 
-            function token() { return (window.__vscodroid || {}).authToken; }
+            function token() { return (window.__pocode || {}).authToken; }
 
             var create = URL.createObjectURL.bind(URL);
             URL.createObjectURL = function(source) {
@@ -3328,7 +3328,7 @@ internal fun MainActivity.injectDownloadCapture() {
                 return btoa(text);
             }
 
-            window.__vscodroidDownload = {
+            window.__pocodeDownload = {
                 // Lets go of a download Android has finished with without
                 // ever reading it: refused for being one of too many at
                 // once, cancelled at the picker, or failed before the
@@ -3404,11 +3404,11 @@ internal fun MainActivity.injectDownloadCapture() {
  * iframe and says so (`console.warn("The web worker extension host is started
  * in a same-origin iframe!")` in `out/vs/code/browser/workbench/workbench.js`).
  * Browser extensions run inside a Dedicated Web Worker (which has no `window`
- * or DOM access and cannot directly read `window.__vscodroid.authToken` or call
+ * or DOM access and cannot directly read `window.__pocode.authToken` or call
  * `AndroidBridge`), but because the worker shares the workbench origin, every
- * web extension the user installs from Open VSX can open the `vscodroid-bridge`
+ * web extension the user installs from Open VSX can open the `pocode-bridge`
  * `BroadcastChannel`. The token read below is no barrier there because this
- * page-side relay automatically attaches `window.__vscodroid.authToken` when
+ * page-side relay automatically attaches `window.__pocode.authToken` when
  * forwarding messages from that channel. Answers are posted back onto the same
  * channel, so every listener sees every reply, including replies to commands
  * somebody else asked for.
@@ -3443,7 +3443,7 @@ internal fun MainActivity.injectDownloadCapture() {
  *    offered, and the user can run the command again.
  *  - `openExternalUrl` is the one command that reaches outside the app at all,
  *    and it is the one that was narrowed: see `AndroidBridge.openExternalUrl`,
- *    which now refuses this app's own `vscodroid://callback`.
+ *    which now refuses this app's own `pocode://callback`.
  *  - `openRecentFolder` carries the URI with the call, so the folder it opens
  *    is the caller's choice rather than the user's. What bounds it is the
  *    grant: the recent list a legitimate caller picks from is pruned of
@@ -3461,9 +3461,9 @@ internal fun MainActivity.injectBridgeRelay() {
         """
         (function() {
             if (typeof AndroidBridge === 'undefined') return;
-            if (window.__vscodroidRelayActive) return;
-            window.__vscodroidRelayActive = true;
-            var ch = new BroadcastChannel('vscodroid-bridge');
+            if (window.__pocodeRelayActive) return;
+            window.__pocodeRelayActive = true;
+            var ch = new BroadcastChannel('pocode-bridge');
             // How an answer that could not be given while the caller waited
             // gets back to it. A bridge call does not return to JavaScript
             // until the Kotlin method has finished, and the thread it holds
@@ -3471,14 +3471,14 @@ internal fun MainActivity.injectBridgeRelay() {
             // workbench for as long as the walk. Those methods hand back at
             // once and Android posts the answer here against the same id the
             // caller sent; the extension already routes a reply by id.
-            window.__vscodroidBridgeReply = function(id, ok, payload) {
+            window.__pocodeBridgeReply = function(id, ok, payload) {
                 ch.postMessage(ok
                     ? {id: id, ok: true, data: payload}
                     : {id: id, ok: false, error: payload});
             };
             ch.onmessage = function(e) {
                 var d = e.data;
-                var token = (window.__vscodroid || {}).authToken;
+                var token = (window.__pocode || {}).authToken;
                 if (!token || !d || !d.cmd) return;
                 try {
                     var result;
@@ -3521,14 +3521,14 @@ internal fun MainActivity.injectBridgeRelay() {
                     } else if (d.cmd === 'toggleExtraKeyRow') {
                         result = AndroidBridge.toggleExtraKeyRow(token);
                         ch.postMessage({id: d.id, ok: true, data: result});
-                    } else if (d.cmd === 'getUiScale' && window.__vscodroidUiScale) {
+                    } else if (d.cmd === 'getUiScale' && window.__pocodeUiScale) {
                         // This and the next are answered in the page, with no
                         // bridge call: the scale is the page's own viewport and
                         // is kept in its localStorage. The document-start
                         // script from addUiScaleScript leaves the hook.
-                        ch.postMessage({id: d.id, ok: true, data: window.__vscodroidUiScale.state()});
-                    } else if (d.cmd === 'setUiScale' && window.__vscodroidUiScale) {
-                        window.__vscodroidUiScale.set(d.scale, function(scale) {
+                        ch.postMessage({id: d.id, ok: true, data: window.__pocodeUiScale.state()});
+                    } else if (d.cmd === 'setUiScale' && window.__pocodeUiScale) {
+                        window.__pocodeUiScale.set(d.scale, function(scale) {
                             ch.postMessage({id: d.id, ok: true, data: scale});
                         });
                     } else if (d.cmd === 'getUiScale' || d.cmd === 'setUiScale') {
@@ -3536,7 +3536,7 @@ internal fun MainActivity.injectBridgeRelay() {
                         ch.postMessage({
                             id: d.id, ok: false,
                             error: 'The installed Android System WebView cannot scale the interface. ' +
-                                'Update it from Google Play, then reopen VSCodroid.'
+                                'Update it from Google Play, then reopen Pocode.'
                         });
                     } else if (d.cmd === 'openExternalUrl') {
                         // The only branch here whose bridge method can decline. Every
@@ -3587,7 +3587,7 @@ internal fun MainActivity.injectBridgeRelay() {
                         // worth most.
                         ch.postMessage({
                             id: d.id, ok: false,
-                            error: 'VSCodroid does not know the command ' + d.cmd
+                            error: 'Pocode does not know the command ' + d.cmd
                         });
                     }
                 } catch(err) {
@@ -3603,7 +3603,7 @@ internal fun MainActivity.injectBridgeRelay() {
 /**
  * Registers the page-side consumer of the memory-pressure callback.
  *
- * `onTrimMemory` fires `window.__vscodroid?.onLowMemory?.(level)` and nothing
+ * `onTrimMemory` fires `window.__pocode?.onLowMemory?.(level)` and nothing
  * was listening, so this exists to give that call somewhere to land.
  *
  * It records the level and does nothing else, and the two things it used to do
@@ -3626,11 +3626,11 @@ internal fun MainActivity.injectMemoryPressureHandler() {
     webView?.evaluateJavascript(
         """
         (function() {
-            if (window.__vscodroidMemoryHandlerActive) return;
-            window.__vscodroidMemoryHandlerActive = true;
-            window.__vscodroid = window.__vscodroid || {};
-            window.__vscodroid.onLowMemory = function(level) {
-                console.warn('[VSCodroid] Memory pressure: level=' + level);
+            if (window.__pocodeMemoryHandlerActive) return;
+            window.__pocodeMemoryHandlerActive = true;
+            window.__pocode = window.__pocode || {};
+            window.__pocode.onLowMemory = function(level) {
+                console.warn('[Pocode] Memory pressure: level=' + level);
             };
         })();
         """.trimIndent(),

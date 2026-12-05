@@ -58,7 +58,7 @@ class WebViewSettingsTest {
      */
     @Test
     fun `page content cannot load a content URI`() {
-        VSCodroidWebView.configure(webView)
+        PocodeWebView.configure(webView)
 
         verify { settings.allowContentAccess = false }
     }
@@ -70,7 +70,7 @@ class WebViewSettingsTest {
      */
     @Test
     fun `media does not start without a gesture`() {
-        VSCodroidWebView.configure(webView)
+        PocodeWebView.configure(webView)
 
         verify { settings.mediaPlaybackRequiresUserGesture = true }
     }
@@ -88,7 +88,7 @@ class WebViewSettingsTest {
      */
     @Test
     fun `mixed content stays allowed so a LAN dev server can be previewed`() {
-        VSCodroidWebView.configure(webView)
+        PocodeWebView.configure(webView)
 
         verify { settings.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW }
     }

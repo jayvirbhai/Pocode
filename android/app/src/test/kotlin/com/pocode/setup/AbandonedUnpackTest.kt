@@ -62,7 +62,7 @@ class AbandonedUnpackTest {
     private val shippedManifest =
         """{"publisher":"PKief","name":"material-icon-theme","version":"5.37.0"}"""
 
-    private val extensionsDir by lazy { File(filesDir, "home/.vscodroid/extensions") }
+    private val extensionsDir by lazy { File(filesDir, "home/.pocode/extensions") }
     private val installed by lazy { File(extensionsDir, fetched) }
     private val marker by lazy { File(installed, UNPACK_MARKER_NAME) }
 
@@ -322,11 +322,11 @@ class AbandonedUnpackTest {
      */
     @Test
     fun `the failure branch removes only what nothing else would name again`() {
-        // Only the `vscodroid.vscodroid-` prefix decides this. The version is
+        // Only the `pocode.pocode-` prefix decides this. The version is
         // here so the fixture reads like a real directory, and is deliberately
         // one that does not ship, so a version bump cannot send this case
         // looking for a rename that does not concern it.
-        val ours = "vscodroid.vscodroid-saf-bridge-0.0.0"
+        val ours = "pocode.pocode-saf-bridge-0.0.0"
 
         assertTrue(
             failedUnpackMustBeRemoved(fetched, existedBefore = false, marked = true),

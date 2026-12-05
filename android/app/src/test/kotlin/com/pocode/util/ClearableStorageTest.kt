@@ -64,9 +64,9 @@ class ClearableStorageTest {
     /** Where each breakdown key measures, so a file can be planted in it. */
     private fun directoryFor(key: String): File = when (key) {
         "vscode_server" -> File(filesDir, "server")
-        "extensions" -> File(filesDir, "home/.vscodroid/extensions")
-        "user_data" -> File(filesDir, "home/.vscodroid/data/User")
-        "logs" -> File(filesDir, "home/.vscodroid/data/logs")
+        "extensions" -> File(filesDir, "home/.pocode/extensions")
+        "user_data" -> File(filesDir, "home/.pocode/data/User")
+        "logs" -> File(filesDir, "home/.pocode/data/logs")
         "tools" -> File(filesDir, "usr")
         "saf_mirrors" -> File(filesDir, "saf-mirrors")
         "cache" -> File(cacheDir, "npm-cache")
@@ -210,7 +210,7 @@ class ClearableStorageTest {
      * And the other half: the cache directory is not this app's alone.
      *
      * The platform WebView keeps its own store there, named after
-     * `WebView.setDataDirectorySuffix("vscodroid")`, and on a debug install after one
+     * `WebView.setDataDirectorySuffix("pocode")`, and on a debug install after one
      * short editor session that was 9356 KiB of the 9428 KiB in the directory, against
      * 40 KiB the action could reach. Counting it made a user out of disk tap a button
      * that could not move the figure it had just shown them.
@@ -224,7 +224,7 @@ class ClearableStorageTest {
      */
     @Test
     fun `the cache row leaves out the bytes the clear cannot free`() {
-        val webview = File(cacheDir, "webview_vscodroid/Default/HTTP Cache/data_0").apply {
+        val webview = File(cacheDir, "webview_pocode/Default/HTTP Cache/data_0").apply {
             parentFile?.mkdirs()
             writeText("x".repeat(8192))
         }

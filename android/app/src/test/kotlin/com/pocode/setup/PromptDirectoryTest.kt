@@ -93,7 +93,7 @@ class PromptDirectoryTest {
         assumeTrue(File("/bin/bash").canExecute(), "no /bin/bash on this host")
         val builder = ProcessBuilder(
             "/bin/bash", "-c",
-            ". \"\$HOME/.bashrc\"; __vscodroid_prompt; printf '%s\\n' \"\$__vscodroid_dir\"",
+            ". \"\$HOME/.bashrc\"; __pocode_prompt; printf '%s\\n' \"\$__pocode_dir\"",
         ).directory(dir).redirectErrorStream(true)
         builder.environment().apply {
             remove("BASH_ENV")
@@ -137,7 +137,7 @@ class PromptDirectoryTest {
     @Test
     fun `a v2 block already on the device is brought up to date`() {
         bashrc.writeText(
-            "# VSCodroid bash configuration\n" + PROMPT_BLOCK_V2 +
+            "# Pocode bash configuration\n" + PROMPT_BLOCK_V2 +
                 "\n\nexport PROJECTS_DIR='${projects.path}'\n",
         )
 
@@ -157,14 +157,14 @@ class PromptDirectoryTest {
          * writes. The arrow is escaped only to keep this file ASCII.
          */
         val PROMPT_BLOCK_V2 = """
-            # >>> vscodroid prompt v2 >>>
+            # >>> pocode prompt v2 >>>
             # PROMPT_COMMAND computes the directory, PS1 renders it. The \[ \] markers tell
             # readline which bytes take no width; without them Ctrl+L and any wrapped line
             # redraw over the prompt. An earlier build printed the prompt straight out of
             # PROMPT_COMMAND with an empty PS1, dating from when the terminal was a pipe
             # rather than a PTY: readline could not measure that at all, and VS Code's
             # shell integration ended up wrapping an empty string.
-            __vscodroid_prompt() {
+            __pocode_prompt() {
                 local dir="${'$'}PWD"
                 # The tilde must be escaped. bash expands tildes in a substitution's
                 # replacement text, so a bare one turns back into the home path and the
@@ -183,11 +183,11 @@ class PromptDirectoryTest {
                         *)   dir="[saf]" ;;
                     esac
                 fi
-                __vscodroid_dir="${'$'}dir"
+                __pocode_dir="${'$'}dir"
             }
-            PROMPT_COMMAND=__vscodroid_prompt
-            PS1='\[\033[32m\]${'$'}{__vscodroid_dir}\[\033[0m\] \${'$'} '
-            # <<< vscodroid prompt v2 <<<
+            PROMPT_COMMAND=__pocode_prompt
+            PS1='\[\033[32m\]${'$'}{__pocode_dir}\[\033[0m\] \${'$'} '
+            # <<< pocode prompt v2 <<<
         """.trimIndent()
     }
 }

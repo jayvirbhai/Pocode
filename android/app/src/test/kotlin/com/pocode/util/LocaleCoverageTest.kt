@@ -229,7 +229,7 @@ class LocaleCoverageTest {
      */
     private fun extensionBundles(): Map<String, Set<String>> =
         File(OWN_EXTENSIONS).listFiles().orEmpty()
-            .filter { it.isDirectory && it.name.startsWith("vscodroid.vscodroid-") }
+            .filter { it.isDirectory && it.name.startsWith("pocode.pocode-") }
             .sortedBy { it.name }
             .associate { dir ->
                 dir.name to dir.listFiles().orEmpty()
@@ -259,7 +259,7 @@ class LocaleCoverageTest {
             "an extension of ours is translated into a different set of languages than the " +
                 "editor is. The editor's own interface and our commands, settings and " +
                 "walkthrough are resolved from two different places, so a language in one " +
-                "and not the other gives a user a translated editor with English VSCodroid " +
+                "and not the other gives a user a translated editor with English Pocode " +
                 "commands inside it, and nothing else says so. Name the files with the " +
                 "bundle names in $BUNDLE_SCRIPT, not with VS Code language-pack ids.",
         )
@@ -272,7 +272,7 @@ class LocaleCoverageTest {
         assertEquals(
             expected, pickerLocales(),
             "locales_config.xml and the shipped languages have drifted apart. Android reads " +
-                "that file for Settings > Apps > VSCodroid > Language, so a name here with " +
+                "that file for Settings > Apps > Pocode > Language, so a name here with " +
                 "nothing behind it offers a user a language the app does not have, and a " +
                 "language missing from here cannot be chosen without changing the whole phone. " +
                 "English belongs here and nowhere else: it is what the untranslated files are " +
@@ -386,12 +386,12 @@ class LocaleCoverageTest {
     /**
      * One spelling for each thing a language names, across all its screens; see
      * [SETTLED_SPELLINGS]. Also, in every language, the product's name is not
-     * inflected with a Latin ending ("VSCodroidzie", "VSCodroidu"): every other
+     * inflected with a Latin ending ("Pocodezie", "Pocodeu"): every other
      * string writes it as it is, after a word that takes the ending.
      */
     @Test
     fun `each language spells the device, the app and the product one way`() {
-        val inflectedName = Regex("""VSCodroid\p{IsLatin}""")
+        val inflectedName = Regex("""Pocode\p{IsLatin}""")
         val wrong = mutableListOf<String>()
         for (language in everyLanguage()) {
             val found = texts(language)

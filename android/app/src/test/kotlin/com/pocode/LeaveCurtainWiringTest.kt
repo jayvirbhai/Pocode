@@ -98,7 +98,7 @@ class LeaveCurtainWiringTest {
     @Test
     fun `a navigation the client declines is told to the page under the name the script listens for`() {
         val source = mainActivity()
-        val event = "vscodroid-navigation-declined"
+        val event = "pocode-navigation-declined"
         val script = SourceScan.scriptBody(source, "internal fun MainActivity.injectLeaveCurtain(")
         assertTrue(
             script.contains("addEventListener('$event', lower)"),

@@ -87,7 +87,7 @@ class WebViewBackgroundTest {
         every { Logger.debugEnabled } returns false
         every { webView.context } returns context
         every { context.getColor(R.color.colorBackground) } returns WINDOW
-        every { context.getSharedPreferences("vscodroid", Context.MODE_PRIVATE) } returns prefs
+        every { context.getSharedPreferences("pocode", Context.MODE_PRIVATE) } returns prefs
         // Nothing kept: the default asked for is the answer.
         every { prefs.getInt("page_color", any()) } answers { secondArg() }
     }
@@ -97,7 +97,7 @@ class WebViewBackgroundTest {
 
     @Test
     fun `a page that has not painted yet shows the window colour, not white`() {
-        VSCodroidWebView.configure(webView)
+        PocodeWebView.configure(webView)
 
         verify { webView.setBackgroundColor(WINDOW) }
     }
@@ -106,7 +106,7 @@ class WebViewBackgroundTest {
     fun `a new view starts on the colour the workbench last painted`() {
         every { prefs.getInt("page_color", any()) } returns 0xFFFFFFFF.toInt()
 
-        VSCodroidWebView.configure(webView)
+        PocodeWebView.configure(webView)
 
         verify { webView.setBackgroundColor(0xFFFFFFFF.toInt()) }
     }
@@ -131,7 +131,7 @@ class WebViewBackgroundTest {
         // Every origin, for the reason addUiScaleScript gives: the port is not known yet.
         val add = SourceScan.withoutComments(
             SourceScan.body(
-                SourceScan.read("src/main/kotlin/com/pocode/webview/VSCodroidWebView.kt"),
+                SourceScan.read("src/main/kotlin/com/pocode/webview/PocodeWebView.kt"),
                 "internal fun addPlainTextPageScript(",
             )
         )
@@ -195,7 +195,7 @@ class WebViewBackgroundTest {
         }
         val add = SourceScan.withoutComments(
             SourceScan.body(
-                SourceScan.read("src/main/kotlin/com/pocode/webview/VSCodroidWebView.kt"),
+                SourceScan.read("src/main/kotlin/com/pocode/webview/PocodeWebView.kt"),
                 "internal fun addPageColorListener(",
             )
         )
@@ -215,7 +215,7 @@ class WebViewBackgroundTest {
         // Uri.parse.
         val listener = SourceScan.withoutComments(
             SourceScan.body(
-                SourceScan.read("src/main/kotlin/com/pocode/webview/VSCodroidWebView.kt"),
+                SourceScan.read("src/main/kotlin/com/pocode/webview/PocodeWebView.kt"),
                 "internal fun addPageColorListener(",
             )
         )

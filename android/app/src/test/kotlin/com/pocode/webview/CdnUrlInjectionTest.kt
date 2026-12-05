@@ -96,7 +96,7 @@ class CdnUrlInjectionTest {
     }
 
     private fun intercept(server: Recorder, path: String, query: String? = null) =
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             request(path, query), server.port, { token }, emptyList(), emptyList(), { null }
         )
 
@@ -198,7 +198,7 @@ class CdnUrlInjectionTest {
     @Test
     fun `nothing is forwarded to the port while the server is not ready`() {
         Recorder().use { server ->
-            val response = VSCodroidWebViewClient.interceptCdnRequest(
+            val response = PocodeWebViewClient.interceptCdnRequest(
                 request("/stable/deadbeef/out/vs/workbench/contrib/webview/browser/pre/index.html", null),
                 server.port, { null }, emptyList(), emptyList(), { null }, tokenWaitMs = 200,
             )

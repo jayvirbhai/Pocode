@@ -65,7 +65,7 @@ class NodeServiceTerminalStateTest {
         every { ServiceCompat.stopForeground(any(), any<Int>()) } just Runs
 
         val script = File(temp, "bootstrap.sh").apply {
-            writeText("#!/bin/sh\nprintf '%s' \"\$VSCODROID_SERVER_RUN_ID\" > run-id\n")
+            writeText("#!/bin/sh\nprintf '%s' \"\$POCODE_SERVER_RUN_ID\" > run-id\n")
             check(setExecutable(true))
         }
         mockkObject(Environment)
@@ -149,7 +149,7 @@ class NodeServiceTerminalStateTest {
         )
         val proc = File(temp, "proc/$pid").apply { mkdirs() }
         File(proc, "cmdline").writeText("/lib/libnode.so\u0000/data/server/vscode-reh/out/server-main.js\u0000")
-        File(proc, "environ").writeText("VSCODROID_SERVER_RUN_ID=$runId\u0000")
+        File(proc, "environ").writeText("POCODE_SERVER_RUN_ID=$runId\u0000")
     }
 
     private fun readHttpStatusLine(port: Int): String {
@@ -266,7 +266,7 @@ class NodeServiceTerminalStateTest {
             writeText(JSONObject().put("commit", commit).toString())
         }
 
-        // Local stub answering /version and /vscodroid-server-proof/<nonce> for real adoption.
+        // Local stub answering /version and /pocode-server-proof/<nonce> for real adoption.
         val stub = ServerSocket(0, 0, InetAddress.getByName("127.0.0.1")).also { holders += it }
         val stubPort = stub.localPort
         val stubThread = Thread {
@@ -278,8 +278,8 @@ class NodeServiceTerminalStateTest {
                         val path = requestLine.split(' ').getOrNull(1).orEmpty()
                         val body = when {
                             path == "/version" -> commit
-                            path.startsWith("/vscodroid-server-proof/") -> {
-                                val challenge = path.removePrefix("/vscodroid-server-proof/")
+                            path.startsWith("/pocode-server-proof/") -> {
+                                val challenge = path.removePrefix("/pocode-server-proof/")
                                 val mac = javax.crypto.Mac.getInstance("HmacSHA256").apply {
                                     init(javax.crypto.spec.SecretKeySpec(owner.toByteArray(Charsets.US_ASCII), "HmacSHA256"))
                                 }
@@ -314,7 +314,7 @@ class NodeServiceTerminalStateTest {
         note.writeText(noteText)
         val proc = File(temp, "proc/9303").apply { mkdirs() }
         File(proc, "cmdline").writeText("/lib/libnode.so\u0000/data/server/vscode-reh/out/server-main.js\u0000")
-        File(proc, "environ").writeText("VSCODROID_SERVER_RUN_ID=$owner\u0000")
+        File(proc, "environ").writeText("POCODE_SERVER_RUN_ID=$owner\u0000")
 
         mockedGateway.bind(stubPort)
         fun setRacedField(name: String, value: Any?) {

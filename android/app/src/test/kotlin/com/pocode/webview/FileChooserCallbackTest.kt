@@ -41,7 +41,7 @@ class FileChooserCallbackTest {
     /** Whether the fake launcher reports that it started something. */
     private var launcherStarts = true
 
-    private lateinit var client: VSCodroidWebChromeClient
+    private lateinit var client: PocodeWebChromeClient
 
     @BeforeEach
     fun setUp() {
@@ -50,7 +50,7 @@ class FileChooserCallbackTest {
         every { Logger.w(any(), any()) } just Runs
         dispatched.clear()
         launcherStarts = true
-        client = VSCodroidWebChromeClient(navigationIsOurs = { false }) { allowMultiple ->
+        client = PocodeWebChromeClient(navigationIsOurs = { false }) { allowMultiple ->
             dispatched += allowMultiple
             launcherStarts
         }

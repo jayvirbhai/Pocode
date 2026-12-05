@@ -82,7 +82,7 @@ class ExecPreloadEnvTest {
         }
         every { context.getExternalFilesDir(null) } returns File(filesDir, "external")
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     @AfterEach

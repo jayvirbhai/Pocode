@@ -14,7 +14,7 @@ import com.pocode.storage.SafStorageManager
 import com.pocode.util.Environment
 import com.pocode.util.Logger
 import com.pocode.webview.DownloadCoordinator
-import com.pocode.webview.VSCodroidWebViewClient
+import com.pocode.webview.PocodeWebViewClient
 import io.mockk.Runs
 import io.mockk.every
 import io.mockk.just
@@ -104,9 +104,9 @@ class NavigationLifetimeTest {
 
     @Test
     fun `a clean app navigation cannot consent to the next document unload`() {
-        mockkObject(VSCodroidWebViewClient.Companion)
+        mockkObject(PocodeWebViewClient.Companion)
         every {
-            VSCodroidWebViewClient.setupServiceWorkerInterception(any(), any(), any(), any(), any(), any(), any())
+            PocodeWebViewClient.setupServiceWorkerInterception(any(), any(), any(), any(), any(), any(), any())
         } just Runs
         lateinit var client: WebViewClient
         lateinit var chrome: WebChromeClient
@@ -135,7 +135,7 @@ class NavigationLifetimeTest {
         pauseLookup {
             MainActivity::class.java.getDeclaredMethod("showErrorPage", String::class.java,
                 String::class.java, String::class.java).apply { isAccessible = true }
-                .invoke(activity, "Server stopped", "vscodroid://retry-server", "")
+                .invoke(activity, "Server stopped", "pocode://retry-server", "")
         }
 
         assertEquals(listOf("recovery"), loads, "the old lookup dispatched a load over the recovery page")

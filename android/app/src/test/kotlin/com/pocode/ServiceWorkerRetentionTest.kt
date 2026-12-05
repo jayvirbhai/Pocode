@@ -26,7 +26,7 @@ import java.io.File
  * ```
  *
  * The second is the shape a future supplier is most likely to take, since the
- * `VSCodroidWebViewClient` built immediately after this call passes
+ * `PocodeWebViewClient` built immediately after this call passes
  * `onCrash = { recreateWebView() }` and `onRetryServer = { retryServerStart() }`.
  * So the check is now over what a supplier IS rather than what it mentions:
  * every one has to be a read through the weak reference and nothing else.

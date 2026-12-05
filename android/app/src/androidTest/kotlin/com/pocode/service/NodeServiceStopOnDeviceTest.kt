@@ -9,7 +9,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
 import com.pocode.MainActivity
 import com.pocode.R
-import com.pocode.VSCodroidApp
+import com.pocode.PocodeApp
 import com.pocode.util.PortFinder
 import com.pocode.util.ServerReadyHelper
 import org.json.JSONObject
@@ -76,15 +76,15 @@ class NodeServiceStopOnDeviceTest {
             assertNotNull("the editor the note names is not running", started)
 
             val shade = app.getSystemService(NotificationManager::class.java)
-            await("the server's card") { shade.activeNotifications.any { it.id == VSCodroidApp.NOTIFICATION_ID } }
-            val card = shade.activeNotifications.first { it.id == VSCodroidApp.NOTIFICATION_ID }
+            await("the server's card") { shade.activeNotifications.any { it.id == PocodeApp.NOTIFICATION_ID } }
+            val card = shade.activeNotifications.first { it.id == PocodeApp.NOTIFICATION_ID }
             val stop = card.notification.actions?.singleOrNull { it.title?.toString() == app.getString(R.string.action_stop) }
             assertNotNull("the running card carries no Stop", stop)
 
             stop!!.actionIntent.send()
 
             await("the editor server to exit") { startTicks(editor) != started }
-            await("the card to go") { shade.activeNotifications.none { it.id == VSCodroidApp.NOTIFICATION_ID } }
+            await("the card to go") { shade.activeNotifications.none { it.id == PocodeApp.NOTIFICATION_ID } }
             await("the screen to close") { scenario.state == Lifecycle.State.DESTROYED }
             assertFalse("the note still names the stopped editor", note.exists())
             // Home stays this process's, reserved against other programs, with no editor behind it.

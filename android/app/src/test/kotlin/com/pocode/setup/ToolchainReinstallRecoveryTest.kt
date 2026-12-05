@@ -70,7 +70,7 @@ class ToolchainReinstallRecoveryTest {
         every { context.cacheDir } returns File(filesDir, "cache")
         every { context.packageName } returns "com.pocode"
         every { context.packageManager } returns packages
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     private fun manager() = ToolchainManager(context).also { managers.add(it) }
@@ -114,7 +114,7 @@ class ToolchainReinstallRecoveryTest {
     @Test
     fun `a failed Play reinstall retains the source and finishes on the next launch`() {
         val root = "usr/lib/jvm/test"
-        val state = File(filesDir, "home/.vscodroid/toolchains.json").apply {
+        val state = File(filesDir, "home/.pocode/toolchains.json").apply {
             parentFile?.mkdirs()
             writeText("""[{"name":"java","displayName":"Java 21","installRoot":"$root","execBitsChecked":true}]""")
         }
@@ -159,7 +159,7 @@ class ToolchainReinstallRecoveryTest {
         assertTrue(failed.await(5, TimeUnit.SECONDS), "the real copy never reported its failure")
         assertTrue(state.isFile, "the prior ownership record must remain recoverable")
         assertEquals(children.first().readText(), first.readText(), "the fixture never reached a partial reinstall")
-        val marker = File(filesDir, "home/.vscodroid/toolchain-installing/toolchain_java.json")
+        val marker = File(filesDir, "home/.pocode/toolchain-installing/toolchain_java.json")
         assertTrue(marker.isFile, "the incomplete reinstall lost the witness that it needs completion")
         assertTrue(playHasDelivery && delivery.isDirectory, "the failed install discarded its repair source")
 
@@ -186,7 +186,7 @@ class ToolchainReinstallRecoveryTest {
     @Test
     fun `a Play reinstall blocked by a folder in its way writes nothing and finishes once the folder is cleared`() {
         val root = "usr/lib/jvm/test"
-        val state = File(filesDir, "home/.vscodroid/toolchains.json").apply {
+        val state = File(filesDir, "home/.pocode/toolchains.json").apply {
             writeText("""[{"name":"java","displayName":"Java 21","installRoot":"$root","execBitsChecked":true}]""")
         }
         val recorded = state.readText()
@@ -234,7 +234,7 @@ class ToolchainReinstallRecoveryTest {
         assertEquals("previous one", first.readText(), "the copy started over a path it could not finish")
         assertEquals("the person's file", held.readText())
         assertEquals(recorded, state.readText(), "the record changed for a copy that never started")
-        val marker = File(filesDir, "home/.vscodroid/toolchain-installing/toolchain_java.json")
+        val marker = File(filesDir, "home/.pocode/toolchain-installing/toolchain_java.json")
         assertFalse(marker.exists(), "a marker was left for a copy that never started")
         assertTrue(playHasDelivery && delivery.isDirectory, "the refused install discarded its source")
 
@@ -269,7 +269,7 @@ class ToolchainReinstallRecoveryTest {
     @Test
     fun `a Play install about to be refused for room first takes back what a killed copy left`() {
         val root = "usr/lib/jvm/test"
-        val stray = File(filesDir, "usr/lib/.vscodroid-${Integer.toUnsignedString("libbig.so".hashCode(), 16)}-" +
+        val stray = File(filesDir, "usr/lib/.pocode-${Integer.toUnsignedString("libbig.so".hashCode(), 16)}-" +
             "${java.util.UUID.randomUUID()}.tmp~").apply { parentFile?.mkdirs() }
         val strayBytes = 40_000_000L
         RandomAccessFile(stray, "rw").use { it.setLength(strayBytes) }
@@ -341,7 +341,7 @@ class ToolchainReinstallRecoveryTest {
     fun `a Play reinstall reserves room for its largest temporary replacement`() {
         val root = "usr/lib/jvm/test"
         val manifest = """{"name":"java","displayName":"Java 21","installRoot":"$root"}"""
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText("[$manifest]")
+        File(filesDir, "home/.pocode/toolchains.json").writeText("[$manifest]")
         val old = File(filesDir, "$root/modules").apply { parentFile?.mkdirs() }
         val installedBytes = ToolchainRegistry.find("toolchain_java")!!.estimatedSize
         RandomAccessFile(old, "rw").use { it.setLength(installedBytes) }
@@ -381,7 +381,7 @@ class ToolchainReinstallRecoveryTest {
     private fun playGateRefused(available: Long): Boolean {
         val root = "usr/lib/jvm/test"
         val manifest = """{"name":"java","displayName":"Java 21","installRoot":"$root"}"""
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText("[$manifest]")
+        File(filesDir, "home/.pocode/toolchains.json").writeText("[$manifest]")
         val unpacked = ToolchainRegistry.find("toolchain_java")!!.estimatedSize
         RandomAccessFile(File(filesDir, "$root/modules").apply { parentFile?.mkdirs() }, "rw")
             .use { it.setLength(unpacked) }
@@ -428,12 +428,12 @@ class ToolchainReinstallRecoveryTest {
     @Test
     fun `a marker for the committed install is cleared without removing its files`() {
         val manifest = """{"name":"java","installRoot":"usr/lib/jvm/test","installId":"complete"}"""
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText("[$manifest]")
+        File(filesDir, "home/.pocode/toolchains.json").writeText("[$manifest]")
         val payload = File(filesDir, "usr/lib/jvm/test/payload").apply {
             parentFile?.mkdirs()
             writeText("complete payload")
         }
-        val marker = File(filesDir, "home/.vscodroid/toolchain-installing/toolchain_java.json").apply {
+        val marker = File(filesDir, "home/.pocode/toolchain-installing/toolchain_java.json").apply {
             parentFile?.mkdirs()
             writeText(manifest)
         }
@@ -450,12 +450,12 @@ class ToolchainReinstallRecoveryTest {
     @Test
     fun `a legacy marker without completion identity keeps its retry state`() {
         val manifest = """{"name":"java","installRoot":"usr/lib/jvm/test"}"""
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText("[$manifest]")
+        File(filesDir, "home/.pocode/toolchains.json").writeText("[$manifest]")
         val payload = File(filesDir, "usr/lib/jvm/test/payload").apply {
             parentFile?.mkdirs()
             writeText("retained payload")
         }
-        val marker = File(filesDir, "home/.vscodroid/toolchain-installing/toolchain_java.json").apply {
+        val marker = File(filesDir, "home/.pocode/toolchain-installing/toolchain_java.json").apply {
             parentFile?.mkdirs()
             writeText(manifest)
         }
@@ -483,7 +483,7 @@ class ToolchainReinstallRecoveryTest {
     fun `a failed pending marker write leaves the installed bytes unchanged`() {
         val root = "usr/lib/jvm/test"
         val manifest = """{"name":"java","installRoot":"$root"}"""
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText("[$manifest]")
+        File(filesDir, "home/.pocode/toolchains.json").writeText("[$manifest]")
         val old = File(filesDir, "$root/payload").apply {
             parentFile?.mkdirs()
             writeText("previous payload")
@@ -492,7 +492,7 @@ class ToolchainReinstallRecoveryTest {
         File(delivery, "toolchain_java.json").writeText(manifest)
         File(delivery, root).mkdirs()
         File(delivery, "$root/payload").writeText("new payload")
-        blockAtomicWritesTo(File(filesDir, "home/.vscodroid/toolchain-installing/toolchain_java.json"))
+        blockAtomicWritesTo(File(filesDir, "home/.pocode/toolchain-installing/toolchain_java.json"))
         every { packManager.getPackLocation("toolchain_java") } returns mockk {
             every { assetsPath() } returns delivery.path
         }

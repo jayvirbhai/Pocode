@@ -69,7 +69,7 @@
          settings.json inside the editor, which is the surface this message is
          about to become reachable again, and a user who is not told which
          setting to look for has nothing to search on. -->
-    <string name="heap_override_suspended">Vlastní limit paměti v souboru settings.json byl po opakovaných pádech vypnut. Chcete-li vyzkoušet jinou hodnotu, změňte vscodroid.server.heapCeilingMb a restartujte aplikaci.</string>
+    <string name="heap_override_suspended">Vlastní limit paměti v souboru settings.json byl po opakovaných pádech vypnut. Chcete-li vyzkoušet jinou hodnotu, změňte pocode.server.heapCeilingMb a restartujte aplikaci.</string>
     <string name="notice_editor_away_from_home">Vaše nastavení a přihlášení se nenačetla, protože port %1$d používá jiná aplikace. Jsou v bezpečí: zavřete tuto aplikaci, klepněte na Zastavit server (nebo zastavte Pocode z jeho oznámení) a Pocode znovu otevřete.</string>
     <!-- The figure is passed in rather than written here, and it is the
          SHORTFALL the refusal measured, not the size of the unpack: this asks
@@ -533,7 +533,7 @@
          quoted exactly as the palette lists it because the reader's next action
          is to type it, and it is the one part of this sentence a translator must
          leave in English. -->
-    <string name="storage_low_warning">Málo místa v úložišti (k dispozici %1$s). Spusťte z palety příkazů \"VSCodroid: Manage Device Folder Storage\".</string>
+    <string name="storage_low_warning">Málo místa v úložišti (k dispozici %1$s). Spusťte z palety příkazů \"Pocode: Manage Device Folder Storage\".</string>
 
     <!-- An Android System WebView older than the one this app is tested against.
          Both versions are arguments: the installed one is read off the device and

@@ -80,9 +80,9 @@ import com.pocode.webview.DownloadOutcome
 import com.pocode.webview.EditorWebView
 import com.pocode.webview.OpenDocument
 import com.pocode.webview.pageCanReadDownload
-import com.pocode.webview.VSCodroidWebChromeClient
-import com.pocode.webview.VSCodroidWebView
-import com.pocode.webview.VSCodroidWebViewClient
+import com.pocode.webview.PocodeWebChromeClient
+import com.pocode.webview.PocodeWebView
+import com.pocode.webview.PocodeWebViewClient
 import com.pocode.webview.addPageColorListener
 import com.pocode.webview.addPlainTextPageScript
 import com.pocode.webview.keepStartColor
@@ -132,7 +132,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
             // A keyboard the person put away is not one to answer yes for: the hold of the editor answer ends with it.
             endTextEditorHold()
             webView?.evaluateJavascript(
-                "if (window.__vscodroidKeyboardDismissed) window.__vscodroidKeyboardDismissed();",
+                "if (window.__pocodeKeyboardDismissed) window.__pocodeKeyboardDismissed();",
                 null,
             )
         },
@@ -140,7 +140,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         onExplicitDismissed = { ageMs ->
             endTextEditorHold()
             val gestureAtMs = System.currentTimeMillis() - ageMs
-            webView?.evaluateJavascript("window.__vscodroidKeyboardDismissed && window.__vscodroidKeyboardDismissed(true, $gestureAtMs);", null)
+            webView?.evaluateJavascript("window.__pocodeKeyboardDismissed && window.__pocodeKeyboardDismissed(true, $gestureAtMs);", null)
         },
     )
 
@@ -234,7 +234,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      *
      * Kept on the Activity rather than on the client that reports the crash.
      * `recreateWebView` builds a new WebView and `initBridge` a new
-     * [VSCodroidWebViewClient] on every cycle, so a counter held there is reset by
+     * [PocodeWebViewClient] on every cycle, so a counter held there is reset by
      * the very event it counts; and the bootstrap client calls the same method
      * directly, so both crash paths are only covered here.
      *
@@ -504,7 +504,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      * it went with the old process.
      */
     private fun deliverFileChooserResult(uris: List<Uri>) {
-        val client = webView?.webChromeClient as? VSCodroidWebChromeClient
+        val client = webView?.webChromeClient as? PocodeWebChromeClient
         if (client == null) {
             // Logged because a selection that goes nowhere looks from the outside
             // exactly like a picker that never opened, and the two need different
@@ -688,8 +688,8 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
             // user was left with an empty file wearing the name they chose and
             // no message either way.
             val script = "(function() {" +
-                "  if (!window.__vscodroidDownload) return false;" +
-                "  return window.__vscodroidDownload.send(" +
+                "  if (!window.__pocodeDownload) return false;" +
+                "  return window.__pocodeDownload.send(" +
                 "${JSONObject.quote(url)}, ${JSONObject.quote(requestId)});" +
                 "})()"
             webView?.evaluateJavascript(script) { answer ->
@@ -708,7 +708,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
          */
         override fun releaseBytes(url: String) {
             val script = "(function() {" +
-                "  var d = window.__vscodroidDownload;" +
+                "  var d = window.__pocodeDownload;" +
                 "  if (d) d.release(${JSONObject.quote(url)});" +
                 "})()"
             runOnUiThread { webView?.evaluateJavascript(script, null) }
@@ -922,7 +922,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         }
 
         // The other direction: documents the device holds that did not reach the editor.
-        // Its own wording, because "the only copy is inside VSCodroid" is the opposite of
+        // Its own wording, because "the only copy is inside Pocode" is the opposite of
         // true for these, and would send the user looking for a file that is safe.
         safManager.onDocumentsNotCopied { count, outOfRoom ->
             toMainThread.post {
@@ -942,7 +942,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
 
         // Something deleted in the editor that stayed on the device, because deleting
         // it would have taken content the sync never copied in. Its own wording again:
-        // the mirror copy is gone, so "the only copy is inside VSCodroid" would be
+        // the mirror copy is gone, so "the only copy is inside Pocode" would be
         // exactly backwards. Two sentences rather than one, because a directory was
         // kept for what is inside it and a document was kept for what it is, and the
         // engine has to say which: the entry is already unlinked by the time the event
@@ -1150,7 +1150,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      * callback opens in the browser while the workbench runs in this WebView, and
      * Android is free to kill an app whose screen the browser has taken; a phone
      * under memory pressure signing into an extension is a routine way to get
-     * there. The returning `vscodroid://callback` then builds a *new*
+     * there. The returning `pocode://callback` then builds a *new*
      * `MainActivity`, whose `onCreate` never looked at `intent.data`;
      * `SplashActivity.launchMain()` even forwards the data along, and it was
      * dropped on arrival.
@@ -1422,7 +1422,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         // this method returns; with the injector left in place it asks a
         // destroyed WebView, which answers by logging and never calling back.
         extraKeyRow?.keyInjector = null
-        (webView?.webViewClient as? VSCodroidWebViewClient)?.disposeAuthPage()
+        (webView?.webViewClient as? PocodeWebViewClient)?.disposeAuthPage()
         crashDialog?.setOnDismissListener(null)
         // Taken down with its screen, which the platform otherwise reports as a leaked window. Its
         // crash logs stay, so a screen made again for a font size or language change asks again.
@@ -1461,7 +1461,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      * A command `pip install` writes cannot run until the table has a row for it, and
      * the table was rebuilt only by SplashActivity's launch pass. Leaving with Back or
      * Home and tapping the icon brings this singleTask activity back without that
-     * pass, so "open VSCodroid again" left the command failing with `bad interpreter`
+     * pass, so "open Pocode again" left the command failing with `bad interpreter`
      * until the task was swiped from Recents. Cheap: one listing of `usr/bin` and two
      * small files written atomically, serialised with installs by the manager's lock.
      */
@@ -1542,8 +1542,8 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
             targetView.evaluateJavascript(
                 """
                 (function() {
-                    if (typeof window.__vscodroidFinishCompositionOnTurn !== 'function') return false;
-                    return window.__vscodroidFinishCompositionOnTurn($start);
+                    if (typeof window.__pocodeFinishCompositionOnTurn !== 'function') return false;
+                    return window.__pocodeFinishCompositionOnTurn($start);
                 })();
                 """.trimIndent(),
             ) { editable ->
@@ -1591,7 +1591,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         if (pressure == PRESSURE_NONE) return
         Logger.w(tag, "Memory pressure: $pressure (trim level $level)")
         webView?.evaluateJavascript(
-            "window.__vscodroid?.onLowMemory?.($level)", null
+            "window.__pocode?.onLowMemory?.($level)", null
         )
     }
 
@@ -1615,7 +1615,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      * of the name would be evaluated as script in our own page's realm.
      */
     private fun answerBridgeCommand(id: String, ok: Boolean, payload: String) {
-        val script = "if (window.__vscodroidBridgeReply) window.__vscodroidBridgeReply(" +
+        val script = "if (window.__pocodeBridgeReply) window.__pocodeBridgeReply(" +
             "${JSONObject.quote(id)}, $ok, ${JSONObject.quote(payload)})"
         webView?.evaluateJavascript(script, null)
     }
@@ -1725,7 +1725,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      * dialog over the sync progress and load the page twice.
      */
     private fun fileChooserIsPending(): Boolean =
-        (webView?.webChromeClient as? VSCodroidWebChromeClient)?.hasPendingFileChooser == true || folderPickerPending
+        (webView?.webChromeClient as? PocodeWebChromeClient)?.hasPendingFileChooser == true || folderPickerPending
 
     /**
      * Whether the create-document picker for a download is still waiting to be
@@ -1784,7 +1784,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         endTextEditorHold()
         webView = findViewById(R.id.webView)
         webView?.let { wv ->
-            VSCodroidWebView.configure(wv)
+            PocodeWebView.configure(wv)
             // The loading page's colour, before the first frame: the one the
             // workbench last painted, so a light theme starts light.
             paintWindowNow(lastPageColor(this))
@@ -1919,7 +1919,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      * `onRenderProcessGone` has a platform contract with teeth: returning false
      * (which the default `WebViewClient` does, and which is also what a WebView
      * with *no* client does) tells the framework the app cannot carry on, and it
-     * ends the application process. [VSCodroidWebViewClient] returns true and
+     * ends the application process. [PocodeWebViewClient] returns true and
      * rebuilds the view, but it is installed by [initBridge], which runs from
      * [loadVSCode] only once the server reports ready. That leaves the whole cold
      * start (up to the thirty seconds `waitForReady` will wait) with the
@@ -2002,7 +2002,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         }
 
         /**
-         * The same refusal [VSCodroidWebViewClient] makes, for the window this
+         * The same refusal [PocodeWebViewClient] makes, for the window this
          * client owns.
          *
          * That window is not a corner: this client is in force from the first
@@ -2068,7 +2068,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         // is up, which is the one state where moving focus resizes the window.
         // The keyboard guard holds the keyboard down again once it has gone.
         extraKeyRow?.onImeVisibilityChanged = { visible ->
-            webView?.evaluateJavascript("window.__vscodroidImeVisible = $visible;", null)
+            webView?.evaluateJavascript("window.__pocodeImeVisible = $visible;", null)
             if (visible) keyboardDismissal.shown()
             if (!visible) keyboardDismissal.hidden()
         }
@@ -2176,7 +2176,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      * re-injects is queued with `FLAG_UNHANDLED`, which `deliverInputEvent` sends
      * to `mSyntheticInputStage` INSTEAD of the stage that would deliver it here.
      * So this method never sees it, and cannot. That route is closed in
-     * [VSCodroidWebViewClient.onUnhandledKeyEvent], which carries the full
+     * [PocodeWebViewClient.onUnhandledKeyEvent], which carries the full
      * mechanism; the bootstrap client in [bootstrapClient] closes the same route
      * for the window before the real client is installed.
      *
@@ -2444,7 +2444,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
                     // restart the extension host to repair at most a webview opened
                     // while readiness was withdrawn, and such a webview's request
                     // waits for readiness instead: see
-                    // VSCodroidWebViewClient.interceptCdnRequest.
+                    // PocodeWebViewClient.interceptCdnRequest.
                     Logger.i(tag, "Adopted the server the page is connected to; not reloading")
                 } else {
                     loadVSCode(port)
@@ -2683,7 +2683,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      * Each page is only ever shown under a client that answers its own control,
      * and only one of the two controls is answered by both clients. [RETRY_URL]
      * lives in the webview package and is handled by [bootstrapClient] and by
-     * `VSCodroidWebViewClient`, because the server can give up at any point in the
+     * `PocodeWebViewClient`, because the server can give up at any point in the
      * session; [RELOAD_URL] is private here and is read by [bootstrapClient]
      * alone, which is sound only because [showRendererCrashLoop] is reached from
      * [recreateWebView] after `setupWebView` has put that client back. Shown under
@@ -3218,7 +3218,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         // that names a field. ServiceWorkerRetentionTest refuses any shape other
         // than `self.get()?....` for that reason.
         val self = WeakReference(this)
-        VSCodroidWebViewClient.setupServiceWorkerInterception(
+        PocodeWebViewClient.setupServiceWorkerInterception(
             { self.get()?.serverPort },
             { self.get()?.resourceRules?.roots },
             { self.get()?.resourceRules?.sensitive },
@@ -3227,7 +3227,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
             { self.get()?.resourceRules?.staticRoots },
         ) { self.get()?.nodeService?.getConnectionToken() }
 
-        wv.webViewClient = VSCodroidWebViewClient(
+        wv.webViewClient = PocodeWebViewClient(
             allowedPort = { serverPort },
             resourceRules = resourceRules,
             openFolder = { openWorkspaceRoot },
@@ -3365,7 +3365,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
             interfaceTranslations = applicationContext.assets,
             secretStorageKey = { SecretStorageKey.forApp(applicationContext).bytes() },
         )
-        wv.webChromeClient = VSCodroidWebChromeClient(
+        wv.webChromeClient = PocodeWebChromeClient(
             navigationIsOurs = ::navigationIsOurs,
         ) { allowMultiple ->
             // "*/*" rather than the input's accept types: the Upload command's
@@ -3484,7 +3484,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
     /**
      * When this app last asked the page to go somewhere, in `elapsedRealtime`.
      *
-     * Read by [VSCodroidWebChromeClient.onJsBeforeUnload] to tell a navigation
+     * Read by [PocodeWebChromeClient.onJsBeforeUnload] to tell a navigation
      * the user chose through this app's own UI from one the page started. The
      * first is answered for them; the second keeps the platform's dialog,
      * because a `beforeunload` only reaches that callback when the workbench has
@@ -3564,7 +3564,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         // reaching [loadVSCode]; [onServerReady] is refused for as long as that
         // page is up, so nothing else puts the bridge back. A picker result
         // landing afterwards would then load the real workbench under a client
-        // with no JS interface and no request interception: every VSCodroid
+        // with no JS interface and no request interception: every Pocode
         // command silently does nothing, the touch and keyboard injections never
         // run, and CDN requests leave the device instead of being served from
         // localhost, with nothing on screen saying so.
@@ -3642,7 +3642,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         // ExtraKeyRow null-guards every use, so it does nothing until a live one
         // arrives, which is the right thing for a row with no page under it.
         extraKeyRow?.keyInjector = null
-        (wv.webViewClient as? VSCodroidWebViewClient)?.disposeAuthPage()
+        (wv.webViewClient as? PocodeWebViewClient)?.disposeAuthPage()
         androidBridge?.shutdown()
         androidBridge = null
         wv.destroy()
@@ -3718,7 +3718,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      * VS Code's callback.html writes auth tokens to localStorage, but on Android
      * the callback opens in Chrome while the workbench runs in WebView: separate
      * localStorage domains. This method receives the token data via deep link
-     * (vscodroid://callback?data=ENCODED_JSON) and injects it into the WebView's
+     * (pocode://callback?data=ENCODED_JSON) and injects it into the WebView's
      * localStorage so the workbench can pick it up.
      *
      * The payload is read once, here, and what goes into the page is the result
@@ -3761,7 +3761,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         val key = JSONObject.quote("vscode-web.url-callbacks[$requestId]")
         val value = JSONObject.quote(callbackUri)
         val targetView = webView ?: return
-        val page = (targetView.webViewClient as? VSCodroidWebViewClient)?.authPage(targetView) ?: return
+        val page = (targetView.webViewClient as? PocodeWebViewClient)?.authPage(targetView) ?: return
         val generation = page.generation
         val documentId = AuthTabWindow.documentIdFor(requestId) ?: return
         val quotedDocumentId = JSONObject.quote(documentId)
@@ -3772,9 +3772,9 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
             targetView.evaluateJavascript("""
             (function() {
                 try {
-                    if (window.__vscodroidCallbackDocumentId !== $quotedDocumentId) return false;
+                    if (window.__pocodeCallbackDocumentId !== $quotedDocumentId) return false;
                     if (window !== window.top || location.origin !== $origin || location.pathname !== '/' ||
-                        (window.__vscodroid || {}).pageGeneration !== $generation) return false;
+                        (window.__pocode || {}).pageGeneration !== $generation) return false;
                     var key = $key;
                     var value = $value;
                     localStorage.setItem(key, value);
@@ -3788,7 +3788,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
                     }));
                     return true;
                 } catch(e) {
-                    console.error('[VSCodroid] Callback relay error:', e);
+                    console.error('[Pocode] Callback relay error:', e);
                     return false;
                 }
             })();
@@ -3822,7 +3822,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         private const val APP_NAVIGATION_WINDOW_MS = 10_000L
 
         /** The preferences file `PortFinder` and `SplashActivity` already use. */
-        private const val WORKSPACE_PREFS = "vscodroid"
+        private const val WORKSPACE_PREFS = "pocode"
 
         /** The workspace to reopen when there is no page left to read one from. */
         private const val KEY_LAST_FOLDER = "last_workspace_folder"
@@ -3857,7 +3857,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
          * about it, an older build reading a preferences file this one wrote
          * included, filters it out through the `exists` it already applies.
          */
-        private const val NO_FOLDER = "vscodroid:closed"
+        private const val NO_FOLDER = "pocode:closed"
 
         /**
          * The control on the renderer-crash page, recognised by [bootstrapClient].
@@ -3868,7 +3868,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
          * is up: [recreateWebView] clears `bridgeInitialized` and the refusal path
          * never reaches `loadVSCode`, so the real client is not installed.
          */
-        private const val RELOAD_URL = "vscodroid://reload-editor"
+        private const val RELOAD_URL = "pocode://reload-editor"
 
         /**
          * How much of `server.log` the server-gave-up page shows.

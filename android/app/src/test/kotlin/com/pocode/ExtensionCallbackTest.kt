@@ -35,7 +35,7 @@ import java.net.URLDecoder
  * The gate on the one exported entry point this app has.
  *
  * `AndroidManifest.xml` gives `MainActivity` a VIEW filter for
- * `vscodroid://callback` carrying BROWSABLE, so the sender is any installed app
+ * `pocode://callback` carrying BROWSABLE, so the sender is any installed app
  * or any page the user taps a link on, and what arrives is written into the
  * workbench's `localStorage` and announced with a synthetic `StorageEvent`. The
  * filter exists precisely so an outside app (the browser finishing a sign-in)
@@ -46,7 +46,7 @@ class ExtensionCallbackTest {
 
     @Test
     fun `the callback relay is recognised`() {
-        assertTrue(isExtensionCallback("vscodroid", "callback"))
+        assertTrue(isExtensionCallback("pocode", "callback"))
     }
 
     @Test
@@ -55,7 +55,7 @@ class ExtensionCallbackTest {
         // redundant. Either widens an exported, browsable entry point to
         // anything under the app's own scheme, or to any scheme at all pointed
         // at the word "callback".
-        assertFalse(isExtensionCallback("vscodroid", "anything-else"))
+        assertFalse(isExtensionCallback("pocode", "anything-else"))
         assertFalse(isExtensionCallback("https", "callback"))
     }
 
@@ -64,17 +64,17 @@ class ExtensionCallbackTest {
         // The routine case. MainActivity is singleTask, so every relaunch
         // arrives through the same two methods with null data.
         assertFalse(isExtensionCallback(null, null))
-        assertFalse(isExtensionCallback("vscodroid", null))
+        assertFalse(isExtensionCallback("pocode", null))
         assertFalse(isExtensionCallback(null, "callback"))
     }
 
     @Test
     fun `the scheme and host are matched case-insensitively while rejecting whitespace`() {
-        assertTrue(isExtensionCallback("VSCodroid", "callback"))
-        assertTrue(isExtensionCallback("vscodroid", "Callback"))
-        assertTrue(isExtensionCallback("VSCODROID", "CALLBACK"))
-        assertFalse(isExtensionCallback("vscodroid ", "callback"))
-        assertFalse(isExtensionCallback("vscodroid", " callback"))
+        assertTrue(isExtensionCallback("Pocode", "callback"))
+        assertTrue(isExtensionCallback("pocode", "Callback"))
+        assertTrue(isExtensionCallback("POCODE", "CALLBACK"))
+        assertFalse(isExtensionCallback("pocode ", "callback"))
+        assertFalse(isExtensionCallback("pocode", " callback"))
     }
 }
 
@@ -398,7 +398,7 @@ private fun uniqueNonce(): String = java.util.UUID.randomUUID().toString().repla
  * This is the half that decides whether opening a link is treated as starting a
  * sign-in. It used to be all of them: one timestamp, written by every
  * `openExternalUrl` call, so following a documentation link opened a ten-minute
- * window in which an unsolicited `vscodroid://callback` from anything on the
+ * window in which an unsolicited `pocode://callback` from anything on the
  * device would be answered.
  *
  * What replaces it is not a guess about the URL. `callback.html` refuses to run
@@ -411,7 +411,7 @@ class AuthRequestIdTest {
     @Test
     fun `the callback address names its own request`() {
         val ids = authRequestIdsIn(
-            "http://127.0.0.1:13337/callback?vscode-reqid=3&vscode-scheme=vscodroid" +
+            "http://127.0.0.1:13337/callback?vscode-reqid=3&vscode-scheme=pocode" +
                 "&vscode-authority=vscode.github-authentication&vscode-path=/did-authenticate"
         )
 
@@ -430,7 +430,7 @@ class AuthRequestIdTest {
             "https://github.com/login/oauth/authorize?client_id=abc" +
                 "&redirect_uri=https%3A%2F%2Fvscode.dev%2Fredirect&scope=repo" +
                 "&state=http%253A%252F%252F127.0.0.1%253A13337%252Fcallback" +
-                "%253Fvscode-reqid%253D7%2526vscode-scheme%253Dvscodroid" +
+                "%253Fvscode-reqid%253D7%2526vscode-scheme%253Dpocode" +
                 "&code_challenge_method=S256"
         )
 
@@ -456,7 +456,7 @@ class AuthRequestIdTest {
         assertEquals(
             secret,
             authCallbackNonceIn(
-                "http://127.0.0.1:13337/callback?vscode-reqid=3&vscodroid-nonce=$secret",
+                "http://127.0.0.1:13337/callback?vscode-reqid=3&pocode-nonce=$secret",
             ),
         )
         assertEquals(
@@ -464,7 +464,7 @@ class AuthRequestIdTest {
             authCallbackNonceIn(
                 "https://login.example.com/authorize?redirect_uri=" +
                     "http%3A%2F%2F127.0.0.1%3A13337%2Fcallback%3Fvscode-reqid%3D11" +
-                    "%26vscodroid-nonce%3D$secret",
+                    "%26pocode-nonce%3D$secret",
             ),
         )
         assertEquals(
@@ -472,7 +472,7 @@ class AuthRequestIdTest {
             authCallbackNonceIn(
                 "https://github.com/login/oauth/authorize?client_id=abc&state=" +
                     "http%253A%252F%252F127.0.0.1%253A13337%252Fcallback" +
-                    "%253Fvscode-reqid%253D7%2526vscodroid-nonce%253D$secret",
+                    "%253Fvscode-reqid%253D7%2526pocode-nonce%253D$secret",
             ),
         )
     }
@@ -482,8 +482,8 @@ class AuthRequestIdTest {
         for (link in listOf(
             "https://code.visualstudio.com/docs",
             "http://127.0.0.1:13337/callback?vscode-reqid=3",
-            "http://127.0.0.1:13337/callback?vscode-reqid=3&vscodroid-nonce=",
-            "http://127.0.0.1:13337/callback?vscode-reqid=3&vscodroid-nonce=not-hex-at-all",
+            "http://127.0.0.1:13337/callback?vscode-reqid=3&pocode-nonce=",
+            "http://127.0.0.1:13337/callback?vscode-reqid=3&pocode-nonce=not-hex-at-all",
         )) {
             assertNull(authCallbackNonceIn(link), "read a secret out of: $link")
         }
@@ -552,8 +552,8 @@ class CallbackStateEncodingTest {
                 "&redirect_uri=https://vscode.dev/redirect&scope=openid%20profile" +
                 "&response_type=code&code_challenge_method=S256"
         const val CALLBACK_QUERY =
-            "vscode-reqid=1&vscodroid-nonce=$NONCE" +
-                "&vscode-scheme=vscodroid&vscode-authority=vscode.microsoft-authentication"
+            "vscode-reqid=1&pocode-nonce=$NONCE" +
+                "&vscode-scheme=pocode&vscode-authority=vscode.microsoft-authentication"
 
         /** The address as the bridge receives it: only the `?` is escaped, twice. */
         const val MICROSOFT = "$AUTHORIZE&state=$CALLBACK%253F$CALLBACK_QUERY"
@@ -577,7 +577,7 @@ class CallbackStateEncodingTest {
         // The MCP provider's shape, which returns correctly today.
         val mcp = "https://auth.example.com/authorize?response_type=code&client_id=abc" +
             "&state=http%3A%2F%2F127.0.0.1%3A13337%2Fcallback%3Fvscode-reqid%3D4" +
-            "%26vscodroid-nonce%3D$NONCE%26vscode-scheme%3Dvscodroid" +
+            "%26pocode-nonce%3D$NONCE%26vscode-scheme%3Dpocode" +
             "%26vscode-authority%3Dvscode.mcp%26vscode-path%3D%252Fauthorize" +
             "%26vscode-query%3Dserver%253Dabc"
 
@@ -588,7 +588,7 @@ class CallbackStateEncodingTest {
     fun `an address with no callback in it is left alone`() {
         for (link in listOf(
             "https://code.visualstudio.com/docs?state=http://127.0.0.1:13337/",
-            "https://example.com/?state=abc&vscode-scheme=vscodroid",
+            "https://example.com/?state=abc&vscode-scheme=pocode",
             "http://192.168.1.50:5173/",
         )) {
             assertEquals(link, encodeCallbackState(link))
@@ -601,7 +601,7 @@ class CallbackStateEncodingTest {
         // parameters into the callback that the workbench never minted there.
         for (link in listOf(
             MICROSOFT.substringBefore("&vscode-authority="),
-            MICROSOFT.replace("&vscodroid-nonce=$NONCE", ""),
+            MICROSOFT.replace("&pocode-nonce=$NONCE", ""),
             "$MICROSOFT&vscode-path=%2Fdid-authenticate",
             MICROSOFT.replace("%253F", "?"),
             MICROSOFT.replace("127.0.0.1", "localhost"),
@@ -639,7 +639,7 @@ class CallbackRequestIdTest {
 
     @Test
     fun `the id in a relay payload is read`() {
-        val payload = """{"id":"7","uri":{"scheme":"vscodroid","authority":"vscode.github-authentication"}}"""
+        val payload = """{"id":"7","uri":{"scheme":"pocode","authority":"vscode.github-authentication"}}"""
 
         assertEquals("7", callbackRequestId(payload))
     }
@@ -657,7 +657,7 @@ class CallbackRequestIdTest {
 
     @Test
     fun `a payload with no id is refused rather than guessed at`() {
-        assertNull(callbackRequestId("""{"uri":{"scheme":"vscodroid"}}"""))
+        assertNull(callbackRequestId("""{"uri":{"scheme":"pocode"}}"""))
         assertNull(callbackRequestId("""{"id":""}"""))
     }
 
@@ -817,7 +817,7 @@ class AuthCallbackCallSiteTest {
 
         assertTrue(
             calls >= 1,
-            "the vscodroid://callback relay must refuse a callback no sign-in was " +
+            "the pocode://callback relay must refuse a callback no sign-in was " +
                 "waiting for; found $calls call site(s) in receiveCallbackIntent, and " +
                 "without one the exported entry point takes a value from anything on " +
                 "the device at any moment",
@@ -905,7 +905,7 @@ class AuthCallbackCallSiteTest {
         // every browser launch opening the callback window, whether or not a
         // sign-in was involved.
         //
-        // Not the only arming site any more. `VSCodroidWebViewClient` arms the
+        // Not the only arming site any more. `PocodeWebViewClient` arms the
         // link-navigation hand-off as well, and this reads AndroidBridge.kt
         // only; `ExternalUrlHandoffTest` holds that site to the same rule from
         // the other end, by driving it with an address whose only number is not
@@ -2058,7 +2058,7 @@ class CallbackRelayDecisionTest {
         }
     }
 
-    private fun deliver(dataPayload: String?, scheme: String = "vscodroid", host: String = "callback") {
+    private fun deliver(dataPayload: String?, scheme: String = "pocode", host: String = "callback") {
         val uri = mockk<Uri>(relaxed = true)
         every { uri.scheme } returns scheme
         every { uri.host } returns host
@@ -2073,9 +2073,9 @@ class CallbackRelayDecisionTest {
 
     private fun payload(id: String = requestId, nonce: String? = secret): String =
         if (nonce != null) {
-            """{"id":"$id","uri":{"scheme":"vscodroid","authority":"vscode.github-authentication","query":"code=abc&vscodroid-nonce=$nonce"}}"""
+            """{"id":"$id","uri":{"scheme":"pocode","authority":"vscode.github-authentication","query":"code=abc&pocode-nonce=$nonce"}}"""
         } else {
-            """{"id":"$id","uri":{"scheme":"vscodroid","authority":"vscode.github-authentication","query":"code=abc"}}"""
+            """{"id":"$id","uri":{"scheme":"pocode","authority":"vscode.github-authentication","query":"code=abc"}}"""
         }
 
     @BeforeEach
@@ -2126,12 +2126,12 @@ class CallbackRelayDecisionTest {
     @Test
     fun `a delivered callback is written only once and a failed write can be retried`() {
         val view = mockk<android.webkit.WebView>(relaxed = true)
-        val client = mockk<com.pocode.webview.VSCodroidWebViewClient>(relaxed = true)
+        val client = mockk<com.pocode.webview.PocodeWebViewClient>(relaxed = true)
         val replies = mutableListOf<android.webkit.ValueCallback<String>>()
         var calls = 0
         every { view.webViewClient } returns client
         every { client.authPage(view) } answers {
-            com.pocode.webview.VSCodroidWebViewClient.AuthPage(
+            com.pocode.webview.PocodeWebViewClient.AuthPage(
                 view, AuthTabWindow.pageGeneration(), "http://127.0.0.1:13337",
             )
         }

@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test
 import java.io.File
 
 /**
- * `vscodroid.antigravity.runEngine` is consent given for the apps on one phone,
+ * `pocode.antigravity.runEngine` is consent given for the apps on one phone,
  * and the machine settings file it lives in travels with a backup and a move to
  * a new phone. Setup on an install no build has completed setup on, which is
  * what a restore is, turns it off and leaves the rest of the file alone.
@@ -18,7 +18,7 @@ import java.io.File
  * `EngineConsentSetupRunTest` runs the setup that calls this.
  */
 class EngineConsentRestoreTest {
-    private val key = "vscodroid.antigravity.runEngine"
+    private val key = "pocode.antigravity.runEngine"
 
     @Test
     fun `the setting on in the file the app writes is turned off and nothing else moves`() {
@@ -35,8 +35,8 @@ class EngineConsentRestoreTest {
             Triple("CRLF", "{\r\n\t\"$key\": true\r\n}\r\n", "{\r\n\t\"$key\": false\r\n}\r\n"),
             Triple(
                 "an escaped dot",
-                "{\n    \"vscodroid.antigravity\\u002erunEngine\": true\n}\n",
-                "{\n    \"vscodroid.antigravity\\u002erunEngine\": false\n}\n",
+                "{\n    \"pocode.antigravity\\u002erunEngine\": true\n}\n",
+                "{\n    \"pocode.antigravity\\u002erunEngine\": false\n}\n",
             ),
             Triple(
                 "comments around the value",
@@ -49,29 +49,29 @@ class EngineConsentRestoreTest {
                 "{\n    \"$key\": false,\n    \"a\": \"/*\",\n    \"$key\": false\n}\n",
             ),
             Triple(
-                "the setting written as an object under vscodroid.antigravity",
-                "{\n    \"vscodroid.antigravity\": { \"runEngine\": true }\n}\n",
-                "{\n    \"vscodroid.antigravity\": { \"runEngine\": false }\n}\n",
+                "the setting written as an object under pocode.antigravity",
+                "{\n    \"pocode.antigravity\": { \"runEngine\": true }\n}\n",
+                "{\n    \"pocode.antigravity\": { \"runEngine\": false }\n}\n",
             ),
             Triple(
                 "the fully nested form",
-                "{\n    \"vscodroid\": { \"antigravity\": { \"runEngine\": true } }\n}\n",
-                "{\n    \"vscodroid\": { \"antigravity\": { \"runEngine\": false } }\n}\n",
+                "{\n    \"pocode\": { \"antigravity\": { \"runEngine\": true } }\n}\n",
+                "{\n    \"pocode\": { \"antigravity\": { \"runEngine\": false } }\n}\n",
             ),
             Triple(
                 "an object spelled with an escape, and a tab before the value",
-                "{\n    \"vscodroid\\u002eantigravity\": {\n        \"runEngine\":\ttrue\n    }\n}\n",
-                "{\n    \"vscodroid\\u002eantigravity\": {\n        \"runEngine\":\tfalse\n    }\n}\n",
+                "{\n    \"pocode\\u002eantigravity\": {\n        \"runEngine\":\ttrue\n    }\n}\n",
+                "{\n    \"pocode\\u002eantigravity\": {\n        \"runEngine\":\tfalse\n    }\n}\n",
             ),
             Triple(
                 "a copy a later key replaces, which the reader reads as off and which is turned off all the same",
-                "{\n    \"$key\": true,\n    \"vscodroid\": {}\n}\n",
-                "{\n    \"$key\": false,\n    \"vscodroid\": {}\n}\n",
+                "{\n    \"$key\": true,\n    \"pocode\": {}\n}\n",
+                "{\n    \"$key\": false,\n    \"pocode\": {}\n}\n",
             ),
             Triple(
                 "two spellings at once",
-                "{\n    \"vscodroid.antigravity\": { \"runEngine\": true },\n    \"$key\": true\n}\n",
-                "{\n    \"vscodroid.antigravity\": { \"runEngine\": false },\n    \"$key\": false\n}\n",
+                "{\n    \"pocode.antigravity\": { \"runEngine\": true },\n    \"$key\": true\n}\n",
+                "{\n    \"pocode.antigravity\": { \"runEngine\": false },\n    \"$key\": false\n}\n",
             ),
             Triple(
                 "after a long string, a deep array and a comment that holds a quote",
@@ -102,8 +102,8 @@ class EngineConsentRestoreTest {
             "quoted inside another value" to "{\n    \"note\": \"\\\"$key\\\": true\"\n}\n",
             "not an object" to "[{\"$key\": true}]\n",
             "a dot inside a nested key, which VS Code does not split" to
-                "{\n    \"vscodroid\": { \"antigravity.runEngine\": true }\n}\n",
-            "inside an array under the setting's parent" to "{\n    \"vscodroid.antigravity\": [ { \"runEngine\": true } ]\n}\n",
+                "{\n    \"pocode\": { \"antigravity.runEngine\": true }\n}\n",
+            "inside an array under the setting's parent" to "{\n    \"pocode.antigravity\": [ { \"runEngine\": true } ]\n}\n",
             "a word that only starts like true" to "{\n    \"$key\": trueish\n}\n",
             "a string, not the value true" to "{\n    \"$key\": \"true\"\n}\n",
             "a key that is not the setting's, with a value that is" to "{\n    \"$key.extra\": true\n}\n",

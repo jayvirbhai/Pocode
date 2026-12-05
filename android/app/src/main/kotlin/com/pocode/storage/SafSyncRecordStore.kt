@@ -35,7 +35,7 @@ import com.pocode.storage.SafSyncEngine.Companion.isLink
 // Synced record, receipt persistence, and deletion reconciliation helpers for [SafSyncEngine].
 
 /**
- * Removes a `<name>.vscodroid-partial` entry beside a document when every byte it holds is
+ * Removes a `<name>.pocode-partial` entry beside a document when every byte it holds is
  * the start of that document's copy in the mirror.
  *
  * Builds up to 1.5.0 streamed a device document into that name before renaming it into place,

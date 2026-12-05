@@ -71,7 +71,7 @@ class ToolchainReinstallTest {
         every { context.cacheDir } returns File(filesDir, "cache")
         every { context.packageName } returns "com.pocode"
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
         statuses.clear()
     }
 
@@ -86,7 +86,7 @@ class ToolchainReinstallTest {
     }
 
     private fun record(body: String) =
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(body)
+        File(filesDir, "home/.pocode/toolchains.json").writeText(body)
 
     private fun file(rel: String, text: String = "x") = File(filesDir, rel).apply {
         parentFile?.mkdirs()

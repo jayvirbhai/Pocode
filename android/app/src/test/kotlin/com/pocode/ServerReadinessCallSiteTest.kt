@@ -13,8 +13,8 @@ import com.pocode.service.StartupNotice
 import com.pocode.storage.SafStorageManager
 import com.pocode.util.Logger
 import com.pocode.webview.DownloadCoordinator
-import com.pocode.webview.VSCodroidWebChromeClient
-import com.pocode.webview.VSCodroidWebViewClient
+import com.pocode.webview.PocodeWebChromeClient
+import com.pocode.webview.PocodeWebViewClient
 import io.mockk.Runs
 import io.mockk.every
 import io.mockk.just
@@ -178,7 +178,7 @@ class ServerReadinessCallSiteTest {
 
     @Test
     fun `pending file chooser prevents recovery`() {
-        val chrome = mockk<VSCodroidWebChromeClient>()
+        val chrome = mockk<PocodeWebChromeClient>()
         every { chrome.hasPendingFileChooser } returns true
         every { webView.webChromeClient } returns chrome
         resume()
@@ -204,9 +204,9 @@ class ServerReadinessCallSiteTest {
     private fun installWebViewClient(port: Int = 13337): WebViewClient {
         mockkStatic(Uri::class)
         every { Uri.encode(any()) } answers { firstArg() }
-        mockkObject(VSCodroidWebViewClient.Companion)
+        mockkObject(PocodeWebViewClient.Companion)
         every {
-            VSCodroidWebViewClient.setupServiceWorkerInterception(any(), any(), any(), any(), any(), any(), any())
+            PocodeWebViewClient.setupServiceWorkerInterception(any(), any(), any(), any(), any(), any(), any())
         } just Runs
         every { Logger.d(any(), any()) } just Runs
         every { service.getConnectionToken() } returns "token"

@@ -26,7 +26,7 @@ import org.junit.jupiter.api.Test
  * re-read a suffix test.
  *
  * NEGATIVE CONTROL: drop `.substringBefore('?')` from
- * `VSCodroidWebViewClient.assetPathOf` and every case naming a token below goes
+ * `PocodeWebViewClient.assetPathOf` and every case naming a token below goes
  * red, while the bare-path case stays green.
  */
 class ProxiedAssetSuffixTest {
@@ -37,12 +37,12 @@ class ProxiedAssetSuffixTest {
     @Test
     fun `a proxied script is still a static asset with the token appended`() {
         assertTrue(
-            VSCodroidWebViewClient.isStaticAsset("$staticRoot/out/vs/workbench/workbench.js?tkn=$token"),
+            PocodeWebViewClient.isStaticAsset("$staticRoot/out/vs/workbench/workbench.js?tkn=$token"),
             "the workbench's own scripts are versioned by commit hash and are the whole " +
                 "reason the immutable cache header exists",
         )
         assertTrue(
-            VSCodroidWebViewClient.isStaticAsset("$staticRoot/out/vs/workbench/workbench.css?tkn=$token"),
+            PocodeWebViewClient.isStaticAsset("$staticRoot/out/vs/workbench/workbench.css?tkn=$token"),
         )
     }
 
@@ -50,7 +50,7 @@ class ProxiedAssetSuffixTest {
     fun `a proxied script keeps its MIME type with the token appended`() {
         assertEquals(
             "application/javascript",
-            VSCodroidWebViewClient.guessMimeType("$staticRoot/out/vs/workbench/workbench.js?tkn=$token"),
+            PocodeWebViewClient.guessMimeType("$staticRoot/out/vs/workbench/workbench.js?tkn=$token"),
             "handed to the WebView as application/octet-stream, a script does not run",
         )
     }
@@ -60,12 +60,12 @@ class ProxiedAssetSuffixTest {
         // The other half. Without it, an assetPathOf that answered with a
         // constant `.js` would satisfy both cases above.
         assertFalse(
-            VSCodroidWebViewClient.isStaticAsset("$staticRoot/out/vs/code/browser/index.html?tkn=$token"),
+            PocodeWebViewClient.isStaticAsset("$staticRoot/out/vs/code/browser/index.html?tkn=$token"),
             "a document is not versioned by commit hash and must not be cached forever",
         )
         assertEquals(
             "text/html",
-            VSCodroidWebViewClient.guessMimeType("$staticRoot/out/vs/code/browser/index.html?tkn=$token"),
+            PocodeWebViewClient.guessMimeType("$staticRoot/out/vs/code/browser/index.html?tkn=$token"),
         )
     }
 
@@ -79,15 +79,15 @@ class ProxiedAssetSuffixTest {
         // immutable, since the paths it resolves are the user's own and carry no
         // version. The suffix answer is pinned here all the same, because the
         // question is the same one either caller asks.
-        assertTrue(VSCodroidWebViewClient.isStaticAsset("/data/user/0/extensions/md/media/m.css"))
-        assertFalse(VSCodroidWebViewClient.isStaticAsset("/data/user/0/projects/app/notes.md"))
+        assertTrue(PocodeWebViewClient.isStaticAsset("/data/user/0/extensions/md/media/m.css"))
+        assertFalse(PocodeWebViewClient.isStaticAsset("/data/user/0/projects/app/notes.md"))
         assertEquals(
             "image/svg+xml",
-            VSCodroidWebViewClient.guessMimeType("/data/user/0/extensions/md/media/icon.svg"),
+            PocodeWebViewClient.guessMimeType("/data/user/0/extensions/md/media/icon.svg"),
         )
         assertEquals(
             "application/octet-stream",
-            VSCodroidWebViewClient.guessMimeType("/data/user/0/projects/app/notes.md"),
+            PocodeWebViewClient.guessMimeType("/data/user/0/projects/app/notes.md"),
         )
     }
 
@@ -104,14 +104,14 @@ class ProxiedAssetSuffixTest {
      */
     @Test
     fun `the types an extension webview needs are answered`() {
-        assertEquals("text/javascript", VSCodroidWebViewClient.guessMimeType("/x/m.mjs"))
-        assertEquals("application/wasm", VSCodroidWebViewClient.guessMimeType("/x/m.wasm"))
-        assertEquals("image/jpeg", VSCodroidWebViewClient.guessMimeType("/x/photo.jpg"))
-        assertEquals("image/jpeg", VSCodroidWebViewClient.guessMimeType("/x/photo.jpeg"))
-        assertEquals("image/gif", VSCodroidWebViewClient.guessMimeType("/x/anim.gif"))
-        assertEquals("image/webp", VSCodroidWebViewClient.guessMimeType("/x/pic.webp"))
-        assertEquals("video/mp4", VSCodroidWebViewClient.guessMimeType("/x/clip.MP4"))
-        assertEquals("audio/mpeg", VSCodroidWebViewClient.guessMimeType("/x/track.mp3"))
+        assertEquals("text/javascript", PocodeWebViewClient.guessMimeType("/x/m.mjs"))
+        assertEquals("application/wasm", PocodeWebViewClient.guessMimeType("/x/m.wasm"))
+        assertEquals("image/jpeg", PocodeWebViewClient.guessMimeType("/x/photo.jpg"))
+        assertEquals("image/jpeg", PocodeWebViewClient.guessMimeType("/x/photo.jpeg"))
+        assertEquals("image/gif", PocodeWebViewClient.guessMimeType("/x/anim.gif"))
+        assertEquals("image/webp", PocodeWebViewClient.guessMimeType("/x/pic.webp"))
+        assertEquals("video/mp4", PocodeWebViewClient.guessMimeType("/x/clip.MP4"))
+        assertEquals("audio/mpeg", PocodeWebViewClient.guessMimeType("/x/track.mp3"))
     }
 
     /**
@@ -122,8 +122,8 @@ class ProxiedAssetSuffixTest {
      */
     @Test
     fun `an extension in one list is in the other`() {
-        assertTrue(VSCodroidWebViewClient.isStaticAsset("/x/photo.jpg"))
-        assertEquals("image/jpeg", VSCodroidWebViewClient.guessMimeType("/x/photo.jpg"))
+        assertTrue(PocodeWebViewClient.isStaticAsset("/x/photo.jpg"))
+        assertEquals("image/jpeg", PocodeWebViewClient.guessMimeType("/x/photo.jpg"))
     }
 
     /**
@@ -134,14 +134,14 @@ class ProxiedAssetSuffixTest {
      */
     @Test
     fun `the charset is read out of the content type`() {
-        assertEquals("iso-8859-1", VSCodroidWebViewClient.charsetOf("text/html; charset=iso-8859-1"))
-        assertEquals("utf-8", VSCodroidWebViewClient.charsetOf("text/html; charset=\"utf-8\""))
+        assertEquals("iso-8859-1", PocodeWebViewClient.charsetOf("text/html; charset=iso-8859-1"))
+        assertEquals("utf-8", PocodeWebViewClient.charsetOf("text/html; charset=\"utf-8\""))
         assertEquals(
-            "utf-8", VSCodroidWebViewClient.charsetOf("application/javascript"),
+            "utf-8", PocodeWebViewClient.charsetOf("application/javascript"),
             "a response that names no charset still needs one, and utf-8 is what the " +
                 "server tree is written in",
         )
-        assertEquals("utf-8", VSCodroidWebViewClient.charsetOf(null))
+        assertEquals("utf-8", PocodeWebViewClient.charsetOf(null))
     }
 
     @Test
@@ -156,7 +156,7 @@ class ProxiedAssetSuffixTest {
         )
         assertAll(cases.map { (path, expected) ->
             org.junit.jupiter.api.function.Executable {
-                assertEquals(expected, VSCodroidWebViewClient.guessMimeType(path), path)
+                assertEquals(expected, PocodeWebViewClient.guessMimeType(path), path)
             }
         })
     }
@@ -164,17 +164,17 @@ class ProxiedAssetSuffixTest {
     @Test
     fun `complete proxied URLs still remove their actual query for suffix tests`() {
         val url = "http://127.0.0.1:41293/stable-c/static/entry.js?tkn=dummy"
-        assertEquals("application/javascript", VSCodroidWebViewClient.guessMimeType(url))
-        assertTrue(VSCodroidWebViewClient.isStaticAsset(url))
+        assertEquals("application/javascript", PocodeWebViewClient.guessMimeType(url))
+        assertTrue(PocodeWebViewClient.isStaticAsset(url))
         val module = "https://host/a%3Fb/entry.mjs?tkn=dummy"
-        assertEquals("text/javascript", VSCodroidWebViewClient.guessMimeType(module))
-        assertTrue(VSCodroidWebViewClient.isStaticAsset(module))
-        assertFalse(VSCodroidWebViewClient.isStaticAsset("https://host/index.html?tkn=dummy"))
+        assertEquals("text/javascript", PocodeWebViewClient.guessMimeType(module))
+        assertTrue(PocodeWebViewClient.isStaticAsset(module))
+        assertFalse(PocodeWebViewClient.isStaticAsset("https://host/index.html?tkn=dummy"))
     }
 
     @Test
     fun `decoded literal fragments remain file characters`() {
-        assertEquals("text/javascript", VSCodroidWebViewClient.guessMimeType("/work/a#b/entry.mjs"))
-        assertEquals("text/css", VSCodroidWebViewClient.guessMimeType("/work/style#draft.css"))
+        assertEquals("text/javascript", PocodeWebViewClient.guessMimeType("/work/a#b/entry.mjs"))
+        assertEquals("text/css", PocodeWebViewClient.guessMimeType("/work/style#draft.css"))
     }
 }

@@ -230,13 +230,13 @@ class StoragePreflightTest {
     private fun stageStray(dir: String, bytes: Int, index: Int = 1): File {
         val parent = File(filesDir, dir)
         assertTrue(parent.isDirectory || parent.mkdirs(), "could not stage $dir")
-        return File(parent, ".vscodroid-${index.toString(16)}-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e3$index.tmp~")
+        return File(parent, ".pocode-${index.toString(16)}-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e3$index.tmp~")
             .apply { writeText("x".repeat(bytes)) }
     }
 
     /** Writes [bytes] into one extension directory, the way an install leaves it. */
     private fun stageExtension(dirName: String, bytes: Int) {
-        val dir = File(filesDir, "home/.vscodroid/extensions/$dirName")
+        val dir = File(filesDir, "home/.pocode/extensions/$dirName")
         assertTrue(dir.mkdirs(), "could not stage $dirName")
         File(dir, "extension.js").writeText("x".repeat(bytes))
     }
@@ -791,8 +791,8 @@ class StoragePreflightTest {
         stageServerTree(assetBytes)
         val parent = File(filesDir, "server/vscode-reh/out")
         val noPrefix = File(parent, "scratch.tmp~").apply { writeText("a person's file") }
-        val noTilde = File(parent, ".vscodroid-1-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e31.tmp").apply { writeText("another") }
-        val sameEnds = File(parent, ".vscodroid-notes.tmp~").apply { writeText("begins and ends like one") }
+        val noTilde = File(parent, ".pocode-1-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e31.tmp").apply { writeText("another") }
+        val sameEnds = File(parent, ".pocode-notes.tmp~").apply { writeText("begins and ends like one") }
 
         val result = runBlocking {
             setupHolding(listOf(noPrefix, noTilde, sameEnds), free = largestAssetBytes + slack).runSetup()
@@ -812,8 +812,8 @@ class StoragePreflightTest {
     @Test
     fun `a tree behind a link above its root is not swept`() {
         stageServerTree(assetBytes)
-        val behind = File(filesDir, "elsewhere/.vscodroid/extensions/kept-1.0.0").apply { mkdirs() }
-            .let { File(it, ".vscodroid-5-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e35.tmp~").apply { writeText("x") } }
+        val behind = File(filesDir, "elsewhere/.pocode/extensions/kept-1.0.0").apply { mkdirs() }
+            .let { File(it, ".pocode-5-0e9d7c61-3b52-4a0f-8f4e-6c1d9b7a5e35.tmp~").apply { writeText("x") } }
         Files.createSymbolicLink(File(filesDir, "home").toPath(), File(filesDir, "elsewhere").toPath())
 
         val result = runBlocking { setupHolding(listOf(behind), free = largestAssetBytes + slack).runSetup() }
@@ -855,7 +855,7 @@ class StoragePreflightTest {
         stageServerTree(assetBytes)
         val inServer = stageStray("server/vscode-reh/out", 1024, index = 1)
         val inUsr = stageStray("usr/lib", 1024, index = 2)
-        val inExtensions = stageStray("home/.vscodroid/extensions/someone.else-1.0.0", 1024, index = 3)
+        val inExtensions = stageStray("home/.pocode/extensions/someone.else-1.0.0", 1024, index = 3)
         val elsewhere = stageStray("elsewhere", 1024, index = 4)
         Files.createSymbolicLink(File(filesDir, "server/outbound").toPath(), File(filesDir, "elsewhere").toPath())
 

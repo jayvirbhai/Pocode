@@ -58,12 +58,12 @@ class ServerLogTest {
         val credential = "0123456789abcdef".repeat(4)
         val log = ServerLog(logFile())
         listOf("http", "https").forEach { scheme ->
-            log.append("HTTP_PROXY=$scheme://vscodroid:$credential@127.0.0.1:41234")
-            log.append("""{"proxy":"$scheme://vscodroid:$credential@127.0.0.1:41234"}""")
+            log.append("HTTP_PROXY=$scheme://pocode:$credential@127.0.0.1:41234")
+            log.append("""{"proxy":"$scheme://pocode:$credential@127.0.0.1:41234"}""")
         }
         val lines = logFile().readLines()
         assertEquals(4, lines.size)
-        assertTrue(lines.all { "vscodroid:<redacted>@127.0.0.1:41234" in it }, lines.toString())
+        assertTrue(lines.all { "pocode:<redacted>@127.0.0.1:41234" in it }, lines.toString())
         assertFalse(credential in logFile().readText(), lines.toString())
         assertEquals(logFile().readText(), redactSecrets(logFile().readText()))
         listOf("http://127.0.0.1:41234/path@file", "https://example.invalid/path").forEach {
@@ -486,7 +486,7 @@ class ServerLogTest {
             "<4242><stderr> AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfi" to
                 "wJalrXUtnFEMI/K7MDENG/bPxRfi",
             "<4242><stderr> VSCODE_AGENT_TOKEN=1234567890abcdef" to "1234567890abcdef",
-            "<4242><stderr> VSCODROID_SERVER_RUN_ID=private-run-identity" to "private-run-identity",
+            "<4242><stderr> POCODE_SERVER_RUN_ID=private-run-identity" to "private-run-identity",
             "<4242><stderr> export user_token=abc123def456" to "abc123def456",
         )
         secrets.keys.forEach { log.append(it) }

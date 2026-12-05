@@ -63,9 +63,9 @@ class WriteLockSymlinkSerializationTest {
     fun `holdingWriteLock on a symlink serializes against writeAtomically through that symlink`() {
         val real = File(filesDir, "dotfiles/settings.json").apply {
             parentFile!!.mkdirs()
-            writeText("""{"vscodroid.antigravity.runEngine": true}""")
+            writeText("""{"pocode.antigravity.runEngine": true}""")
         }
-        val link = File(filesDir, "home/.vscodroid/data/Machine/settings.json").apply {
+        val link = File(filesDir, "home/.pocode/data/Machine/settings.json").apply {
             parentFile!!.mkdirs()
         }
         Files.createSymbolicLink(link.toPath(), real.toPath())
@@ -95,7 +95,7 @@ class WriteLockSymlinkSerializationTest {
             // Re-entrant write through the symlink must succeed and keep the link intact.
             assertTrue(
                 writeAtomically(link, throughLink = true) { out ->
-                    out.write("""{"vscodroid.antigravity.runEngine": false}""".toByteArray())
+                    out.write("""{"pocode.antigravity.runEngine": false}""".toByteArray())
                 },
             )
         }
@@ -112,7 +112,7 @@ class WriteLockSymlinkSerializationTest {
             parentFile!!.mkdirs()
             writeText("{}")
         }
-        val link = File(filesDir, "home/.vscodroid/data/Machine/settings.json").apply {
+        val link = File(filesDir, "home/.pocode/data/Machine/settings.json").apply {
             parentFile!!.mkdirs()
         }
         Files.createSymbolicLink(link.toPath(), real.toPath())
@@ -191,7 +191,7 @@ class WriteLockSymlinkSerializationTest {
         val settings = File(Environment.getMachineSettingsPath(context)).apply { parentFile!!.mkdirs() }
         Files.createSymbolicLink(settings.toPath(), real.toPath())
 
-        val legacy = File(filesDir, "home/.vscodroid/User/settings.json").apply {
+        val legacy = File(filesDir, "home/.pocode/User/settings.json").apply {
             parentFile!!.mkdirs()
             writeText("""{"workbench.colorTheme": "Monokai"}""")
         }
@@ -234,7 +234,7 @@ class WriteLockSymlinkSerializationTest {
     fun `dotfile appenders serialize on symlinked bashrc under holdingWriteLock`() {
         val real = File(filesDir, "dotfiles/.bashrc").apply {
             parentFile!!.mkdirs()
-            writeText("# VSCodroid bash configuration\nexport PROJECTS_DIR='/p'\n")
+            writeText("# Pocode bash configuration\nexport PROJECTS_DIR='/p'\n")
         }
         val bashrc = File(filesDir, "home/.bashrc").apply { parentFile!!.mkdirs() }
         Files.createSymbolicLink(bashrc.toPath(), real.toPath())

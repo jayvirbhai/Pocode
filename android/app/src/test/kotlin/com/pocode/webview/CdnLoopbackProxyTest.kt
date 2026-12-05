@@ -85,7 +85,7 @@ class CdnLoopbackProxyTest {
                 System.setProperty("http.proxyPort", proxy.port.toString())
                 System.setProperty("http.nonProxyHosts", "")
 
-                VSCodroidWebViewClient.interceptCdnRequest(
+                PocodeWebViewClient.interceptCdnRequest(
                     request(), server.port, { token }, emptyList(), emptyList(), { null },
                     tokenWaitMs = 0,
                 )
@@ -114,7 +114,7 @@ class CdnLoopbackProxyTest {
             val req = request()
             every { req.method } returns "POST"
 
-            val response = VSCodroidWebViewClient.interceptCdnRequest(
+            val response = PocodeWebViewClient.interceptCdnRequest(
                 req, server.port, { token }, emptyList(), emptyList(), { null },
                 tokenWaitMs = 0,
             )
@@ -144,7 +144,7 @@ class CdnLoopbackProxyTest {
                     }
                 }
                 try {
-                    val response = VSCodroidWebViewClient.interceptCdnRequest(
+                    val response = PocodeWebViewClient.interceptCdnRequest(
                         request(), redirector.localPort, { token }, emptyList(), emptyList(), { null },
                         tokenWaitMs = 0,
                     )

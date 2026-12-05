@@ -139,7 +139,7 @@ class StartupDirGuardTest {
     /**
      * A record an older release left behind must not steer a shell.
      *
-     * `~/.vscodroid_folder` was written only when a device folder was opened
+     * `~/.pocode_folder` was written only when a device folder was opened
      * through the picker, and nothing ever cleared it, so a device that opened one
      * once sent every later empty-window shell into that mirror. A mirror with no
      * live watcher takes writes that reach the user's device folder only when they
@@ -155,7 +155,7 @@ class StartupDirGuardTest {
     fun `a folder record left by an older release is ignored`() {
         val recorded = File(filesDir, "recorded").apply { mkdirs() }
         createBashrc()
-        File(home, ".vscodroid_folder").writeText(recorded.path)
+        File(home, ".pocode_folder").writeText(recorded.path)
 
         assertEquals(
             projects.canonicalPath, endsUpIn(home),
@@ -174,14 +174,14 @@ class StartupDirGuardTest {
      */
     private fun writeLegacyBashrc(): ByteArray {
         val text = """
-            # VSCodroid bash configuration
+            # Pocode bash configuration
 
             export PROJECTS_DIR='${projects.path}'
             alias ll='ls -la'
 
             # Start in the active folder (SAF or default projects dir)
-            if [ -f "${'$'}HOME/.vscodroid_folder" ]; then
-                __folder="${'$'}(cat "${'$'}HOME/.vscodroid_folder" 2>/dev/null)"
+            if [ -f "${'$'}HOME/.pocode_folder" ]; then
+                __folder="${'$'}(cat "${'$'}HOME/.pocode_folder" 2>/dev/null)"
                 [ -d "${'$'}__folder" ] && cd "${'$'}__folder" 2>/dev/null || cd "${'$'}PROJECTS_DIR" 2>/dev/null || true
                 unset __folder
             else
@@ -202,7 +202,7 @@ class StartupDirGuardTest {
         FirstRunSetup(context).ensureStartupDirGuard()
 
         val after = bashrc.readText()
-        assertTrue(after.contains("vscodroid startup dir"), "the block was not replaced")
+        assertTrue(after.contains("pocode startup dir"), "the block was not replaced")
         assertFalse(
             after.contains("# Start in the active folder (SAF or default projects dir)"),
             "the unguarded block is still there as well",
@@ -227,23 +227,23 @@ class StartupDirGuardTest {
     @Test
     fun `a device on the v1 block is moved to v2`() {
         val text = """
-            # VSCodroid bash configuration
+            # Pocode bash configuration
 
             export PROJECTS_DIR='${projects.path}'
 
-            # >>> vscodroid startup dir v1 >>>
+            # >>> pocode startup dir v1 >>>
             # Start in the active folder ONLY when this shell was given no directory of
             # its own. See FirstRunSetup.ensureStartupDirGuard for why the test is -ef.
             if [ "${'$'}PWD" -ef "${'$'}HOME" ]; then
-                if [ -f "${'$'}HOME/.vscodroid_folder" ]; then
-                    __folder="${'$'}(cat "${'$'}HOME/.vscodroid_folder" 2>/dev/null)"
+                if [ -f "${'$'}HOME/.pocode_folder" ]; then
+                    __folder="${'$'}(cat "${'$'}HOME/.pocode_folder" 2>/dev/null)"
                     [ -d "${'$'}__folder" ] && cd "${'$'}__folder" 2>/dev/null || cd "${'$'}PROJECTS_DIR" 2>/dev/null || true
                     unset __folder
                 else
                     cd "${'$'}PROJECTS_DIR" 2>/dev/null || true
                 fi
             fi
-            # <<< vscodroid startup dir v1 <<<
+            # <<< pocode startup dir v1 <<<
 
             # the user's own alias
         """.trimIndent() + "\n"
@@ -254,7 +254,7 @@ class StartupDirGuardTest {
         val after = bashrc.readText()
         assertTrue(after.contains("startup dir v2"), "the v1 block was not replaced")
         assertFalse(
-            after.contains(".vscodroid_folder"),
+            after.contains(".pocode_folder"),
             "the record branch survived the migration, so an empty window still reads it",
         )
         assertTrue(after.contains("# the user's own alias"), "the migration lost what followed")
@@ -289,7 +289,7 @@ class StartupDirGuardTest {
         FirstRunSetup(context).ensureStartupDirGuard()
 
         assertEquals(edited, bashrc.readText(), "an edited block was rewritten")
-        assertFalse(bashrc.readText().contains("vscodroid startup dir"), "a marker was added anyway")
+        assertFalse(bashrc.readText().contains("pocode startup dir"), "a marker was added anyway")
     }
 
     @Test
@@ -310,16 +310,16 @@ class StartupDirGuardTest {
     @Test
     fun `a fresh install and a migrated one write the same block`() {
         createBashrc()
-        val fresh = bashrc.readText().substringAfter("# >>> vscodroid startup dir")
+        val fresh = bashrc.readText().substringAfter("# >>> pocode startup dir")
 
         bashrc.delete()
         writeLegacyBashrc()
         FirstRunSetup(context).ensureStartupDirGuard()
-        val migrated = bashrc.readText().substringAfter("# >>> vscodroid startup dir")
+        val migrated = bashrc.readText().substringAfter("# >>> pocode startup dir")
 
         assertEquals(
-            fresh.substringBefore("# <<< vscodroid startup dir"),
-            migrated.substringBefore("# <<< vscodroid startup dir"),
+            fresh.substringBefore("# <<< pocode startup dir"),
+            migrated.substringBefore("# <<< pocode startup dir"),
             "the block written on a fresh install differs from the one the migration writes",
         )
     }

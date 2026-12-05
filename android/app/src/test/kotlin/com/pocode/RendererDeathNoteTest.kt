@@ -6,7 +6,7 @@ import android.webkit.WebView
 import com.pocode.service.mockEditorGateway
 import com.pocode.util.CrashReporter
 import com.pocode.util.Logger
-import com.pocode.webview.VSCodroidWebViewClient
+import com.pocode.webview.PocodeWebViewClient
 import com.pocode.webview.noResourceRules
 import io.mockk.Runs
 import io.mockk.every
@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test
  * installed when it happens.
  *
  * Two clients answer `onRenderProcessGone` over one WebView's life: the
- * workbench's [VSCodroidWebViewClient], and the bootstrap client `MainActivity`
+ * workbench's [PocodeWebViewClient], and the bootstrap client `MainActivity`
  * installs until the server is ready and again after every rebuild. A renderer
  * killed under the memory a starting server takes dies under the second, so a
  * note made by one of them alone misses the deaths of the other.
@@ -51,7 +51,7 @@ class RendererDeathNoteTest {
             order += "noted"
             Thread()
         }
-        val client = VSCodroidWebViewClient(
+        val client = PocodeWebViewClient(
             allowedPort = { 13337 },
             resourceRules = noResourceRules(),
             openFolder = { null },

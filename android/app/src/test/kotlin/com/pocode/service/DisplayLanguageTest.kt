@@ -1,7 +1,7 @@
 package com.pocode.service
 
 import com.pocode.SourceScan
-import com.pocode.webview.VSCodroidWebViewClient
+import com.pocode.webview.PocodeWebViewClient
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test
  * two contracts that no compiler checks, and a third case for what a user is
  * told:
  *
- *  - the path in `nlsCoreBaseUrl` against [VSCodroidWebViewClient.NLS_PATH_PREFIX],
+ *  - the path in `nlsCoreBaseUrl` against [PocodeWebViewClient.NLS_PATH_PREFIX],
  *    which is what decides whether the page's request is answered at all: nothing
  *    serves that address over HTTP, `shouldInterceptRequest` does, and only for
  *    paths whose first segment is that constant;
@@ -52,7 +52,7 @@ class DisplayLanguageTest {
 
     private companion object {
         const val SERVER_JS = "src/main/assets/server.js"
-        const val WEBVIEW_CLIENT = "src/main/kotlin/com/pocode/webview/VSCodroidWebViewClient.kt"
+        const val WEBVIEW_CLIENT = "src/main/kotlin/com/pocode/webview/PocodeWebViewClient.kt"
         const val MAIN_ACTIVITY = "src/main/kotlin/com/pocode/MainActivity.kt"
         const val USER_GUIDE = "../../docs/USER_GUIDE.md"
     }
@@ -73,7 +73,7 @@ class DisplayLanguageTest {
      * `out/server-main.js` appends `<commit>/<version>/<locale>/nls.messages.js`
      * to `nlsCoreBaseUrl` and puts the result in a script tag; the WebView
      * answers it from the bundles in the APK, and only when the first path
-     * segment is [VSCodroidWebViewClient.NLS_PATH_PREFIX]. The two are the same
+     * segment is [PocodeWebViewClient.NLS_PATH_PREFIX]. The two are the same
      * decision written in two files, so this compares them rather than restating
      * either.
      *
@@ -98,10 +98,10 @@ class DisplayLanguageTest {
         val path = base.substringAfter("://").substringAfter('/', "")
 
         assertEquals(
-            "${VSCodroidWebViewClient.NLS_PATH_PREFIX}/",
+            "${PocodeWebViewClient.NLS_PATH_PREFIX}/",
             path,
             "the path in server.js's nlsCoreBaseUrl ($base) is not the path " +
-                "VSCodroidWebViewClient.nlsBundleRequested answers. The page then asks for a " +
+                "PocodeWebViewClient.nlsBundleRequested answers. The page then asks for a " +
                 "bundle nothing serves, the request falls through to the editor server, and " +
                 "the interface stays English with nothing logged. Note the trailing slash: " +
                 "the commit is appended directly to this value, so without it the first path " +
@@ -161,7 +161,7 @@ class DisplayLanguageTest {
 
         assertTrue(
             activity.contains("interfaceTranslations ="),
-            "MainActivity no longer passes interfaceTranslations to VSCodroidWebViewClient. The " +
+            "MainActivity no longer passes interfaceTranslations to PocodeWebViewClient. The " +
                 "parameter defaults to null, so this compiles and every request for a " +
                 "translated bundle is answered with a 404: the interface comes up in English " +
                 "with nothing on screen to say why.",

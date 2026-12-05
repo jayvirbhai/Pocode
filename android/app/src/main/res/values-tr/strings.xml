@@ -69,7 +69,7 @@
          settings.json inside the editor, which is the surface this message is
          about to become reachable again, and a user who is not told which
          setting to look for has nothing to search on. -->
-    <string name="heap_override_suspended">settings.json içindeki özel bellek sınırı, art arda gelen çökmelerden sonra kapatıldı. Başka bir değer denemek için vscodroid.server.heapCeilingMb ayarını değiştirin ve uygulamayı yeniden başlatın.</string>
+    <string name="heap_override_suspended">settings.json içindeki özel bellek sınırı, art arda gelen çökmelerden sonra kapatıldı. Başka bir değer denemek için pocode.server.heapCeilingMb ayarını değiştirin ve uygulamayı yeniden başlatın.</string>
     <string name="notice_editor_away_from_home">Başka bir uygulama %1$d bağlantı noktasını kullandığı için ayarlarınız ve oturum açma bilgileriniz yüklenmedi. Bunlar güvende: o uygulamayı kapatın, Sunucuyu Durdur düğmesine dokunun (veya Pocode\'i bildiriminden durdurun) ve Pocode\'i yeniden açın.</string>
     <!-- The figure is passed in rather than written here, and it is the
          SHORTFALL the refusal measured, not the size of the unpack: this asks
@@ -519,7 +519,7 @@
          quoted exactly as the palette lists it because the reader's next action
          is to type it, and it is the one part of this sentence a translator must
          leave in English. -->
-    <string name="storage_low_warning">Depolama alanı az (%1$s kullanılabilir). Komut Paleti\'nden \"VSCodroid: Manage Device Folder Storage\" komutunu çalıştırın.</string>
+    <string name="storage_low_warning">Depolama alanı az (%1$s kullanılabilir). Komut Paleti\'nden \"Pocode: Manage Device Folder Storage\" komutunu çalıştırın.</string>
 
     <!-- An Android System WebView older than the one this app is tested against.
          Both versions are arguments: the installed one is read off the device and

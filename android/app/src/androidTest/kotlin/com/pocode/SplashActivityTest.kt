@@ -28,10 +28,10 @@ class SplashActivityTest {
 
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
 
-    // FirstRunSetup writes setup_version to "vscodroid_setup"
-    private fun getSetupPrefs() = context.getSharedPreferences("vscodroid_setup", Context.MODE_PRIVATE)
-    // SplashActivity reads toolchain_picker_shown from "vscodroid"
-    private fun getAppPrefs() = context.getSharedPreferences("vscodroid", Context.MODE_PRIVATE)
+    // FirstRunSetup writes setup_version to "pocode_setup"
+    private fun getSetupPrefs() = context.getSharedPreferences("pocode_setup", Context.MODE_PRIVATE)
+    // SplashActivity reads toolchain_picker_shown from "pocode"
+    private fun getAppPrefs() = context.getSharedPreferences("pocode", Context.MODE_PRIVATE)
 
     @Before
     fun setUp() {

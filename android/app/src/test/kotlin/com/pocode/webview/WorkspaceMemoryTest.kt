@@ -70,7 +70,7 @@ class WorkspaceMemoryTest {
                 "as a folder, and then served as a resource root",
         )
         assertNull(
-            rememberedFolderToReopen("vscodroid:closed", mirrorsRoot, exists = real, { true }),
+            rememberedFolderToReopen("pocode:closed", mirrorsRoot, exists = real, { true }),
             "the closed-folder sentinel must never name something to open. An older " +
                 "build reading a preferences file this one wrote takes this route",
         )
@@ -295,7 +295,7 @@ class WorkspaceMemoryTest {
 
     @Test
     fun `rememberWorkspaceFolder updates in-memory state when persist is false and writes preferences when persist is true`() {
-        val folder = java.nio.file.Files.createTempDirectory("vscodroid-workspace-memory").toFile()
+        val folder = java.nio.file.Files.createTempDirectory("pocode-workspace-memory").toFile()
         try {
             val stored = mutableMapOf<String, String?>()
             val editor = io.mockk.mockk<android.content.SharedPreferences.Editor>(relaxed = true)
@@ -338,7 +338,7 @@ class WorkspaceMemoryTest {
             assertTrue(method.invoke(activity, null, true) as Boolean)
             assertNull(folderField.get(activity))
             assertNull(rootField.get(activity))
-            assertEquals(mapOf("last_workspace_folder" to "vscodroid:closed"), stored)
+            assertEquals(mapOf("last_workspace_folder" to "pocode:closed"), stored)
         } finally {
             folder.deleteRecursively()
         }

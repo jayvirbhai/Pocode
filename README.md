@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/logo/vscodroid.png" alt="VSCodroid Logo" width="150">
+  <img src="docs/logo/pocode.png" alt="Pocode Logo" width="150">
 </p>
 
-<h1 align="center">VSCodroid</h1>
+<h1 align="center">Pocode</h1>
 
 <p align="center">
   <strong>VS Code, natively on Android.</strong><br>
@@ -44,9 +44,9 @@
 >
 > ### 🚀 Now Available on Google Play!
 >
-> VSCodroid is publicly available on Google Play. Download it now and start coding on your Android device.
+> Pocode is publicly available on Google Play. Download it now and start coding on your Android device.
 >
-> 🔗 **[Get VSCodroid on Google Play](https://play.google.com/store/apps/details?id=com.pocode)**
+> 🔗 **[Get Pocode on Google Play](https://play.google.com/store/apps/details?id=com.pocode)**
 >
 > The official Google Play package ID is `com.pocode`. Verify this package ID to make sure you are installing the official app.
 
@@ -67,8 +67,8 @@ wait for a laptop,
 wait for better internet,
 wait for better circumstances.
 
-VSCodroid is a refusal of that waiting.
-VSCodroid exists for people with talent, discipline, and ideas, but without access to expensive hardware.
+Pocode is a refusal of that waiting.
+Pocode exists for people with talent, discipline, and ideas, but without access to expensive hardware.
 
 We believe access to software creation should depend on effort and curiosity, not on purchasing power.
 So this project brings a real development environment to Android:
@@ -89,7 +89,7 @@ If you are **ready to learn**, you should be able to **start today**.
 
 ## 🌍 Why Now?
 
-| Signal                    | Latest data                                                                                                                                          | Why this matters for VSCodroid                                                           |
+| Signal                    | Latest data                                                                                                                                          | Why this matters for Pocode                                                           |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Phone-first world         | In 2024, global smartphone shipments reached **1.24 billion**, while PC shipments were **262.7 million** (about **4.7x** more smartphones than PCs). | Many people will have a phone before they ever own a laptop.                             |
 | Access is still unequal   | In 2025, **6 billion** people are online, but only **23%** of people in low-income countries use the Internet.                                       | Access to coding tools is still uneven, so lower-barrier tooling matters.                |
@@ -116,7 +116,7 @@ If you are **ready to learn**, you should be able to **start today**.
 
 ## 🤝 Our Promise
 
-- We will keep VSCodroid practical for low-resource conditions, not just high-end setups.
+- We will keep Pocode practical for low-resource conditions, not just high-end setups.
 - We will prioritize reliability and usefulness over hype.
 - We will build in public and listen to learners, contributors, and first-time developers.
 - We will measure success by how many people can start and keep building, not installs alone.
@@ -125,7 +125,7 @@ If you are **ready to learn**, you should be able to **start today**.
 
 - **Real VS Code**: Monaco Editor, Workbench UI, Command Palette, and all the features you know.
 - **Extension Support**: Install themes, linters, language support, and more from [Open VSX](https://open-vsx.org).
-- **Interface In Your Language**: The editor's interface follows the phone's language, in thirteen of them (Chinese Simplified and Traditional, Czech, French, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Turkish), with no language pack to install. The app's own screens are translated too, and so are VSCodroid's own commands, settings and walkthrough; an extension you install from Open VSX carries its own translations or none.
+- **Interface In Your Language**: The editor's interface follows the phone's language, in thirteen of them (Chinese Simplified and Traditional, Czech, French, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Turkish), with no language pack to install. The app's own screens are translated too, and so are Pocode's own commands, settings and walkthrough; an extension you install from Open VSX carries its own translations or none.
 - **Integrated Terminal**: Full bash terminal with real PTY support (tmux, bash line editing and the Node and Python REPLs all work).
 - **Batteries Included**: Node.js, Python 3, Git, npm, SSH, and essential tools bundled out of the box.
 - **Offline-First**: Code without an internet connection. Everything runs locally on your device.
@@ -150,7 +150,7 @@ If you are **ready to learn**, you should be able to **start today**.
 
 ## 🏗 Architecture
 
-VSCodroid runs a local VS Code Server instance on your Android device. The VS Code Web Client renders inside a WebView, and the VS Code Server (Node.js) runs as a native ARM64 process. The app retains a loopback endpoint and relays HTTP and WebSocket traffic to Node through a private filesystem socket.
+Pocode runs a local VS Code Server instance on your Android device. The VS Code Web Client renders inside a WebView, and the VS Code Server (Node.js) runs as a native ARM64 process. The app retains a loopback endpoint and relays HTTP and WebSocket traffic to Node through a private filesystem socket.
 
 ```mermaid
 flowchart TD
@@ -222,7 +222,7 @@ separate workflow and fetched as a verified tarball by `scripts/fetch-vscode-oss
 ```bash
 # Clone the repository
 git clone https://github.com/rmyndharis/VSCodroid.git
-cd VSCodroid
+cd Pocode
 
 # Build the Android app
 (cd android && ./gradlew assembleDebug)
@@ -288,7 +288,7 @@ We welcome contributions in code, docs, testing, UX feedback, and bug reports. I
 ```bash
 # Get started
 git clone https://github.com/rmyndharis/VSCodroid.git
-cd VSCodroid
+cd Pocode
 
 # Read the contributing guide for setup details
 # See CONTRIBUTING.md
@@ -316,7 +316,7 @@ Quick links:
 | [Risk Matrix](docs/08-RISK_MATRIX.md)                                        | Known risks and mitigation strategies                      |
 | [Development Guide](docs/09-DEVELOPMENT_GUIDE.md)                            | Pointer to CONTRIBUTING.md, which carries the build and contribution steps |
 | [Release Plan](docs/10-RELEASE_PLAN.md)                                      | Release strategy, CI/CD, Play Store                        |
-| [User Guide](docs/USER_GUIDE.md)                                             | How to use VSCodroid (keyboard, terminal, extensions, debugging, SSH) |
+| [User Guide](docs/USER_GUIDE.md)                                             | How to use Pocode (keyboard, terminal, extensions, debugging, SSH) |
 | [Milestones](MILESTONES.md)                                                  | Development milestones M0-M6                               |
 | [Glossary](docs/11-GLOSSARY.md)                                              | Terms and definitions                                      |
 | [Implementation Plan](docs/12-IMPLEMENTATION_PLAN.md)                        | Week-by-week task breakdown with dependencies              |
@@ -329,7 +329,7 @@ If you discover a security vulnerability, please **do not** open a public issue.
 
 ## ⚖️ Legal
 
-VSCodroid is **not affiliated with or endorsed by Microsoft Corporation**.
+Pocode is **not affiliated with or endorsed by Microsoft Corporation**.
 
 The bundled editor server is built from the MIT-licensed [Code - OSS](https://github.com/microsoft/vscode) source, with this project's Android patches and branding applied before the build. Its licence and third-party notices ship inside the tree, at `android/app/src/main/assets/vscode-reh/LICENSE.txt` and `ThirdPartyNotices.txt`.
 
@@ -340,15 +340,15 @@ The bundled editor server is built from the MIT-licensed [Code - OSS](https://gi
 
 ## ☕ Support
 
-VSCodroid is free and open source. If it helps you code on the go, you can support its development by buying me a coffee.
+Pocode is free and open source. If it helps you code on the go, you can support its development by buying me a coffee.
 
 <a href="https://buymeacoffee.com/rmyndharis"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"/></a>
 
 ## 📄 License
 
-VSCodroid's **own** source (the Android app, the build scripts, and the bundled configuration) is licensed under the **MIT License**. See [LICENSE](LICENSE).
+Pocode's **own** source (the Android app, the build scripts, and the bundled configuration) is licensed under the **MIT License**. See [LICENSE](LICENSE).
 
-That licence does not extend to the third-party components VSCodroid downloads or bundles; each carries its own terms, listed in [NOTICE.md](NOTICE.md).
+That licence does not extend to the third-party components Pocode downloads or bundles; each carries its own terms, listed in [NOTICE.md](NOTICE.md).
 
 ---
 

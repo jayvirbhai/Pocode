@@ -75,10 +75,10 @@ class ExtensionsManifestWriteTest {
     private lateinit var extensionsDir: File
     private lateinit var manifestFile: File
 
-    private val dirName = "vscodroid.vscodroid-welcome-1.2.0"
-    private val expectedId = "vscodroid.vscodroid-welcome"
+    private val dirName = "pocode.pocode-welcome-1.2.0"
+    private val expectedId = "pocode.pocode-welcome"
     private val pkgJson =
-        """{"publisher":"vscodroid","name":"vscodroid-welcome","version":"1.2.0"}"""
+        """{"publisher":"pocode","name":"pocode-welcome","version":"1.2.0"}"""
 
     @BeforeEach
     fun setUp() {
@@ -107,7 +107,7 @@ class ExtensionsManifestWriteTest {
         every { context.assets } returns assets
         every { context.getSharedPreferences(any(), any()) } returns prefs
 
-        extensionsDir = File(filesDir, "home/.vscodroid/extensions")
+        extensionsDir = File(filesDir, "home/.pocode/extensions")
         extensionsDir.mkdirs()
         manifestFile = File(extensionsDir, "extensions.json")
 
@@ -154,7 +154,7 @@ class ExtensionsManifestWriteTest {
      * Its Uninstall action disables itself for a builtin and for nothing else,
      * and the server decides that from the metadata written here. Removing one
      * is not recoverable from inside the editor: no gallery publishes
-     * `vscodroid.*`, and the relist rule declines an id already recorded, so the
+     * `pocode.*`, and the relist rule declines an id already recorded, so the
      * directory comes back on the next update and stays unlisted.
      *
      * The fetched extension beside it is the half that must not change. Marking
@@ -267,7 +267,7 @@ class ExtensionsManifestWriteTest {
      */
     private fun stageUpgrade() {
         manifestFile.writeText(
-            """[{"identifier":{"id":"vscodroid.gone"},"relativeLocation":"vscodroid.gone-1.0.0"}]"""
+            """[{"identifier":{"id":"pocode.gone"},"relativeLocation":"pocode.gone-1.0.0"}]"""
         )
     }
 
@@ -334,8 +334,8 @@ class ExtensionsManifestWriteTest {
      */
     @Test
     fun `a version bump recovers its manifest after a failed write`() {
-        val bumped = "vscodroid.vscodroid-welcome-1.2.1"
-        val bumpedPkg = """{"publisher":"vscodroid","name":"vscodroid-welcome","version":"1.2.1"}"""
+        val bumped = "pocode.pocode-welcome-1.2.1"
+        val bumpedPkg = """{"publisher":"pocode","name":"pocode-welcome","version":"1.2.1"}"""
         every { assets.list("extensions") } returns arrayOf(bumped)
         every { assets.list("extensions/$bumped") } returns arrayOf("package.json")
         every { assets.list("extensions/$bumped/package.json") } returns emptyArray()

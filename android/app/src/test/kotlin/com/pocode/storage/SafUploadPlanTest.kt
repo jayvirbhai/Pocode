@@ -189,7 +189,7 @@ class SafUploadPlanTest {
         File(root, "real.kt").writeText("k")
         File(root, "notes.md~").writeText("x")
         File(root, "session.tmp").writeText("x")
-        File(root, "copy.vscodroid-partial").writeText("x")
+        File(root, "copy.pocode-partial").writeText("x")
 
         val names = SafSyncEngine.uploadPlan(root, limit = 1000).entries
             .map { it.name }

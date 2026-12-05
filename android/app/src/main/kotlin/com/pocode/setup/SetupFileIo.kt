@@ -186,7 +186,7 @@ private fun writeAtomicallyTo(
     val lock = claimWriteLock(path)
     try {
         synchronized(lock) {
-            val prefix = ".vscodroid-${Integer.toUnsignedString(dest.name.hashCode(), 16)}-"
+            val prefix = ".pocode-${Integer.toUnsignedString(dest.name.hashCode(), 16)}-"
             val tmp = File(dest.parentFile, "$prefix${UUID.randomUUID()}.tmp~")
             // Named before the sweep looks at the directory, so a write that starts while
             // another sweeps is never taken for what a dead process left.
@@ -455,7 +455,7 @@ private val SWEPT_FOR_STRAYS: MutableSet<String> = java.util.concurrent.Concurre
 
 /** What [writeAtomically] names its temporary file: the destination's name hashed in hex, a UUID, `.tmp~`. */
 private val STRAY_TEMP_NAME =
-    Regex("\\.vscodroid-[0-9a-f]{1,8}-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.tmp~")
+    Regex("\\.pocode-[0-9a-f]{1,8}-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.tmp~")
 
 
 /**

@@ -21,7 +21,7 @@ object PortFinder {
     private const val DEFAULT_PORT = 13337
     private const val SCAN_RANGE = 64
 
-    private const val PREFS_NAME = "vscodroid"
+    private const val PREFS_NAME = "pocode"
     private const val KEY_PORT = "server_port"
 
     /**

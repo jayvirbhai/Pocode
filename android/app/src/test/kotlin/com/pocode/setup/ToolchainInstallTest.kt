@@ -110,7 +110,7 @@ class ToolchainInstallTest {
         every { context.packageManager } returns packageManager
         every { context.packageName } returns "com.pocode"
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     @AfterEach
@@ -158,7 +158,7 @@ class ToolchainInstallTest {
 
     /** Where an install notes the tree it is about to write, before it writes it. */
     private fun marker(pack: String = "toolchain_java") =
-        File(filesDir, "home/.vscodroid/toolchain-installing/$pack.json")
+        File(filesDir, "home/.pocode/toolchain-installing/$pack.json")
 
     /**
      * A file of [bytes] length with no bytes actually written.
@@ -390,7 +390,7 @@ class ToolchainInstallTest {
     @Test
     fun `an unreadable record refuses a Play install before it fetches anything`() {
         installedBy("com.android.vending")
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText("[{\"name\":")
+        File(filesDir, "home/.pocode/toolchains.json").writeText("[{\"name\":")
 
         manager().install("toolchain_java")
 
@@ -402,7 +402,7 @@ class ToolchainInstallTest {
     @Test
     fun `an unreadable record refuses an HTTP install before it reports progress`() {
         installedBy("com.example.sideloader")
-        val record = File(filesDir, "home/.vscodroid/toolchains.json").apply { writeText("[{\"name\":") }
+        val record = File(filesDir, "home/.pocode/toolchains.json").apply { writeText("[{\"name\":") }
 
         manager().install("toolchain_java")
 
@@ -437,7 +437,7 @@ class ToolchainInstallTest {
     @Test
     fun `an HTTP reinstall is charged one tree plus the largest file it replaces`() {
         installedBy("com.example.sideloader")
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """[{"name":"java","displayName":"$javaName","installRoot":"usr/opt/java"}]"""
         )
         sparseFile("usr/opt/java/lib/modules", 30_000_000L)
@@ -484,7 +484,7 @@ class ToolchainInstallTest {
     @Test
     fun `a record from another build of the toolchain credits nothing`() {
         installedBy("com.example.sideloader")
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """[{"name":"java","displayName":"Java 17","installRoot":"usr/opt/java"}]"""
         )
         sparseFile("usr/opt/java/lib/modules", 40_000_000L)
@@ -502,7 +502,7 @@ class ToolchainInstallTest {
     @Test
     fun `a record naming another toolchain credits nothing`() {
         installedBy("com.example.sideloader")
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """[{"name":"ruby","installRoot":"usr/lib/ruby"}]"""
         )
         sparseFile("usr/lib/ruby/gems", 30_000_000L)
@@ -576,7 +576,7 @@ class ToolchainInstallTest {
         installFromDirectory(manager(), "toolchain_java", pack)
 
         assertEquals(listOf(AssetPackStatus.COMPLETED), statuses())
-        val state = File(filesDir, "home/.vscodroid/toolchains.json").readText()
+        val state = File(filesDir, "home/.pocode/toolchains.json").readText()
         assertTrue(state.contains("\"java\""), "the install was reported but not recorded: $state")
         // The marker an install writes before it copies is dropped by the exit
         // that reaches a definite end: here, the record has just been written and
@@ -636,7 +636,7 @@ class ToolchainInstallTest {
             "a copy that ran out of room told the user to check their connection",
         )
         assertFalse(
-            File(filesDir, "home/.vscodroid/toolchains.json").exists(),
+            File(filesDir, "home/.pocode/toolchains.json").exists(),
             "a copy that failed partway was recorded as an install",
         )
         assertFalse(marker().exists(), "a failed install left its marker behind")
@@ -671,7 +671,7 @@ class ToolchainInstallTest {
      */
     @Test
     fun `a failed reinstall leaves the installed tree it was overwriting`() {
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """[{"name":"java","installRoot":"usr/opt/java"}]"""
         )
         val installed = File(filesDir, "usr/opt/java/installed").apply {
@@ -715,7 +715,7 @@ class ToolchainInstallTest {
             "an unrecorded install was reported to the queue and the user as a finished one",
         )
         assertFalse(
-            File(filesDir, "home/.vscodroid/toolchains.json").exists(),
+            File(filesDir, "home/.pocode/toolchains.json").exists(),
             "the harness did not block the write, so this test proves nothing",
         )
         assertFalse(marker().exists(), "an install that could not be recorded left its marker")
@@ -723,7 +723,7 @@ class ToolchainInstallTest {
 
     /** Refuse the real atomic writer's temporary-file open for the install record. */
     private fun blockTheRecordWrite() {
-        blockAtomicWritesTo(File(filesDir, "home/.vscodroid/toolchains.json"))
+        blockAtomicWritesTo(File(filesDir, "home/.pocode/toolchains.json"))
     }
 
     /** A pack whose copy runs to the end, so the record write is what fails. */
@@ -760,7 +760,7 @@ class ToolchainInstallTest {
             "an install that ran out of room was not reported as a storage problem",
         )
         assertFalse(
-            File(filesDir, "home/.vscodroid/toolchains.json").exists(),
+            File(filesDir, "home/.pocode/toolchains.json").exists(),
             "the harness did not block the write, so this test proves nothing",
         )
         assertFalse(
@@ -777,7 +777,7 @@ class ToolchainInstallTest {
      */
     @Test
     fun `a failed reinstall keeps the installed tree when the record cannot be written`() {
-        File(filesDir, "home/.vscodroid/toolchains.json").writeText(
+        File(filesDir, "home/.pocode/toolchains.json").writeText(
             """[{"name":"java","installRoot":"usr/opt/java"}]"""
         )
         // Part of the working copy that the incoming pack does not carry, so its

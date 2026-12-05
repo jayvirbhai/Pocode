@@ -27,7 +27,7 @@ import java.net.URLDecoder
  * `File(path)` with every one of those green, which is the same shape of gap
  * `InitialSyncWiringTest` exists to close.
  *
- * These run [VSCodroidWebViewClient.interceptCdnRequest] itself, against real
+ * These run [PocodeWebViewClient.interceptCdnRequest] itself, against real
  * files in a real directory, so `exists` and `isFile` are answered by the
  * filesystem rather than by a stub. Two things stand in for observation, and
  * neither is a mock recording an interaction for its own sake:
@@ -161,7 +161,7 @@ class ResourceInterceptionWiringTest {
             check(setReadable(false, false)) { "could not make the fixture unreadable" }
         }
 
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             requestFor(unreadable.absolutePath, origin = "https://evil.example"),
             PORT, { null }, published, sensitive, { workspace.absolutePath },
         )
@@ -186,7 +186,7 @@ class ResourceInterceptionWiringTest {
     fun `the workbench origin is served`() {
         val file = File(workspace, "ok.txt").apply { writeText("hello") }
 
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             requestFor(file.absolutePath, origin = "http://127.0.0.1:$PORT"),
             PORT, { null }, published, sensitive, { workspace.absolutePath },
         )
@@ -208,7 +208,7 @@ class ResourceInterceptionWiringTest {
     fun `a webview origin is served`() {
         val file = File(workspace, "asset.css").apply { writeText("body{}") }
 
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             requestFor(file.absolutePath, origin = "https://0f7c2b1a-uuid.vscode-cdn.net"),
             PORT, { null }, published, sensitive, { workspace.absolutePath },
         )
@@ -245,7 +245,7 @@ class ResourceInterceptionWiringTest {
     fun `a document at the resource authority cannot fetch another resource`() {
         val file = File(workspace, "notes.txt").apply { writeText("secret") }
 
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             requestFor(
                 file.absolutePath,
                 origin = "https://file+.vscode-resource.vscode-cdn.net",
@@ -276,7 +276,7 @@ class ResourceInterceptionWiringTest {
     fun `a request naming a foreign parent origin is refused`() {
         val file = File(workspace, "asset.js").apply { writeText("x") }
 
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             requestFor(file.absolutePath, query = "parentOrigin=https%3A%2F%2Fevil.example&id=1"),
             PORT, { null }, published, sensitive, { workspace.absolutePath },
         )
@@ -306,7 +306,7 @@ class ResourceInterceptionWiringTest {
     fun `a parent origin smuggled through a decoded separator is refused`() {
         val file = File(workspace, "asset3.js").apply { writeText("x") }
 
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             requestFor(
                 file.absolutePath,
                 query = "id=1%26parentOrigin%3Dhttp%3A%2F%2F127.0.0.1%3A$PORT" +
@@ -331,7 +331,7 @@ class ResourceInterceptionWiringTest {
     fun `the workbench's own parent origin is served`() {
         val file = File(workspace, "asset2.js").apply { writeText("x") }
 
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             requestFor(
                 file.absolutePath,
                 query = "parentOrigin=http%3A%2F%2F127.0.0.1%3A$PORT&id=1",
@@ -349,7 +349,7 @@ class ResourceInterceptionWiringTest {
     private fun intercept(
         path: String, openFolder: String?, referer: String? = WEBVIEW_REFERER,
     ) = assertNotNull(
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             requestFor(path, referer = referer), PORT, { null }, published, sensitive, { openFolder }
         ),
         "the request never reached a branch that builds a response, so nothing below was exercised"

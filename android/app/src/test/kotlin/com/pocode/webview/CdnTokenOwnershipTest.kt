@@ -36,7 +36,7 @@ import java.time.Duration
  * still asking for resources, through a client built with the earlier port, was handed that token by a supplier that
  * answers for the server running now, at a port any other app may have bound in between. The arms that carry a
  * credential to the page's origin already ask the gateway; this one now does the same through
- * [VSCodroidWebViewClient.tokenWhileBound], for both of its entries: the client and the service worker's.
+ * [PocodeWebViewClient.tokenWhileBound], for both of its entries: the client and the service worker's.
  */
 class CdnTokenOwnershipTest {
 
@@ -77,7 +77,7 @@ class CdnTokenOwnershipTest {
     fun `the token is handed over only while the gateway holds the port`() {
         gateway.bind(41_234)
         var asked = 0
-        val supplier = VSCodroidWebViewClient.tokenWhileBound(41_234) { asked++; token }
+        val supplier = PocodeWebViewClient.tokenWhileBound(41_234) { asked++; token }
 
         assertEquals(token, supplier(), "the token was withheld from the port the app's own listener holds")
         assertTrue(gateway.release(41_234))
@@ -90,8 +90,8 @@ class CdnTokenOwnershipTest {
         gateway.bind(41_234)
         var asked = 0
 
-        assertNull(VSCodroidWebViewClient.tokenWhileBound(41_235) { asked++; token }())
-        assertNull(VSCodroidWebViewClient.tokenWhileBound(0) { asked++; token }())
+        assertNull(PocodeWebViewClient.tokenWhileBound(41_235) { asked++; token }())
+        assertNull(PocodeWebViewClient.tokenWhileBound(0) { asked++; token }())
         assertEquals(0, asked, "the token was read for a port that is not the origin")
     }
 
@@ -100,7 +100,7 @@ class CdnTokenOwnershipTest {
         Recorder().use { server ->
             gateway.bind(server.port)
             gateway.release(server.port)
-            val client = VSCodroidWebViewClient(
+            val client = PocodeWebViewClient(
                 allowedPort = { server.port },
                 resourceRules = noResourceRules(),
                 openFolder = { null },
@@ -131,7 +131,7 @@ class CdnTokenOwnershipTest {
         Recorder().use { server ->
             gateway.bind(server.port)
             gateway.release(server.port)
-            VSCodroidWebViewClient.setupServiceWorkerInterception(
+            PocodeWebViewClient.setupServiceWorkerInterception(
                 { server.port }, { emptyList() }, { emptyList() }, { null },
             ) { token }
             assertTrue(registered.isCaptured, "no ServiceWorkerClient was registered")
@@ -146,12 +146,12 @@ class CdnTokenOwnershipTest {
     }
 
     /**
-     * Both entries hand the token over through [VSCodroidWebViewClient.tokenWhileBound], so a third caller added
+     * Both entries hand the token over through [PocodeWebViewClient.tokenWhileBound], so a third caller added
      * later has the two next to it to copy and this to fail on.
      */
     @Test
     fun `every call of the CDN arm in the client passes the token through tokenWhileBound`() {
-        val source = SourceScan.read("src/main/kotlin/com/pocode/webview/VSCodroidWebViewClient.kt")
+        val source = SourceScan.read("src/main/kotlin/com/pocode/webview/PocodeWebViewClient.kt")
 
         val calls = Regex("""return interceptCdnRequest\(""").findAll(source).count()
         val bound = Regex("""return interceptCdnRequest\(\s*request,\s*(\w+),\s*tokenWhileBound\(\1, connectionToken\)""")
@@ -166,7 +166,7 @@ class CdnTokenOwnershipTest {
         Recorder().use { server ->
             gateway.bind(server.port)
             var currentPort = 0
-            val client = VSCodroidWebViewClient(
+            val client = PocodeWebViewClient(
                 allowedPort = { currentPort },
                 resourceRules = noResourceRules(),
                 openFolder = { null },

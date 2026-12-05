@@ -485,12 +485,12 @@ class KeyInjector(
         val keyLookup = KeyMapping.toJsLookup()
         val js = """
             (function() {
-                if (window.__vscodroid_modifier_interceptor) return;
-                window.__vscodroid_modifier_interceptor = true;
-                window.__vscodroid = window.__vscodroid || {};
-                window.__vscodroid.ctrl = false;
-                window.__vscodroid.alt = false;
-                window.__vscodroid.shift = false;
+                if (window.__pocode_modifier_interceptor) return;
+                window.__pocode_modifier_interceptor = true;
+                window.__pocode = window.__pocode || {};
+                window.__pocode.ctrl = false;
+                window.__pocode.alt = false;
+                window.__pocode.shift = false;
 
                 var KEYS = $keyLookup;
 
@@ -547,7 +547,7 @@ class KeyInjector(
                 // Copy first; an editor cut must wait for Android to accept
                 // the text. Text boxes use their selection and undo-aware delete.
                 function clipboardDefault(box, kind) {
-                    var token = (window.__vscodroid || {}).authToken;
+                    var token = (window.__pocode || {}).authToken;
                     if (!token || typeof AndroidBridge === 'undefined') return;
                     var classes = box.classList;
                     var editor = editorHost(box);
@@ -643,8 +643,8 @@ class KeyInjector(
                             // field's text is put back below. Only when it will be put back: where
                             // something changed the field in between it is not, xterm empties it on
                             // the blur, and that timer would then send nothing of the word.
-                            if (untouched) window.__vscodroidChordBlur = box;
-                            try { box.blur(); } finally { window.__vscodroidChordBlur = null; }
+                            if (untouched) window.__pocodeChordBlur = box;
+                            try { box.blur(); } finally { window.__pocodeChordBlur = null; }
                             box.focus();
                         }
                         if (untouched) {
@@ -662,7 +662,7 @@ class KeyInjector(
                 }
 
                 document.addEventListener('beforeinput', function(e) {
-                    var mod = window.__vscodroid;
+                    var mod = window.__pocode;
                     // Shift alone is not intercepted: the soft keyboard's own
                     // insertText is the only thing that types the character, and
                     // cancelling it in favour of a synthetic keydown leaves the
@@ -866,11 +866,11 @@ class KeyInjector(
                 var composingContexts = new WeakSet();
                 function hookComposition(el) {
                     var ec = el && el.editContext;
-                    if (!ec || ec.__vscodroid_hooked) return;
-                    ec.__vscodroid_hooked = true;
+                    if (!ec || ec.__pocode_hooked) return;
+                    ec.__pocode_hooked = true;
                     ec.addEventListener('compositionstart', function() {
                         composingContexts.add(ec);
-                        var mod = window.__vscodroid;
+                        var mod = window.__pocode;
                         mod.ctrl = false;
                         mod.alt = false;
                         mod.shift = false;
@@ -915,7 +915,7 @@ class KeyInjector(
                 // editor's text, as it does when a composing word is ended
                 // below. A chord that takes focus elsewhere, such as Quick
                 // Open, leaves that to the focus change.
-                var held = { ctrl: !!window.__vscodroid.ctrl, alt: !!window.__vscodroid.alt };
+                var held = { ctrl: !!window.__pocode.ctrl, alt: !!window.__pocode.alt };
                 var lent = null;
 
                 // A chord the row started waits for its second key, and that is
@@ -1002,7 +1002,7 @@ class KeyInjector(
                     // spends the latch at compositionstart, so a keyboard that
                     // composes over this EditContext would lose its letter to
                     // the give-back, with no chord.
-                    empty.__vscodroid_hooked = true;
+                    empty.__pocode_hooked = true;
                     empty.addEventListener('textupdate', function(e) {
                         // A selection-only update is not the character, and an
                         // EditContext already given back takes nothing.
@@ -1020,7 +1020,7 @@ class KeyInjector(
                                 text: e.text, updateRangeStart: lo, updateRangeEnd: hi,
                                 selectionStart: nextStart, selectionEnd: nextEnd
                             }));
-                            var mod = window.__vscodroid;
+                            var mod = window.__pocode;
                             mod.ctrl = false;
                             mod.alt = false;
                             mod.shift = false;
@@ -1039,7 +1039,7 @@ class KeyInjector(
                     host.editContext = empty;
                 }
                 ['ctrl', 'alt'].forEach(function(name) {
-                    Object.defineProperty(window.__vscodroid, name, {
+                    Object.defineProperty(window.__pocode, name, {
                         configurable: true,
                         enumerable: true,
                         get: function() { return held[name]; },
@@ -1112,7 +1112,7 @@ class KeyInjector(
                 window.addEventListener('blur', function() {
                     var active = document.activeElement;
                     if (!active || active.tagName !== 'IFRAME') return;
-                    var mod = window.__vscodroid;
+                    var mod = window.__pocode;
                     mod.ctrl = false;
                     mod.alt = false;
                     mod.shift = false;
@@ -1221,7 +1221,7 @@ class KeyInjector(
      */
     fun setModifierState(ctrl: Boolean, alt: Boolean, shift: Boolean) {
         webView.evaluateJavascript(
-            "window.__vscodroid&&(window.__vscodroid.ctrl=$ctrl,window.__vscodroid.alt=$alt,window.__vscodroid.shift=$shift);",
+            "window.__pocode&&(window.__pocode.ctrl=$ctrl,window.__pocode.alt=$alt,window.__pocode.shift=$shift);",
             null
         )
     }
@@ -1233,7 +1233,7 @@ class KeyInjector(
      */
     fun queryModifierState(callback: (ctrl: Boolean, alt: Boolean, shift: Boolean) -> Unit) {
         webView.evaluateJavascript(
-            "(function(){var m=window.__vscodroid||{};return JSON.stringify({c:!!m.ctrl,a:!!m.alt,s:!!m.shift})})()"
+            "(function(){var m=window.__pocode||{};return JSON.stringify({c:!!m.ctrl,a:!!m.alt,s:!!m.shift})})()"
         ) { result ->
             try {
                 // Result is like '{"c":true,"a":false,"s":false}' (quoted string)

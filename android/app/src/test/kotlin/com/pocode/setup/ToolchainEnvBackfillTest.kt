@@ -62,13 +62,13 @@ class ToolchainEnvBackfillTest {
             nativeLibraryDir = File(filesDir, "native").absolutePath
         }
 
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
     }
 
     @AfterEach
     fun tearDown() = unmockkAll()
 
-    private fun stateFile() = File(filesDir, "home/.vscodroid/toolchains.json")
+    private fun stateFile() = File(filesDir, "home/.pocode/toolchains.json")
 
     private fun record(body: String) = stateFile().writeText(body)
 
@@ -153,7 +153,7 @@ class ToolchainEnvBackfillTest {
         manager.repairInstalledToolchains()
         awaitLaunchPass(manager)
 
-        val envFile = File(filesDir, "home/.vscodroid/toolchain-env.sh")
+        val envFile = File(filesDir, "home/.pocode/toolchain-env.sh")
         assertTrue(envFile.exists(), "the launch pass wrote no environment file")
         assertTrue(
             envFile.readText().contains("-rrubygems\" ;; esac"),
@@ -274,7 +274,7 @@ class ToolchainEnvBackfillTest {
 
         val expected = "${filesDir.absolutePath}/home/.gem/ruby:${filesDir.absolutePath}/usr/lib/ruby/gems/4.0.0"
         assertEquals(expected, manager.getAllToolchainEnv()["GEM_PATH"])
-        val derived = File(filesDir, "home/.vscodroid")
+        val derived = File(filesDir, "home/.pocode")
         assertTrue(File(derived, "toolchain-exec.tsv").readLines().contains("\tGEM_PATH\t$expected"))
         assertTrue(File(derived, "toolchain-env.sh").readLines().contains(
             "export GEM_PATH=\"${'$'}HOME/.gem/ruby:${'$'}PREFIX/../usr/lib/ruby/gems/4.0.0\"",
@@ -308,7 +308,7 @@ class ToolchainEnvBackfillTest {
             assertEquals(listOf(AssetPackStatus.COMPLETED), statuses)
             assertEquals("payload", File(filesDir, "usr/lib/ruby/$abi/rubygems.rb").readText())
             val expected = "${filesDir.absolutePath}/home/.gem/ruby:${filesDir.absolutePath}/usr/lib/ruby/gems/$abi"
-            val derived = File(filesDir, "home/.vscodroid")
+            val derived = File(filesDir, "home/.pocode")
             assertTrue(File(derived, "toolchain-exec.tsv").readLines().contains("\tGEM_PATH\t$expected"),
                 "the install published the legacy gem path to the exec table")
             assertTrue(File(derived, "toolchain-env.sh").readLines().contains(

@@ -37,7 +37,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * instrumented tests launch this activity directly instead. The other is
  * [com.pocode.bridge.AndroidBridge.openToolchainSettings], reached by the
  * `openToolchainSettings` command on the BroadcastChannel relay, which the
- * bundled SAF-bridge extension now sends behind its `vscodroid.manageToolchains`
+ * bundled SAF-bridge extension now sends behind its `pocode.manageToolchains`
  * command. That sender is recent: the bridge method and its relay branch existed
  * with no caller at all, so a user who skipped the first-run picker and cleared
  * the shortcut had no way back.

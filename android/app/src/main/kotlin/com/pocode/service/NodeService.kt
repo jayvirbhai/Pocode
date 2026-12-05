@@ -12,7 +12,7 @@ import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.pocode.R
-import com.pocode.VSCodroidApp
+import com.pocode.PocodeApp
 import com.pocode.MainActivity
 import com.pocode.util.Logger
 import kotlinx.coroutines.CoroutineScope
@@ -445,7 +445,7 @@ class NodeService : Service() {
         Logger.i(tag, "Posting the foreground notification again")
         ServiceCompat.startForeground(
             this,
-            VSCodroidApp.NOTIFICATION_ID,
+            PocodeApp.NOTIFICATION_ID,
             createNotification(),
             ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
         )
@@ -482,7 +482,7 @@ class NodeService : Service() {
     private fun promoteToForeground(forSetup: Boolean = false): Boolean = try {
         ServiceCompat.startForeground(
             this,
-            VSCodroidApp.NOTIFICATION_ID,
+            PocodeApp.NOTIFICATION_ID,
             if (forSetup) {
                 // Its own face, because the server one says a server is running
                 // and none is. Same id, so the card the server puts up later
@@ -651,11 +651,11 @@ class NodeService : Service() {
      * one. Each is a no-op where the other applies.
      *
      * The first `NotificationManager.cancel` in this app; until now the manager
-     * was used only to create the channel, in `VSCodroidApp`.
+     * was used only to create the channel, in `PocodeApp`.
      */
     private fun removeNotification() {
         getSystemService(NotificationManager::class.java)
-            ?.cancel(VSCodroidApp.NOTIFICATION_ID)
+            ?.cancel(PocodeApp.NOTIFICATION_ID)
     }
 
     /**
@@ -1195,7 +1195,7 @@ class NodeService : Service() {
      *
      * This branch used to log and raise [onServerError], which is null until an
      * activity binds and a Toast afterwards, so on a headless crash loop it
-     * reached nobody, and the notification went on reading "VSCodroid is running"
+     * reached nobody, and the notification went on reading "Pocode is running"
      * over a server that had stopped five attempts ago.
      *
      * The notification is rewritten through `startForeground` rather than posted
@@ -1237,7 +1237,7 @@ class NodeService : Service() {
      * relaunch is a no-op: `startForegroundService` reaches a body that is
      * skipped, nothing is started, and the editor waits for a readiness callback
      * that nothing will fire. That is the state a failed start used to leave --
-     * for the life of the process, with the notification still reading "VSCodroid
+     * for the life of the process, with the notification still reading "Pocode
      * is running" and offering to Stop a server that does not exist. The only way
      * out was to press that Stop, or to force-stop the app.
      *
@@ -1281,7 +1281,7 @@ class NodeService : Service() {
         processManager.withdrawForTerminalState()?.let(::reapOffMainThread)
         ServiceCompat.startForeground(
             this,
-            VSCodroidApp.NOTIFICATION_ID,
+            PocodeApp.NOTIFICATION_ID,
             createNotification(
                 getString(R.string.notification_title_stopped),
                 getString(R.string.notification_text_stopped),
@@ -1379,7 +1379,7 @@ class NodeService : Service() {
             this, 0, openIntent, PendingIntent.FLAG_IMMUTABLE
         )
 
-        val builder = NotificationCompat.Builder(this, VSCodroidApp.NOTIFICATION_CHANNEL_ID)
+        val builder = NotificationCompat.Builder(this, PocodeApp.NOTIFICATION_CHANNEL_ID)
             .setContentTitle(title)
             .setContentText(text)
             // The expanded form of the same line, because without a style the card

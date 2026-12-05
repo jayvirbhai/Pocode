@@ -1,6 +1,6 @@
 # Release Plan
 
-**Project**: VSCodroid
+**Project**: Pocode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 
@@ -212,12 +212,12 @@ repeat, `versionCode` is an identity Play enforces and may not.
 # In CI (release.yml), failing the job if the secret decodes to nothing:
 printf '%s' "$KEYSTORE_BASE64" | base64 -d > android/keystore.jks
 
-# The secrets reach Gradle as the VSCODROID_* variables signingProp() in
+# The secrets reach Gradle as the POCODE_* variables signingProp() in
 # app/build.gradle.kts reads; the runner has no android/signing.properties.
-export VSCODROID_KEYSTORE_FILE="$GITHUB_WORKSPACE/android/keystore.jks"
-export VSCODROID_KEYSTORE_PASSWORD="$KEYSTORE_PASSWORD"
-export VSCODROID_KEY_ALIAS="$KEY_ALIAS"
-export VSCODROID_KEY_PASSWORD="$KEY_PASSWORD"
+export POCODE_KEYSTORE_FILE="$GITHUB_WORKSPACE/android/keystore.jks"
+export POCODE_KEYSTORE_PASSWORD="$KEYSTORE_PASSWORD"
+export POCODE_KEY_ALIAS="$KEY_ALIAS"
+export POCODE_KEY_PASSWORD="$KEY_PASSWORD"
 cd android
 ./gradlew assembleRelease   # "Build signed APK"
 ./gradlew bundleRelease     # "Build signed AAB", several steps later
@@ -231,7 +231,7 @@ cd android
 
 | Field | Value |
 |-------|-------|
-| App name | VSCodroid |
+| App name | Pocode |
 | Short description | A full desktop-class code editor on Android. Code anywhere. |
 | Category | Tools > Developer Tools |
 | Content rating | Everyone |
@@ -245,7 +245,7 @@ in the app's own `legal_disclaimer` string; keep all four lines together and cha
 them in all three places at once.
 
 ```
-VSCodroid is a full desktop-class code editor that runs entirely on your Android device.
+Pocode is a full desktop-class code editor that runs entirely on your Android device.
 
 Features:
 • A real editor: syntax highlighting, IntelliSense, multi-cursor
@@ -259,9 +259,9 @@ Features:
 The interface follows your phone's language, in 13 of them, the app's own screens
 included. Extensions you install from Open VSX carry their own translations, or none.
 
-Built for developers who code on-the-go. Whether you're on a train, in a coffee shop, or just prefer your tablet, VSCodroid gives you a real development environment.
+Built for developers who code on-the-go. Whether you're on a train, in a coffee shop, or just prefer your tablet, Pocode gives you a real development environment.
 
-VSCodroid is built from the MIT-licensed Code - OSS source code.
+Pocode is built from the MIT-licensed Code - OSS source code.
 Not affiliated with or endorsed by Microsoft Corporation.
 "Visual Studio Code" and "VS Code" are trademarks of Microsoft.
 Uses Open VSX extension registry, not Microsoft Marketplace.
@@ -356,7 +356,7 @@ Black Formatter extension the app recommends. None of that is
 collection or sharing under Play's definition, because the app is not the party
 receiving it.
 
-Android's backup service copies `~/.vscodroid/data/Machine`, the editor
+Android's backup service copies `~/.pocode/data/Machine`, the editor
 settings, to the user's own Google account when device backup is on. That is a
 platform feature rather than app collection, and it is described in the privacy
 policy under **Android Backup**.
@@ -430,7 +430,7 @@ with no section naming the version a user installed.
    open a fresh empty `## [Unreleased]` above it, and move the link definitions
    at the foot of the file with it: `[Unreleased]` now compares vX.Y.Z...HEAD,
    and a new `[X.Y.Z]` line compares the previous tag with vX.Y.Z
-2. Bump versionName and versionCode together in android/app/build.gradle.kts. The same version is written by hand in docs/04-TECHNICAL_SPEC.md (the `versionCode` and `versionName` block), in the `versionCode` and `versionName` block under this plan's release steps, and as the placeholder of `VSCodroid Version` in .github/ISSUE_TEMPLATE/bug_report.yml; change all four, since scripts/check-version-copies.py (lint.yml and release.yml) refuses a copy that differs from build.gradle.kts.
+2. Bump versionName and versionCode together in android/app/build.gradle.kts. The same version is written by hand in docs/04-TECHNICAL_SPEC.md (the `versionCode` and `versionName` block), in the `versionCode` and `versionName` block under this plan's release steps, and as the placeholder of `Pocode Version` in .github/ISSUE_TEMPLATE/bug_report.yml; change all four, since scripts/check-version-copies.py (lint.yml and release.yml) refuses a copy that differs from build.gradle.kts.
    release.yml refuses a tag that disagrees with versionName, and refuses a
    versionCode that is not greater than the previous v* tag's
 3. Land both on main, on the day of the tag. The tag is taken from main, so there
@@ -452,8 +452,8 @@ with no section naming the version a user installed.
      wait for it, then dispatch the run again. A change to the Kotlin alone does
      not need that
    - Build: `gh workflow run release.yml --ref main`. Once that run is green,
-     `gh run download <run-id> -n release-artifacts -D /tmp/vscodroid-rc`
-   - APK: /tmp/vscodroid-rc/android/app/build/outputs/apk/release/app-release.apk,
+     `gh run download <run-id> -n release-artifacts -D /tmp/pocode-rc`
+   - APK: /tmp/pocode-rc/android/app/build/outputs/apk/release/app-release.apk,
      signed with the key every GitHub release carries
    - Device: a fresh arm64 AVD, never a phone holding work. The uninstall below
      erases the app's files, and a Play-installed copy carries Play's key and
@@ -462,15 +462,15 @@ with no section naming the version a user installed.
      docs/DEVICE_TEST_CHECKLIST.md, which says what each one runs and expects
    - Before each half: `adb logcat -c`
    a. Upgrade: `gh release download v<previous> -p app-release.apk
-      -D /tmp/vscodroid-prev`, `adb install` it, finish setup, install Ruby and
+      -D /tmp/pocode-prev`, `adb install` it, finish setup, install Ruby and
       open a device folder. Then `adb install -r` the new APK and launch it from
-      the launcher. Setup runs again, VSCodroid: About names X.Y.Z, the folder
+      the launcher. Setup runs again, Pocode: About names X.Y.Z, the folder
       reopens, `ruby --version` prints in a new terminal, and SF-2 passes
    b. Fresh: `adb uninstall com.pocode`, install the new APK and finish
       setup; the toolchain picker comes first, then the notification dialog.
       Run TC-2, SF-1, SF-2 and SF-16, and ED-6 pasting into a terminal with
-      "Terminal: Paste into Active Terminal". VSCodroid: About > Licenses shows
-      no "[... is missing from this build]" line, VSCodroid: Open in Browser on
+      "Terminal: Paste into Active Terminal". Pocode: About > Licenses shows
+      no "[... is missing from this build]" line, Pocode: Open in Browser on
       an https address opens a Custom Tab, and the extra key row swipes through
       its pages. Before the tag exists TC-2 pins the previous release ("falling
       back to the latest release"): this step tests the app, not the new ZIPs

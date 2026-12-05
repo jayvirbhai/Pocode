@@ -17,7 +17,7 @@ import java.security.SecureRandom
  * The workbench keeps extension secrets (sign-in sessions, API keys) in its
  * `LocalStorageSecretStorageProvider` only when the `vscode-secret-key-path`
  * cookie is present, and it asks that path for this key before it seals or
- * opens them. See [VSCodroidWebViewClient.SECRET_KEY_PATH].
+ * opens them. See [PocodeWebViewClient.SECRET_KEY_PATH].
  *
  * The key must never change once it has been handed out. The workbench answers
  * a blob it cannot decrypt by deleting it, so a new key would sign the user out

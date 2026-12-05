@@ -23,9 +23,9 @@ class WebviewOriginTrustTest {
 
     @Test
     fun `only the reserved IPv4 workbench origin is ours`() {
-        assertTrue(VSCodroidWebViewClient.isWorkbenchOrigin("http://127.0.0.1:$port", port))
-        assertFalse(VSCodroidWebViewClient.isWorkbenchOrigin("http://localhost:$port", port))
-        assertFalse(VSCodroidWebViewClient.isWorkbenchOrigin("http://[::1]:$port", port))
+        assertTrue(PocodeWebViewClient.isWorkbenchOrigin("http://127.0.0.1:$port", port))
+        assertFalse(PocodeWebViewClient.isWorkbenchOrigin("http://localhost:$port", port))
+        assertFalse(PocodeWebViewClient.isWorkbenchOrigin("http://[::1]:$port", port))
     }
 
     /**
@@ -35,8 +35,8 @@ class WebviewOriginTrustTest {
      */
     @Test
     fun `another port on loopback is not the workbench`() {
-        assertFalse(VSCodroidWebViewClient.isWorkbenchOrigin("http://127.0.0.1:5173", port))
-        assertFalse(VSCodroidWebViewClient.isWorkbenchOrigin("https://127.0.0.1:$port", port))
+        assertFalse(PocodeWebViewClient.isWorkbenchOrigin("http://127.0.0.1:5173", port))
+        assertFalse(PocodeWebViewClient.isWorkbenchOrigin("https://127.0.0.1:$port", port))
     }
 
     /**
@@ -47,7 +47,7 @@ class WebviewOriginTrustTest {
     @Test
     fun `a webview document is ours`() {
         assertTrue(
-            VSCodroidWebViewClient.isOurOrigin("https://0f7c2b1a-uuid.vscode-cdn.net", port)
+            PocodeWebViewClient.isOurOrigin("https://0f7c2b1a-uuid.vscode-cdn.net", port)
         )
     }
 
@@ -72,13 +72,13 @@ class WebviewOriginTrustTest {
     @Test
     fun `a document at the resource authority is not ours`() {
         assertFalse(
-            VSCodroidWebViewClient.isOurOrigin(
+            PocodeWebViewClient.isOurOrigin(
                 "https://file+.vscode-resource.vscode-cdn.net", port
             ),
             "a document this app served was trusted to read the rest of the workspace",
         )
         assertFalse(
-            VSCodroidWebViewClient.isOurOrigin(
+            PocodeWebViewClient.isOurOrigin(
                 "https://vscode-remote+ssh.vscode-resource.vscode-cdn.net", port
             ),
         )
@@ -87,13 +87,13 @@ class WebviewOriginTrustTest {
     /** The control: an ordinary remote page is refused whatever it is called. */
     @Test
     fun `a remote page is not ours`() {
-        assertFalse(VSCodroidWebViewClient.isOurOrigin("https://evil.example", port))
+        assertFalse(PocodeWebViewClient.isOurOrigin("https://evil.example", port))
         assertFalse(
-            VSCodroidWebViewClient.isOurOrigin("https://evil.example/vscode-cdn.net", port),
+            PocodeWebViewClient.isOurOrigin("https://evil.example/vscode-cdn.net", port),
             "the suffix test must read the host and not the whole string",
         )
         assertFalse(
-            VSCodroidWebViewClient.isOurOrigin("http://x.vscode-cdn.net", port),
+            PocodeWebViewClient.isOurOrigin("http://x.vscode-cdn.net", port),
             "a webview document is https; plain http from that host is not one",
         )
     }
@@ -108,15 +108,15 @@ class WebviewOriginTrustTest {
     fun `a parent origin is read out of the encoded query`() {
         assertEquals(
             "http://127.0.0.1:41234",
-            VSCodroidWebViewClient.queryParameter(
+            PocodeWebViewClient.queryParameter(
                 "id=1&parentOrigin=http%3A%2F%2F127.0.0.1%3A41234&swVersion=4", "parentOrigin"
             ),
         )
         assertNull(
-            VSCodroidWebViewClient.queryParameter("id=1&swVersion=4", "parentOrigin"),
+            PocodeWebViewClient.queryParameter("id=1&swVersion=4", "parentOrigin"),
             "absent is the ordinary case: every asset request carries no parent origin",
         )
-        assertNull(VSCodroidWebViewClient.queryParameter(null, "parentOrigin"))
+        assertNull(PocodeWebViewClient.queryParameter(null, "parentOrigin"))
     }
 
     /**
@@ -127,7 +127,7 @@ class WebviewOriginTrustTest {
     @Test
     fun `a parameter whose name only ends in the one asked for is not read`() {
         assertNull(
-            VSCodroidWebViewClient.queryParameter("xparentOrigin=https%3A%2F%2Fevil", "parentOrigin")
+            PocodeWebViewClient.queryParameter("xparentOrigin=https%3A%2F%2Fevil", "parentOrigin")
         )
     }
 
@@ -144,14 +144,14 @@ class WebviewOriginTrustTest {
     fun `a name and a separator hidden in an escape are read the way the page reads them`() {
         assertEquals(
             "https://evil.example",
-            VSCodroidWebViewClient.queryParameter(
+            PocodeWebViewClient.queryParameter(
                 "parentOri%67in=https%3A%2F%2Fevil.example", "parentOrigin"
             ),
             "a page spelled the name in escapes and the gate never saw the parameter",
         )
         assertEquals(
             "https://evil.example",
-            VSCodroidWebViewClient.queryParameter(
+            PocodeWebViewClient.queryParameter(
                 "id=1%26parentOrigin%3Dhttp%3A%2F%2F127.0.0.1%3A41234" +
                     "&parentOrigin=https%3A%2F%2Fevil.example",
                 "parentOrigin",
@@ -167,6 +167,6 @@ class WebviewOriginTrustTest {
      */
     @Test
     fun `a valueless parameter is an empty value and not an absent one`() {
-        assertEquals("", VSCodroidWebViewClient.queryParameter("id=1&parentOrigin", "parentOrigin"))
+        assertEquals("", PocodeWebViewClient.queryParameter("id=1&parentOrigin", "parentOrigin"))
     }
 }

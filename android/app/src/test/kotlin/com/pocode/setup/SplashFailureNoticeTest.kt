@@ -108,7 +108,7 @@ class SplashFailureNoticeTest {
         every { context.cacheDir } returns File(filesDir, "cache")
         every { context.packageName } returns "com.pocode"
         every { context.packageManager } returns packages
-        File(filesDir, "home/.vscodroid").mkdirs()
+        File(filesDir, "home/.pocode").mkdirs()
 
         // What a notice does on the real screen, from Android 12 on: a text that fits is a toast,
         // which outlives the screen; a longer one is a dialog on it, which the screen's finish

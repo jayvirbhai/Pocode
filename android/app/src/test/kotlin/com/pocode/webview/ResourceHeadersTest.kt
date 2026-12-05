@@ -43,7 +43,7 @@ class ResourceHeadersTest {
      */
     @Test
     fun `a request with no origin is answered same-site`() {
-        val headers = VSCodroidWebViewClient.resourceHeaders(null)
+        val headers = PocodeWebViewClient.resourceHeaders(null)
 
         assertEquals("same-site", headers[corp], "no-cors loads from a remote page are not refused")
     }
@@ -60,10 +60,10 @@ class ResourceHeadersTest {
     @Test
     fun `the served type stays advisory`() {
         assertFalse(
-            VSCodroidWebViewClient.resourceHeaders(null).containsKey(nosniff),
+            PocodeWebViewClient.resourceHeaders(null).containsKey(nosniff),
             "nosniff refuses every image and audio file the type table does not name",
         )
-        assertFalse(VSCodroidWebViewClient.resourceHeaders(webview).containsKey(nosniff))
+        assertFalse(PocodeWebViewClient.resourceHeaders(webview).containsKey(nosniff))
     }
 
     /**
@@ -73,7 +73,7 @@ class ResourceHeadersTest {
      */
     @Test
     fun `no asker, no echo`() {
-        val headers = VSCodroidWebViewClient.resourceHeaders(null)
+        val headers = PocodeWebViewClient.resourceHeaders(null)
 
         assertFalse(headers.containsKey(allowOrigin), "an absent origin was answered with a header")
         assertFalse(headers.containsKey("Vary"), "Vary: Origin without an origin to vary on")
@@ -87,7 +87,7 @@ class ResourceHeadersTest {
      */
     @Test
     fun `an asker is echoed and still carries the policy`() {
-        val headers = VSCodroidWebViewClient.resourceHeaders(webview)
+        val headers = PocodeWebViewClient.resourceHeaders(webview)
 
         assertEquals(webview, headers[allowOrigin], "the asker is no longer echoed")
         assertEquals("Origin", headers["Vary"], "two askers would share one cached answer")
@@ -101,7 +101,7 @@ class ResourceHeadersTest {
      */
     @Test
     fun `the served arm composes its headers from the helper`() {
-        val source = File("src/main/kotlin/com/pocode/webview/VSCodroidWebViewClient.kt").readText()
+        val source = File("src/main/kotlin/com/pocode/webview/PocodeWebViewClient.kt").readText()
         val start = source.indexOf("fun interceptResourceRequest(")
         assertTrue(start >= 0) { "interceptResourceRequest is gone; point this at the new site" }
         val open = source.indexOf('{', start)
@@ -154,19 +154,19 @@ class RefererGateTest {
 
     @Test
     fun `a webview document is ours`() {
-        assertTrue(VSCodroidWebViewClient.isOurReferer(webview, port))
+        assertTrue(PocodeWebViewClient.isOurReferer(webview, port))
         assertTrue(
-            VSCodroidWebViewClient.isOurReferer("$webview" + "some/path.html?q=1", port),
+            PocodeWebViewClient.isOurReferer("$webview" + "some/path.html?q=1", port),
             "the path and query are not part of the origin this judges",
         )
     }
 
     @Test
     fun `the workbench is ours`() {
-        assertTrue(VSCodroidWebViewClient.isOurReferer("http://127.0.0.1:$port/", port))
-        assertFalse(VSCodroidWebViewClient.isOurReferer("http://localhost:$port/?folder=%2Fx", port))
+        assertTrue(PocodeWebViewClient.isOurReferer("http://127.0.0.1:$port/", port))
+        assertFalse(PocodeWebViewClient.isOurReferer("http://localhost:$port/?folder=%2Fx", port))
         assertFalse(
-            VSCodroidWebViewClient.isOurReferer("http://127.0.0.1:${port + 1}/", port),
+            PocodeWebViewClient.isOurReferer("http://127.0.0.1:${port + 1}/", port),
             "another port on loopback is another server",
         )
     }
@@ -180,7 +180,7 @@ class RefererGateTest {
     @Test
     fun `the resource authority is a referer we answer`() {
         assertTrue(
-            VSCodroidWebViewClient.isOurReferer(
+            PocodeWebViewClient.isOurReferer(
                 "https://file+.vscode-resource.vscode-cdn.net/data/user/0/x/style.css", port,
             ),
         )
@@ -189,8 +189,8 @@ class RefererGateTest {
     @Test
     fun `a foreign page is refused`() {
         // The measured attack.
-        assertFalse(VSCodroidWebViewClient.isOurReferer("http://10.0.2.2:8877/", port))
-        assertFalse(VSCodroidWebViewClient.isOurReferer("https://example.com/x.html", port))
+        assertFalse(PocodeWebViewClient.isOurReferer("http://10.0.2.2:8877/", port))
+        assertFalse(PocodeWebViewClient.isOurReferer("https://example.com/x.html", port))
     }
 
     /**
@@ -201,7 +201,7 @@ class RefererGateTest {
     @Test
     fun `no referer at all is refused`() {
         assertFalse(
-            VSCodroidWebViewClient.isOurReferer(null, port),
+            PocodeWebViewClient.isOurReferer(null, port),
             "a page suppresses its referrer with one meta tag; falling open here " +
                 "makes the gate an attribute away from useless",
         )
@@ -215,14 +215,14 @@ class RefererGateTest {
     @Test
     fun `the string cannot be smuggled in the path or the query`() {
         assertFalse(
-            VSCodroidWebViewClient.isOurReferer("http://10.0.2.2:8877/x.vscode-cdn.net", port),
+            PocodeWebViewClient.isOurReferer("http://10.0.2.2:8877/x.vscode-cdn.net", port),
             "the origin is what is judged, not the whole URL",
         )
         assertFalse(
-            VSCodroidWebViewClient.isOurReferer("http://10.0.2.2:8877/?a=.vscode-cdn.net", port),
+            PocodeWebViewClient.isOurReferer("http://10.0.2.2:8877/?a=.vscode-cdn.net", port),
         )
         assertFalse(
-            VSCodroidWebViewClient.isOurReferer("http://evil.example/#.vscode-cdn.net", port),
+            PocodeWebViewClient.isOurReferer("http://evil.example/#.vscode-cdn.net", port),
         )
     }
 
@@ -232,19 +232,19 @@ class RefererGateTest {
      */
     @Test
     fun `a lookalike host is refused`() {
-        assertFalse(VSCodroidWebViewClient.isOurReferer("https://evilvscode-cdn.net/", port))
-        assertFalse(VSCodroidWebViewClient.isOurReferer("https://vscode-cdn.net.evil.com/", port))
+        assertFalse(PocodeWebViewClient.isOurReferer("https://evilvscode-cdn.net/", port))
+        assertFalse(PocodeWebViewClient.isOurReferer("https://vscode-cdn.net.evil.com/", port))
         assertFalse(
-            VSCodroidWebViewClient.isOurReferer("http://x.vscode-cdn.net/", port),
+            PocodeWebViewClient.isOurReferer("http://x.vscode-cdn.net/", port),
             "http is not the scheme a webview document is served on",
         )
     }
 
     @Test
     fun `something that is not an absolute URL is refused`() {
-        assertFalse(VSCodroidWebViewClient.isOurReferer("", port))
-        assertFalse(VSCodroidWebViewClient.isOurReferer("about:blank", port))
-        assertFalse(VSCodroidWebViewClient.isOurReferer("/just/a/path", port))
-        assertFalse(VSCodroidWebViewClient.isOurReferer("data:text/html,x", port))
+        assertFalse(PocodeWebViewClient.isOurReferer("", port))
+        assertFalse(PocodeWebViewClient.isOurReferer("about:blank", port))
+        assertFalse(PocodeWebViewClient.isOurReferer("/just/a/path", port))
+        assertFalse(PocodeWebViewClient.isOurReferer("data:text/html,x", port))
     }
 }

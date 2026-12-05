@@ -1,0 +1,118 @@
+{
+  "name": "pocode-saf-bridge",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "1.12.7",
+  "publisher": "pocode",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "browser": "./extension.js",
+  "l10n": "./l10n",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pocode.openFolderFromDevice",
+        "title": "%command.openFolderFromDevice%"
+      },
+      {
+        "command": "pocode.openRecentFolder",
+        "title": "%command.openRecentFolder%"
+      },
+      {
+        "command": "pocode.openInBrowser",
+        "title": "%command.openInBrowser%"
+      },
+      {
+        "command": "pocode.generateSshKey",
+        "title": "%command.generateSshKey%"
+      },
+      {
+        "command": "pocode.copySshPublicKey",
+        "title": "%command.copySshPublicKey%"
+      },
+      {
+        "command": "pocode.showStorageUsage",
+        "title": "%command.showStorageUsage%"
+      },
+      {
+        "command": "pocode.manageDeviceFolders",
+        "title": "%command.manageDeviceFolders%"
+      },
+      {
+        "command": "pocode.clearCaches",
+        "title": "%command.clearCaches%"
+      },
+      {
+        "command": "pocode.manageToolchains",
+        "title": "%command.manageToolchains%"
+      },
+      {
+        "command": "pocode.toggleExtraKeyRow",
+        "title": "%command.toggleExtraKeyRow%"
+      },
+      {
+        "command": "pocode.uiScale",
+        "title": "%command.uiScale%"
+      },
+      {
+        "command": "pocode.about",
+        "title": "%command.about%"
+      },
+      {
+        "command": "pocode.copyBugReport",
+        "title": "%command.copyBugReport%"
+      },
+      {
+        "command": "pocode.runFile",
+        "title": "%command.runFile%",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "pocode.runFile",
+          "group": "navigation@0",
+          "when": "resourceLangId =~ /^(javascript|typescript|ruby|java|c|cpp|shellscript)$/ && resourceExtname =~ /^\\.(js|mjs|cjs|ts|mts|cts|rb|java|c|cc|cpp|cxx|c\\+\\+|sh|bash)$/ && resourceScheme =~ /^(file|vscode-remote)$/ && !isInDiffEditor && shellExecutionSupported"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "pocode.runFile",
+          "when": "resourceLangId =~ /^(javascript|typescript|ruby|java|c|cpp|shellscript)$/ && resourceExtname =~ /^\\.(js|mjs|cjs|ts|mts|cts|rb|java|c|cc|cpp|cxx|c\\+\\+|sh|bash)$/ && resourceScheme =~ /^(file|vscode-remote)$/ && !isInDiffEditor && shellExecutionSupported"
+        }
+      ],
+      "statusBar/remoteIndicator": [
+        {
+          "command": "pocode.openFolderFromDevice",
+          "group": "remote_10_pocode_folder"
+        },
+        {
+          "command": "pocode.openRecentFolder",
+          "group": "remote_10_pocode_folder"
+        },
+        {
+          "command": "pocode.toggleExtraKeyRow",
+          "group": "remote_20_pocode_keys"
+        },
+        {
+          "command": "pocode.about",
+          "group": "remote_90_pocode_about"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "explorer",
+        "contents": "%viewsWelcome.explorer.deviceFolder%"
+      }
+    ]
+  }
+}

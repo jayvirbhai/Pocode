@@ -28,7 +28,7 @@ import java.io.File
  * Chromium's own DevTools click path and a d-pad key both granted it, and with
  * focus held, the same keyboard committed text immediately.
  *
- * So [VSCodroidWebView.configure] owns two duties beyond settings: request
+ * So [PocodeWebView.configure] owns two duties beyond settings: request
  * focus once up front, and keep granting it on every touch-down thereafter,
  * without consuming the touch. `configure` is the right home because both the
  * launch path and the post-crash `recreateWebView` path go through it.
@@ -51,7 +51,7 @@ class WebViewFocusTest {
 
     @Test
     fun `configure makes the WebView focusable in touch mode and requests focus`() {
-        VSCodroidWebView.configure(webView)
+        PocodeWebView.configure(webView)
 
         verify { webView.isFocusable = true }
         verify { webView.isFocusableInTouchMode = true }
@@ -61,7 +61,7 @@ class WebViewFocusTest {
     @Test
     fun `a touch-down on an unfocused WebView requests focus and is not consumed`() {
         val listener = slot<View.OnTouchListener>()
-        VSCodroidWebView.configure(webView)
+        PocodeWebView.configure(webView)
         verify { webView.setOnTouchListener(capture(listener)) }
 
         val down = mockk<MotionEvent> { every { actionMasked } returns MotionEvent.ACTION_DOWN }
@@ -76,7 +76,7 @@ class WebViewFocusTest {
     @Test
     fun `a touch-down on an already focused WebView does not re-request focus`() {
         val listener = slot<View.OnTouchListener>()
-        VSCodroidWebView.configure(webView)
+        PocodeWebView.configure(webView)
         verify { webView.setOnTouchListener(capture(listener)) }
 
         val down = mockk<MotionEvent> { every { actionMasked } returns MotionEvent.ACTION_DOWN }
@@ -125,18 +125,18 @@ class WebViewFocusTest {
             .toSortedMap()
 
         assertEquals(
-            sortedMapOf("ExtraKeyButton.kt" to 1, "VSCodroidWebView.kt" to 1),
+            sortedMapOf("ExtraKeyButton.kt" to 1, "PocodeWebView.kt" to 1),
             owners,
             "a setOnTouchListener call appeared or multiplied; a second call on " +
                 "the WebView silently replaces the focus listener, so extend the " +
-                "one in VSCodroidWebView.configure instead, then update this map",
+                "one in PocodeWebView.configure instead, then update this map",
         )
     }
 
     @Test
     fun `a move event does not touch focus at all`() {
         val listener = slot<View.OnTouchListener>()
-        VSCodroidWebView.configure(webView)
+        PocodeWebView.configure(webView)
         verify { webView.setOnTouchListener(capture(listener)) }
 
         val move = mockk<MotionEvent> { every { actionMasked } returns MotionEvent.ACTION_MOVE }

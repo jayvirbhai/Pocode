@@ -1,0 +1,5 @@
+{
+  "displayName": "Pocode Pubblica in rete",
+  "description": "Mostra l'indirizzo con cui altri dispositivi possono raggiungere un server di sviluppo in esecuzione su questo dispositivo",
+  "command.serveOnNetwork": "Pocode: Pubblica in rete"
+}
