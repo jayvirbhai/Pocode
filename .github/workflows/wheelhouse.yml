@@ -25,6 +25,9 @@ jobs:
           ref: ${{ inputs.ref }}
           persist-credentials: false
 
+      - name: Install bsdtar
+        run: sudo apt-get update && sudo apt-get install -y libarchive-tools
+
       - name: Fetch the bundled Python and its libraries
         run: |
           bash scripts/download-termux-tools.sh
