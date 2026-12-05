@@ -1009,7 +1009,7 @@ override silently removes it from the running product.
 
 ### Before You Start
 
-1. Check [existing issues](https://github.com/rmyndharis/VSCodroid/issues) and [PRs](https://github.com/rmyndharis/VSCodroid/pulls) to avoid duplicating work.
+1. Check [existing issues](https://github.com/jayvirbhai/Pocode/issues) and [PRs](https://github.com/jayvirbhai/Pocode/pulls) to avoid duplicating work.
 2. For large changes, open an issue first to discuss the approach.
 3. Issues labeled [`good first issue`](https://github.com/rmyndharis/VSCodroid/labels/good%20first%20issue) or [`help wanted`](https://github.com/rmyndharis/VSCodroid/labels/help%20wanted) are good starting points.
 
