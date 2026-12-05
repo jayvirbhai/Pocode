@@ -41,7 +41,7 @@ internal object ToolchainManifestVerifier {
      *
      * Paired with the `TOOLCHAIN_SIGNING_KEY_PEM` repository secret used by `release.yml`.
      */
-    internal const val TOOLCHAIN_MANIFEST_PUBLIC_KEY_SPKI_BASE64: String = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE54dlfdBYykq9VleWPBftxqUhznXN2ZsdDelAYHSbPcuDJUGifUvjHoFsQHwMDL/jZ5w7KC73t/TvBW37O7yRrQ=="
+    internal const val TOOLCHAIN_MANIFEST_PUBLIC_KEY_SPKI_BASE64: String = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEqBGBbGVvSt8CEiR6kgnnqhm1B8U+G9vOMNtZB9OnKt8kuE1puRE3W9qiTTAv243leTMPnjEnjR6o8LXiBULAuQ=="
 
     // Full NIST P-256 (FIPS 186-4 / SEC 2 secp256r1) domain parameters.
     private val P256_PRIME =
