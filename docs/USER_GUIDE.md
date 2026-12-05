@@ -684,7 +684,7 @@ Antigravity welcome screen with **Continue with Google**.
 **The engine is off until you turn it on.** With the extension installed, Pocode shows a notice that
 says so and offers **Turn On and Reload**, or **Don't Show Again**, which keeps the notice away until the
 setting has been on once. The same switch is in Settings: search for `run engine` and
-tick **Vscodroid > Antigravity: Run Engine** (it is listed on the **Remote** tab), then run **Developer:
+tick **Pocode > Antigravity: Run Engine** (it is listed on the **Remote** tab), then run **Developer:
 Reload Window**. Until then Pocode holds back the extension's starts of what it keeps in `~/.gemini`,
 other than the engine's version check, including one written with the system loader in front of the
 program and a shell command that names both, and the extension's panel reads `Couldn't load this view`
