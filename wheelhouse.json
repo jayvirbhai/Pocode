@@ -95,15 +95,13 @@
       "name": "psutil",
       "version": "7.2.2",
       "url": "https://mirror.mwt.me/termux/main/pool/main/p/python-psutil/python-psutil_7.2.2-2_aarch64.deb",
-      "source-sha256": "61147cf1b656b58e61f0293d25ecde85ca1a20b25f8d57338d424b649cddbef0",
-      "sha256": "489f05c321aa0eaa81165b22116c92f22eae4391661f147ea2996765cf9dbbde"
+      "source-sha256": "61147cf1b656b58e61f0293d25ecde85ca1a20b25f8d57338d424b649cddbef0"
     },
     {
       "name": "cryptography",
       "version": "50.0.2",
       "url": "https://mirror.mwt.me/termux/main/pool/main/p/python-cryptography/python-cryptography_50.0.2_aarch64.deb",
-      "source-sha256": "14c13359867626d15e457c8b8359c063b950ae96c7449b9c3d8551f4a35fe88f",
-      "sha256": "37df684fbe549c6764b71be55f6b241d6bfec54f5af0bbafbecd157f9af02de8"
+      "source-sha256": "14c13359867626d15e457c8b8359c063b950ae96c7449b9c3d8551f4a35fe88f"
     },
     {
       "name": "cffi",
