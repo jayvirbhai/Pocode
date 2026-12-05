@@ -824,4 +824,4 @@ For questions about licenses, trademarks, or legal notices:
 
 ---
 
-_This document was last updated on December 1, 2026._
+_This document was last updated on December 5, 2026._

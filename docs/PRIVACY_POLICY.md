@@ -1,7 +1,7 @@
 # Pocode Privacy Policy
 
 **Effective Date: February 13, 2026**
-**Last Updated: November 22, 2026**
+**Last Updated: December 5, 2026**
 
 ## Summary
 
