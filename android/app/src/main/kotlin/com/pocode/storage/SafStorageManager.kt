@@ -23,7 +23,7 @@ import kotlin.concurrent.thread
 import androidx.core.content.edit
 
 /**
- * Manages Storage Access Framework (SAF) interactions for VSCodroid.
+ * Manages Storage Access Framework (SAF) interactions for Pocode.
  *
  * Responsibilities:
  * - Launching/handling folder picker results

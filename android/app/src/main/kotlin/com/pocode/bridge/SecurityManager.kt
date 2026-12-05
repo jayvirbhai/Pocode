@@ -49,7 +49,7 @@ class SecurityManager {
     //
     // `isAllowedUrl` stood at this point and permitted https, mailto, and http
     // only to localhost. It was removed rather than relaxed, because a dead
-    // allow-list is the thing somebody re-wires later. VSCodroid is a development
+    // allow-list is the thing somebody re-wires later. Pocode is a development
     // environment and everything has to be reachable: a LAN dev server on plain
     // http, a private registry, a staging host, a scheme belonging to another
     // tool on the device. The list refused the work the app exists for: the same

@@ -1307,7 +1307,7 @@ class SafUnfetchedDocumentTest {
      *
      * What was wrong was not the refusal but the sentence. The guard that refuses
      * writes sat above the event type and answered for the delete as well, so the
-     * user was told the only copy was inside VSCodroid at the moment the app held
+     * user was told the only copy was inside Pocode at the moment the app held
      * none of it.
      */
     @Test
@@ -1508,7 +1508,7 @@ class SafUnfetchedDocumentTest {
      * the write refusal, whose sentence is only ever said once for a file the editor
      * keeps saving. A delete spending it costs the save that comes after: the user
      * recreates the name, saves it, the write is refused because the device still holds
-     * the document under it, and this time "the only copy is inside VSCodroid" is true
+     * the document under it, and this time "the only copy is inside Pocode" is true
      * and urgent. Nothing said it, until the folder was closed and opened again.
      */
     @Test

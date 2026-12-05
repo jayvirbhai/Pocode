@@ -9,7 +9,7 @@ import android.webkit.WebView
 import com.pocode.util.CrashReporter
 import com.pocode.util.Logger
 
-class VSCodroidApp : Application() {
+class PocodeApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
@@ -37,7 +37,7 @@ class VSCodroidApp : Application() {
         registerActivityLifecycleCallbacks(FirstActivityPreWarm { WebView(this).destroy() })
 
         createNotificationChannel()
-        Logger.i("VSCodroidApp", "Application created")
+        Logger.i("PocodeApp", "Application created")
     }
 
     private fun createNotificationChannel() {
@@ -131,6 +131,6 @@ internal fun preWarmWebView(warm: () -> Unit) {
     try {
         warm()
     } catch (t: Throwable) {
-        Logger.w("VSCodroidApp", "WebView pre-warm failed; continuing without it: ${t.message}")
+        Logger.w("PocodeApp", "WebView pre-warm failed; continuing without it: ${t.message}")
     }
 }

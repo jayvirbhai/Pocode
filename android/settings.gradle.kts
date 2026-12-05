@@ -15,7 +15,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "VSCodroid"
+rootProject.name = "Pocode"
 include(":app")
 
 // On-demand toolchain asset packs (Play Asset Delivery)

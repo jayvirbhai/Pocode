@@ -44,7 +44,7 @@ import kotlin.concurrent.thread
  * reload a page whose server was adopted back.
  *
  * So the request waits for the token on its own thread, a bounded time, and at
- * most [VSCodroidWebViewClient.TOKEN_WAITERS] of them at once. What these pin:
+ * most [PocodeWebViewClient.TOKEN_WAITERS] of them at once. What these pin:
  * a token that arrives inside the wait is the one the request is forwarded
  * with; a wait that runs out forwards nothing; the requests beyond those
  * already waiting are refused at once rather than holding another worker of the
@@ -108,7 +108,7 @@ class CdnReadinessWaitTest {
         waitMs: Long,
         request: WebResourceRequest = request(),
     ) =
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             request, server.port, connectionToken, emptyList(), emptyList(), { null },
             tokenWaitMs = waitMs,
         )
@@ -174,7 +174,7 @@ class CdnReadinessWaitTest {
      */
     @Test
     fun `a request beyond those already waiting is refused at once`() {
-        val waiting = VSCodroidWebViewClient.TOKEN_WAITERS
+        val waiting = PocodeWebViewClient.TOKEN_WAITERS
         val servers = List(waiting) { Recorder() }
         val asked = List(waiting) { AtomicInteger() }
         val failures = mutableListOf<Throwable>()
@@ -254,10 +254,10 @@ class CdnReadinessWaitTest {
      */
     @Test
     fun `a place is given back when its wait ends`() {
-        repeat(VSCodroidWebViewClient.TOKEN_WAITERS + 1) {
+        repeat(PocodeWebViewClient.TOKEN_WAITERS + 1) {
             Recorder().use { server -> intercept(server, { null }, waitMs = 150) }
         }
-        repeat(VSCodroidWebViewClient.TOKEN_WAITERS + 1) { i ->
+        repeat(PocodeWebViewClient.TOKEN_WAITERS + 1) { i ->
             Recorder().use { server ->
                 // Missing when the request arrives and there at the first question
                 // inside the wait, so each of these takes a place and ends its wait
@@ -268,7 +268,7 @@ class CdnReadinessWaitTest {
                 assertEquals(
                     forwarded,
                     server.target,
-                    "wait ${i + 1} after ${VSCodroidWebViewClient.TOKEN_WAITERS + 1} that ran out " +
+                    "wait ${i + 1} after ${PocodeWebViewClient.TOKEN_WAITERS + 1} that ran out " +
                         "was refused at once: an earlier wait never gave its place back",
                 )
             }
@@ -287,7 +287,7 @@ class CdnReadinessWaitTest {
             // The origin the client was built for: the token goes only to a port the gateway holds.
             EditorGateway.instance.bind(server.port)
             val readyAt = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(300)
-            val client = VSCodroidWebViewClient(
+            val client = PocodeWebViewClient(
                 allowedPort = { server.port },
                 resourceRules = noResourceRules(),
                 openFolder = { null },
@@ -323,7 +323,7 @@ class CdnReadinessWaitTest {
         Recorder().use { server ->
             EditorGateway.instance.bind(server.port)
             val readyAt = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(300)
-            VSCodroidWebViewClient.setupServiceWorkerInterception(
+            PocodeWebViewClient.setupServiceWorkerInterception(
                 { server.port }, { emptyList() }, { emptyList() }, { null },
             ) { if (System.nanoTime() >= readyAt) token else null }
             assertTrue(registered.isCaptured, "no ServiceWorkerClient was registered")
@@ -347,8 +347,8 @@ class CdnReadinessWaitTest {
     @Test
     fun `the wait outlasts the pause before the first restart`() {
         assertTrue(
-            VSCodroidWebViewClient.TOKEN_WAIT_MS > restartBackoffMs(1),
-            "TOKEN_WAIT_MS ${VSCodroidWebViewClient.TOKEN_WAIT_MS} does not cover the " +
+            PocodeWebViewClient.TOKEN_WAIT_MS > restartBackoffMs(1),
+            "TOKEN_WAIT_MS ${PocodeWebViewClient.TOKEN_WAIT_MS} does not cover the " +
                 "${restartBackoffMs(1)} ms backoff before the first restart",
         )
     }

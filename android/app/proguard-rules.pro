@@ -1,5 +1,5 @@
 # ============================================================================
-# VSCodroid ProGuard / R8 Rules
+# Pocode ProGuard / R8 Rules
 # ============================================================================
 
 # ----------------------------------------------------------------------------
@@ -22,7 +22,7 @@
 # Application class
 # ----------------------------------------------------------------------------
 # Referenced by name in AndroidManifest.xml.
--keep class com.pocode.VSCodroidApp { *; }
+-keep class com.pocode.PocodeApp { *; }
 
 # ----------------------------------------------------------------------------
 # Exception type names that reach the user
@@ -48,6 +48,6 @@
 # Keep-rule verification output
 # ----------------------------------------------------------------------------
 # Emit seeds.txt alongside mapping.txt so scripts/verify-r8-keeps.py can verify
-# that manifest components, @JavascriptInterface methods, VSCodroidApp and app
+# that manifest components, @JavascriptInterface methods, PocodeApp and app
 # Throwable subclasses survived R8 unrenamed and unstripped.
 -printseeds build/outputs/mapping/release/seeds.txt

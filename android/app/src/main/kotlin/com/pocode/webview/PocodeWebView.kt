@@ -19,7 +19,7 @@ import com.pocode.service.EditorGateway
 import com.pocode.util.Logger
 import com.pocode.util.isLightColor
 
-object VSCodroidWebView {
+object PocodeWebView {
     private const val TAG = "WebView"
 
     @SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
@@ -135,7 +135,7 @@ object VSCodroidWebView {
  * The server answers a request it refuses with a bare `text/plain` body, among them
  * "Forbidden." for a missing or stale connection token, and Chromium paints such a
  * page no background, so behind its text is the view's own: the colour the
- * workbench page last painted ([VSCodroidWebView.configure],
+ * workbench page last painted ([PocodeWebView.configure],
  * [addPageColorListener]), which is dark under a dark theme. The text follows the
  * device's mode: white in dark mode, where Chromium also paints its dark canvas
  * under it, and black in light mode, which on a dark theme's colour could not be
@@ -239,7 +239,7 @@ internal fun pageColorFromMessage(
     isMainFrame: Boolean,
 ): Int? {
     if (!isMainFrame || origin == null || port <= 0) return null
-    if (!EditorGateway.instance.isBound(port) || !VSCodroidWebViewClient.isWorkbenchOrigin(origin, port)) return null
+    if (!EditorGateway.instance.isBound(port) || !PocodeWebViewClient.isWorkbenchOrigin(origin, port)) return null
     if (message.type != WebMessageCompat.TYPE_STRING) return null
     val data = message.data
     if (data == null || !Regex("#[0-9a-fA-F]{6}").matches(data)) return null
@@ -298,7 +298,7 @@ internal fun Activity.keepStartColor(color: Int) {
     // the colour kept above.
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
     splashScreen.setSplashScreenTheme(
-        if (isLightColor(color)) R.style.Theme_VSCodroid_LightStart else Resources.ID_NULL
+        if (isLightColor(color)) R.style.Theme_Pocode_LightStart else Resources.ID_NULL
     )
 }
 

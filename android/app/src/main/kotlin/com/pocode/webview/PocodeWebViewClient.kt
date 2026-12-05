@@ -138,7 +138,7 @@ internal fun publishedResourceRoots(
  * What [publishedResourceRoots] and [staticResourceRoots] publish and what
  * [sensitiveLocations] refuses, as of the last main-frame navigation. Both entry
  * points of the interceptor read this one holder, and
- * [VSCodroidWebViewClient.onPageStarted] marks it stale via [refresh].
+ * [PocodeWebViewClient.onPageStarted] marks it stale via [refresh].
  *
  * Per navigation rather than once per screen, because both follow links a person can
  * make or remove at any time. Resolved lazily on the interceptor's off-main thread
@@ -1064,11 +1064,11 @@ internal class BoundedInputStream(wrapped: java.io.InputStream, private var rema
     override fun available(): Int = minOf(super.available().toLong(), remaining).toInt()
 }
 
-/** What [VSCodroidWebViewClient.secretKeyRequest] decides about one request. */
+/** What [PocodeWebViewClient.secretKeyRequest] decides about one request. */
 internal enum class SecretKeyRequest { NOT_ONE, ANSWER, REFUSE }
 
 @SuppressLint("MissingOnRenderProcessGone")
-class VSCodroidWebViewClient(
+class PocodeWebViewClient(
     private val allowedPort: () -> Int,
     /**
      * What the resource arm publishes and refuses, resolved again by [onPageStarted]
@@ -2641,7 +2641,7 @@ class VSCodroidWebViewClient(
                     return notFound("Access denied")
                 }
                 // Local file resource: serve directly from filesystem.
-                // Both "file" and "vscode-remote" schemes use local paths in VSCodroid
+                // Both "file" and "vscode-remote" schemes use local paths in Pocode
                 // since the server runs on the same device.
                 // Through resourceOutcome so the decision is a value rather than a
                 // log line. Refusing and serving both end in a WebResourceResponse,

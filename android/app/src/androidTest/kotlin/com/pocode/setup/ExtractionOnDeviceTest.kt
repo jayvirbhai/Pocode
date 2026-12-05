@@ -86,7 +86,7 @@ class ExtractionOnDeviceTest {
         val dirs = appContext.assets.list("extensions").orEmpty()
             .filter { it.startsWith("vscodroid.vscodroid-") }
             .filter { "extension.js" in appContext.assets.list("extensions/$it").orEmpty() }
-        assertTrue("no bundled VSCodroid extension under assets/extensions", dirs.isNotEmpty())
+        assertTrue("no bundled Pocode extension under assets/extensions", dirs.isNotEmpty())
         dirs.sorted().first()
     }
 

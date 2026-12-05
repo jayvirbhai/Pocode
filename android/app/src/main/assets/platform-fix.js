@@ -1,5 +1,5 @@
 /**
- * VSCodroid platform compatibility fix: SELECTIVE override.
+ * Pocode platform compatibility fix: SELECTIVE override.
  *
  * Termux-patched Node.js reports process.platform === "android" instead of "linux".
  * Many npm packages (Prisma, node-gyp, etc.) don't recognize "android" and fail

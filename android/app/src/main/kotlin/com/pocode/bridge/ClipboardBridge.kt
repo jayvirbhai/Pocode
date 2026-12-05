@@ -13,7 +13,7 @@ class ClipboardBridge(private val context: Context) {
 
     fun copyToClipboard(text: String): Boolean {
         return try {
-            val clip = ClipData.newPlainText("VSCodroid", text)
+            val clip = ClipData.newPlainText("Pocode", text)
             clipboardManager.setPrimaryClip(clip)
             true
         } catch (e: Exception) {
@@ -31,7 +31,7 @@ class ClipboardBridge(private val context: Context) {
      * return the stream's contents, falling back to the display name and then to
      * the URI itself. So copying a file in a file manager, which puts a
      * `content://` URI on the clipboard, turned this into a provider read
-     * performed with VSCodroid's identity, on the bridge thread, with no size or
+     * performed with Pocode's identity, on the bridge thread, with no size or
      * time bound, handing a document the caller never asked for to page
      * JavaScript.
      *

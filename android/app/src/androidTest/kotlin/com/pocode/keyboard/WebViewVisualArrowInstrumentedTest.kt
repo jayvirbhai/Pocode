@@ -9,7 +9,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.pocode.ToolchainActivity
-import com.pocode.webview.VSCodroidWebView
+import com.pocode.webview.PocodeWebView
 import java.io.File
 import java.io.FilterOutputStream
 import java.util.concurrent.CountDownLatch
@@ -90,7 +90,7 @@ class WebViewVisualArrowInstrumentedTest {
         scenario.onActivity { activity ->
             if (!::webView.isInitialized) {
                 webView = WebView(activity)
-                VSCodroidWebView.configure(webView)
+                PocodeWebView.configure(webView)
                 activity.setContentView(webView)
                 injector = KeyInjector(webView)
             }

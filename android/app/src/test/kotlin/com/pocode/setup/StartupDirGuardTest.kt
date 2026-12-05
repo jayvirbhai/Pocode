@@ -174,7 +174,7 @@ class StartupDirGuardTest {
      */
     private fun writeLegacyBashrc(): ByteArray {
         val text = """
-            # VSCodroid bash configuration
+            # Pocode bash configuration
 
             export PROJECTS_DIR='${projects.path}'
             alias ll='ls -la'
@@ -227,7 +227,7 @@ class StartupDirGuardTest {
     @Test
     fun `a device on the v1 block is moved to v2`() {
         val text = """
-            # VSCodroid bash configuration
+            # Pocode bash configuration
 
             export PROJECTS_DIR='${projects.path}'
 

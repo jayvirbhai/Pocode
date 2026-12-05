@@ -65,7 +65,7 @@ class BundledManifestReconcileTest {
     }
 
     /**
-     * VSCodroid's own extensions are not a removable preference. They carry the
+     * Pocode's own extensions are not a removable preference. They carry the
      * device folder picker, the toolchain screen and the editor defaults the app
      * contributes, so a removed one takes those with it and nothing inside the
      * editor can put it back.

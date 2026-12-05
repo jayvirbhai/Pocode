@@ -42,7 +42,7 @@ class MenuSeparatorFloorTest {
     }.readText()
 
     private val mobileMenuBlock: String =
-        buildScript.substringAfter("/* VSCodroid: Mobile-friendly hamburger menu overrides */")
+        buildScript.substringAfter("/* Pocode: Mobile-friendly hamburger menu overrides */")
             .substringBefore("CSSEOF")
 
     @Test

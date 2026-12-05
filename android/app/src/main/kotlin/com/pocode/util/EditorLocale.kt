@@ -13,7 +13,7 @@ import java.util.Locale
  * first `Accept-Language` entry, lowercased -- and hands the page an empty URL
  * unless `nlsCoreBaseUrl` is set in `product.json`. `assets/server.js` sets it
  * to a path on the app's own origin, so the URL the page asks for arrives at
- * `VSCodroidWebViewClient.shouldInterceptRequest`, which answers it from the
+ * `PocodeWebViewClient.shouldInterceptRequest`, which answers it from the
  * bundles `scripts/build-nls-bundles.py` put in `assets/nls/`.
  *
  * Everything here is that one mapping, from a language tag to a bundle name,
@@ -30,7 +30,7 @@ import java.util.Locale
  *
  * The page is not the whole of what this reaches. The resolved name is also the
  * filename the server's extension scanner appends to `package.nls.`, because
- * `VSCodroidWebViewClient` sets `_VSCODE_NLS_LANGUAGE` from it and the web
+ * `PocodeWebViewClient` sets `_VSCODE_NLS_LANGUAGE` from it and the web
  * client sends that to `scanExtensions`. A bundle name here is therefore a
  * filename contract with the bundled extensions' manifests, not only a URL
  * segment.

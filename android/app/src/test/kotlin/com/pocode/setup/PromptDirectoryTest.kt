@@ -137,7 +137,7 @@ class PromptDirectoryTest {
     @Test
     fun `a v2 block already on the device is brought up to date`() {
         bashrc.writeText(
-            "# VSCodroid bash configuration\n" + PROMPT_BLOCK_V2 +
+            "# Pocode bash configuration\n" + PROMPT_BLOCK_V2 +
                 "\n\nexport PROJECTS_DIR='${projects.path}'\n",
         )
 

@@ -33,7 +33,7 @@ class MainThreadWatchTest {
 
     private val watch = File("src/main/kotlin/com/pocode/util/MainThreadWatch.kt")
     private val mainActivity = File("src/main/kotlin/com/pocode/MainActivity.kt")
-    private val app = File("src/main/kotlin/com/pocode/VSCodroidApp.kt")
+    private val app = File("src/main/kotlin/com/pocode/PocodeApp.kt")
     private val splash = File("src/main/kotlin/com/pocode/SplashActivity.kt")
 
     /**
@@ -154,7 +154,7 @@ class MainThreadWatchTest {
     /**
      * One call, and it is in the Activity.
      *
-     * Moving it to `VSCodroidApp.onCreate` or `SplashActivity.onCreate` to "cover
+     * Moving it to `PocodeApp.onCreate` or `SplashActivity.onCreate` to "cover
      * more" is the change that ends this diagnostic: everything on that path does
      * main-thread disk deliberately, so the log fills with violations against code
      * that already explains itself, and what gets deleted is the policy rather than

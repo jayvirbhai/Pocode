@@ -15,7 +15,7 @@ import com.pocode.keyboard.KeyInjector
 import com.pocode.keyboard.KeyboardDismissal
 import com.pocode.storage.SafStorageManager
 import com.pocode.util.Logger
-import com.pocode.webview.VSCodroidWebViewClient
+import com.pocode.webview.PocodeWebViewClient
 import org.json.JSONObject
 import kotlin.concurrent.thread
 import kotlinx.coroutines.launch
@@ -23,7 +23,7 @@ import androidx.core.content.edit
 
 internal fun MainActivity.injectBridgeToken() {
     val targetView = webView ?: return
-    val client = targetView.webViewClient as? VSCodroidWebViewClient ?: return
+    val client = targetView.webViewClient as? PocodeWebViewClient ?: return
     val page = client.authPage(targetView) ?: return
     val token = JSONObject.quote(securityManager.getSessionToken())
     val origin = JSONObject.quote(page.origin)
@@ -129,7 +129,7 @@ internal fun MainActivity.injectSafeAreaCSS() {
             var style = document.createElement('style');
             style.id = 'vscodroid-safe-area-css';
             style.textContent = [
-                '/* VSCodroid: Safe area padding for round-corner devices */',
+                '/* Pocode: Safe area padding for round-corner devices */',
                 '.part.activitybar {',
                 '  padding-left: env(safe-area-inset-left, 0px);',
                 '  padding-top: env(safe-area-inset-top, 0px);',
@@ -212,7 +212,7 @@ internal fun MainActivity.applyEditorLanguage() {
  * memory, so every sign-in and API key was gone after the app was closed,
  * reloaded after five minutes in the background, or recovered from a crash.
  * With it, the workbench seals them into its localStorage with a key it asks
- * [VSCodroidWebViewClient] for. Set on every load for the reason the language
+ * [PocodeWebViewClient] for. Set on every load for the reason the language
  * cookie is: it is how the first load of a new process gets it.
  *
  * A missing cookie costs that one session its persistence and nothing more:
@@ -223,7 +223,7 @@ internal fun MainActivity.applySecretStorage() {
     try {
         CookieManager.getInstance().apply {
             setAcceptCookie(true)
-            setCookie("http://127.0.0.1/", VSCodroidWebViewClient.secretStorageCookie())
+            setCookie("http://127.0.0.1/", PocodeWebViewClient.secretStorageCookie())
         }
     } catch (e: Exception) {
         Logger.w(tag, "Could not switch on persistent secret storage: ${e.message}")
@@ -2785,7 +2785,7 @@ internal fun MainActivity.injectTouchTargetCSS() {
             var s = document.createElement('style');
             s.id = 'vscodroid-touch-css';
             s.textContent = [
-                '/* VSCodroid: Enlarged touch targets for touch input */',
+                '/* Pocode: Enlarged touch targets for touch input */',
                 '@media (pointer: coarse) {',
                 // NO height floor on a row, tab or status entry, deliberately.
                 // Three used to be here and all three were measured on an API 36
@@ -2879,7 +2879,7 @@ internal fun MainActivity.injectTouchTargetCSS() {
                 // `font-size` declarations in workbench.css, this build registers
                 // no window zoom action and ignores `window.zoomLevel`, and
                 // `WebSettings.textZoom` is pinned at 100. What does reach it is
-                // VSCodroid: UI Scale, which scales the whole page through its
+                // Pocode: UI Scale, which scales the whole page through its
                 // viewport (addUiScaleScript). These sizes are the 100% it scales.
                 //
                 // Measured on an API 37 emulator through the DevTools protocol, at
@@ -3536,7 +3536,7 @@ internal fun MainActivity.injectBridgeRelay() {
                         ch.postMessage({
                             id: d.id, ok: false,
                             error: 'The installed Android System WebView cannot scale the interface. ' +
-                                'Update it from Google Play, then reopen VSCodroid.'
+                                'Update it from Google Play, then reopen Pocode.'
                         });
                     } else if (d.cmd === 'openExternalUrl') {
                         // The only branch here whose bridge method can decline. Every
@@ -3587,7 +3587,7 @@ internal fun MainActivity.injectBridgeRelay() {
                         // worth most.
                         ch.postMessage({
                             id: d.id, ok: false,
-                            error: 'VSCodroid does not know the command ' + d.cmd
+                            error: 'Pocode does not know the command ' + d.cmd
                         });
                     }
                 } catch(err) {
@@ -3630,7 +3630,7 @@ internal fun MainActivity.injectMemoryPressureHandler() {
             window.__vscodroidMemoryHandlerActive = true;
             window.__vscodroid = window.__vscodroid || {};
             window.__vscodroid.onLowMemory = function(level) {
-                console.warn('[VSCodroid] Memory pressure: level=' + level);
+                console.warn('[Pocode] Memory pressure: level=' + level);
             };
         })();
         """.trimIndent(),

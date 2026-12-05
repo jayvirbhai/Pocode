@@ -33,12 +33,12 @@ class ByteRangeTest {
 
     @Test
     fun `a closed range is taken as written`() {
-        assertEquals(100L..199L, VSCodroidWebViewClient.byteRangeOf("bytes=100-199", length))
+        assertEquals(100L..199L, PocodeWebViewClient.byteRangeOf("bytes=100-199", length))
     }
 
     @Test
     fun `an open range runs to the last byte`() {
-        assertEquals(100L..999L, VSCodroidWebViewClient.byteRangeOf("bytes=100-", length))
+        assertEquals(100L..999L, PocodeWebViewClient.byteRangeOf("bytes=100-", length))
     }
 
     /**
@@ -48,14 +48,14 @@ class ByteRangeTest {
      */
     @Test
     fun `a suffix range is the last n bytes`() {
-        assertEquals(900L..999L, VSCodroidWebViewClient.byteRangeOf("bytes=-100", length))
+        assertEquals(900L..999L, PocodeWebViewClient.byteRangeOf("bytes=-100", length))
     }
 
     /** A player routinely asks for more than the file holds. */
     @Test
     fun `an end past the file is clamped rather than refused`() {
-        assertEquals(900L..999L, VSCodroidWebViewClient.byteRangeOf("bytes=900-99999", length))
-        assertEquals(0L..999L, VSCodroidWebViewClient.byteRangeOf("bytes=-99999", length))
+        assertEquals(900L..999L, PocodeWebViewClient.byteRangeOf("bytes=900-99999", length))
+        assertEquals(0L..999L, PocodeWebViewClient.byteRangeOf("bytes=-99999", length))
     }
 
     /**
@@ -65,25 +65,25 @@ class ByteRangeTest {
      */
     @Test
     fun `anything unanswerable falls back to the whole file`() {
-        assertNull(VSCodroidWebViewClient.byteRangeOf(null, length), "no header")
-        assertNull(VSCodroidWebViewClient.byteRangeOf("items=0-10", length), "another unit")
-        assertNull(VSCodroidWebViewClient.byteRangeOf("bytes=0-10,20-30", length), "multi-range")
-        assertNull(VSCodroidWebViewClient.byteRangeOf("bytes=abc-def", length), "not a number")
+        assertNull(PocodeWebViewClient.byteRangeOf(null, length), "no header")
+        assertNull(PocodeWebViewClient.byteRangeOf("items=0-10", length), "another unit")
+        assertNull(PocodeWebViewClient.byteRangeOf("bytes=0-10,20-30", length), "multi-range")
+        assertNull(PocodeWebViewClient.byteRangeOf("bytes=abc-def", length), "not a number")
         assertNull(
-            VSCodroidWebViewClient.byteRangeOf("bytes=100-19x", length),
+            PocodeWebViewClient.byteRangeOf("bytes=100-19x", length),
             "an end that is present and unreadable is a malformed header, not an open range: " +
                 "answering 100..999 sends a 206 for something nobody asked for",
         )
         assertNull(
-            VSCodroidWebViewClient.byteRangeOf("bytes=100", length),
+            PocodeWebViewClient.byteRangeOf("bytes=100", length),
             "a spec with no dash is a malformed header, not an open range: Kotlin's " +
                 "missing-delimiter behaviour made it answer 100..999, a 206 for a range " +
                 "nobody asked for",
         )
-        assertNull(VSCodroidWebViewClient.byteRangeOf("bytes=1000-1100", length), "past the end")
-        assertNull(VSCodroidWebViewClient.byteRangeOf("bytes=200-100", length), "backwards")
-        assertNull(VSCodroidWebViewClient.byteRangeOf("bytes=-0", length), "an empty suffix")
-        assertNull(VSCodroidWebViewClient.byteRangeOf("bytes=0-", 0L), "an empty file")
+        assertNull(PocodeWebViewClient.byteRangeOf("bytes=1000-1100", length), "past the end")
+        assertNull(PocodeWebViewClient.byteRangeOf("bytes=200-100", length), "backwards")
+        assertNull(PocodeWebViewClient.byteRangeOf("bytes=-0", length), "an empty suffix")
+        assertNull(PocodeWebViewClient.byteRangeOf("bytes=0-", 0L), "an empty file")
     }
 
     /**

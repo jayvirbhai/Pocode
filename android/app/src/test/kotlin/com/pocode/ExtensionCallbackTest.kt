@@ -70,7 +70,7 @@ class ExtensionCallbackTest {
 
     @Test
     fun `the scheme and host are matched case-insensitively while rejecting whitespace`() {
-        assertTrue(isExtensionCallback("VSCodroid", "callback"))
+        assertTrue(isExtensionCallback("Pocode", "callback"))
         assertTrue(isExtensionCallback("vscodroid", "Callback"))
         assertTrue(isExtensionCallback("VSCODROID", "CALLBACK"))
         assertFalse(isExtensionCallback("vscodroid ", "callback"))
@@ -905,7 +905,7 @@ class AuthCallbackCallSiteTest {
         // every browser launch opening the callback window, whether or not a
         // sign-in was involved.
         //
-        // Not the only arming site any more. `VSCodroidWebViewClient` arms the
+        // Not the only arming site any more. `PocodeWebViewClient` arms the
         // link-navigation hand-off as well, and this reads AndroidBridge.kt
         // only; `ExternalUrlHandoffTest` holds that site to the same rule from
         // the other end, by driving it with an address whose only number is not
@@ -2126,12 +2126,12 @@ class CallbackRelayDecisionTest {
     @Test
     fun `a delivered callback is written only once and a failed write can be retried`() {
         val view = mockk<android.webkit.WebView>(relaxed = true)
-        val client = mockk<com.pocode.webview.VSCodroidWebViewClient>(relaxed = true)
+        val client = mockk<com.pocode.webview.PocodeWebViewClient>(relaxed = true)
         val replies = mutableListOf<android.webkit.ValueCallback<String>>()
         var calls = 0
         every { view.webViewClient } returns client
         every { client.authPage(view) } answers {
-            com.pocode.webview.VSCodroidWebViewClient.AuthPage(
+            com.pocode.webview.PocodeWebViewClient.AuthPage(
                 view, AuthTabWindow.pageGeneration(), "http://127.0.0.1:13337",
             )
         }

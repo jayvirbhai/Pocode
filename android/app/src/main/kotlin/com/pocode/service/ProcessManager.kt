@@ -2498,7 +2498,7 @@ internal val heapOverridePrefsLock = Any()
  * V8 old space than the device can hold beside the renderer. Without this bound the
  * knob would let the app destabilise the DEVICE rather than only the editor, and
  * that failure is invisible from inside the app: Android's low-memory killer works
- * from `oom_score_adj` and does not read V8 flags, so with VSCodroid in the
+ * from `oom_score_adj` and does not read V8 flags, so with Pocode in the
  * foreground the processes it reaches first belong to somebody else.
  *
  * The floor is what the DERIVED arm hands this same device, so the override

@@ -1472,7 +1472,7 @@ async function main() {
     }
 
     const PRIVATE = '/storage/emulated/0/Documents/client-project\n';
-    const REPORT = '=== VSCodroid Bug Report ===\n' + PRIVATE + '--- Server Log (last 200 lines) ---\n';
+    const REPORT = '=== Pocode Bug Report ===\n' + PRIVATE + '--- Server Log (last 200 lines) ---\n';
     let onScreenWhenAsked = 0;
     const copied = await bugReport(REPORT, (items) => {
         onScreenWhenAsked = shownDocs.length;

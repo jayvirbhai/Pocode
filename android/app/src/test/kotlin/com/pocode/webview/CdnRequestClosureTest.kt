@@ -88,7 +88,7 @@ class CdnRequestClosureTest {
      * forwarded at all, and the dead port below would never be asked.
      */
     private fun intercept(request: WebResourceRequest, port: Int) =
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             request, port, { "tok" }, emptyList(), emptyList(), { null }
         )
 

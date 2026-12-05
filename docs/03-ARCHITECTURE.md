@@ -1,6 +1,6 @@
 # Architecture Design Document (ADD)
 
-**Project**: VSCodroid
+**Project**: Pocode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 **Standard Reference**: IEEE 1016 (adapted), C4 Model
@@ -17,7 +17,7 @@
 
 ## 1. Architecture Overview
 
-VSCodroid follows a **local client-server architecture** where both the client (VS Code Web UI) and server (VS Code Server + Node.js) run on the same Android device. The app owns the loopback HTTP and WebSocket endpoint for its process lifetime; `EditorGateway` relays bytes to the editor through a private filesystem socket.
+Pocode follows a **local client-server architecture** where both the client (VS Code Web UI) and server (VS Code Server + Node.js) run on the same Android device. The app owns the loopback HTTP and WebSocket endpoint for its process lifetime; `EditorGateway` relays bytes to the editor through a private filesystem socket.
 
 ```mermaid
 flowchart TD
@@ -63,7 +63,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  USER["Developer (User)"] --> APP["VSCodroid (Android App)"]
+  USER["Developer (User)"] --> APP["Pocode (Android App)"]
   APP --> OVSX["Open VSX (Extensions Registry)"]
   APP --> GIT["GitHub/GitLab remotes"]
   APP --> PAD["Play Asset Delivery (toolchain packs)"]
@@ -84,7 +84,7 @@ APK is being built, and nothing in the app contacts it on device.
 
 ```mermaid
 flowchart TD
-  subgraph APP["VSCodroid App"]
+  subgraph APP["Pocode App"]
     subgraph SHELL["Kotlin Native Shell"]
       subgraph UI["UI Container"]
         WEBVIEW["WebView (vscode-web HTML/JS/CSS)"]
@@ -315,7 +315,7 @@ owning extension is what frees a slot.
 
 **Status**: Accepted
 
-**Context**: VSCodroid offers toolchains beyond the bundled core: Ruby, Java 25, C/C++ and Codex. Putting them in the base APK would make it very large, and most users want at most one of them. Options: (a) On-demand download from CDN, (b) Play Store install-time asset packs, (c) Play Store on-demand asset packs.
+**Context**: Pocode offers toolchains beyond the bundled core: Ruby, Java 25, C/C++ and Codex. Putting them in the base APK would make it very large, and most users want at most one of them. Options: (a) On-demand download from CDN, (b) Play Store install-time asset packs, (c) Play Store on-demand asset packs.
 
 **Decision**: Use Play Store on-demand asset packs for toolchain delivery, with a toolchain picker UI during first-run.
 
@@ -332,7 +332,7 @@ owning extension is what frees a slot.
 - Every binary the app installs is delivered by Play on a Play install, which keeps the app clear of the policy sentence on downloading executable code
 - Additional languages can be added later by two routes, and there is still no Settings entry:
   the launcher shortcut `SplashActivity.publishToolchainShortcut()` pushes (long-press the icon,
-  **Manage toolchains**), and the command palette entry **VSCodroid: Manage Toolchains**, which
+  **Manage toolchains**), and the command palette entry **Pocode: Manage Toolchains**, which
   the bundled saf-bridge extension contributes and which reaches `ToolchainActivity` through the
   `openToolchainSettings` relay command. `ToolchainActivity` is not exported, so those two are
   all of them
@@ -562,17 +562,17 @@ managers. Work that has to survive either belongs in a folder opened through the
 
 ### 8.2 Logging
 
-Everything the Kotlin side logs ends up in Logcat, and every tag is `VSCodroid.<class>`:
+Everything the Kotlin side logs ends up in Logcat, and every tag is `Pocode.<class>`:
 `Logger` prepends that prefix to the per-class tag it is handed, so nothing is ever logged
-under the bare `VSCodroid`. Filter on a full tag, for example
-`adb logcat -s VSCodroid.ProcessManager`.
+under the bare `Pocode`. Filter on a full tag, for example
+`adb logcat -s Pocode.ProcessManager`.
 
 | Component | Log Destination | Level |
 |-----------|----------------|-------|
-| Kotlin | Logcat, tag `VSCodroid.<class>` (`VSCodroid.MainActivity`, `VSCodroid.ProcessManager`, and so on) | INFO (release), DEBUG (debug) |
-| Node.js server | stdout with stderr merged into it, read by `ProcessManager.startOutputReader`, which both re-logs each line as `[node] ...` under `VSCodroid.ProcessManager` and appends it to `server.log` through `ServerLog` | the Logcat copy is DEBUG, so debug builds only; the `server.log` copy is written in every build |
+| Kotlin | Logcat, tag `Pocode.<class>` (`Pocode.MainActivity`, `Pocode.ProcessManager`, and so on) | INFO (release), DEBUG (debug) |
+| Node.js server | stdout with stderr merged into it, read by `ProcessManager.startOutputReader`, which both re-logs each line as `[node] ...` under `Pocode.ProcessManager` and appends it to `server.log` through `ServerLog` | the Logcat copy is DEBUG, so debug builds only; the `server.log` copy is written in every build |
 | Extension Host | worker_thread inside the server process (patch `0004`); `ExtensionHostConnection` pipes the worker's stdout and stderr into the server's log service, which writes them to `remoteagent.log` and prints them on the server console, from where the row above carries them into Logcat | INFO into `remoteagent.log` in every build; the Logcat copy is DEBUG, arriving as `[node]` lines |
-| WebView | `VSCodroidWebChromeClient.onConsoleMessage` mirrors every console message into Logcat under `VSCodroid.WebChromeClient`; Chrome DevTools additionally attaches on debug builds | ERROR and WARNING in every build, everything else DEBUG |
+| WebView | `PocodeWebChromeClient.onConsoleMessage` mirrors every console message into Logcat under `Pocode.WebChromeClient`; Chrome DevTools additionally attaches on debug builds | ERROR and WARNING in every build, everything else DEBUG |
 
 `server.log` is written, `exthost.log` is not. `ProcessManager` holds a `ServerLog` over
 `Environment.getLogsDir` (`filesDir/home/.vscodroid/data/logs`) and appends every line

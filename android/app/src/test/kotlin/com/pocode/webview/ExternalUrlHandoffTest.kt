@@ -80,7 +80,7 @@ class ExternalUrlHandoffTest {
 
     private lateinit var context: Context
     private lateinit var view: WebView
-    private lateinit var client: VSCodroidWebViewClient
+    private lateinit var client: PocodeWebViewClient
 
     private companion object {
         /**
@@ -260,7 +260,7 @@ class ExternalUrlHandoffTest {
         view = mockk(relaxed = true)
         every { view.context } returns context
 
-        client = VSCodroidWebViewClient(
+        client = PocodeWebViewClient(
             allowedPort = { ALLOWED_PORT },
             resourceRules = noResourceRules(),
             openFolder = { null },

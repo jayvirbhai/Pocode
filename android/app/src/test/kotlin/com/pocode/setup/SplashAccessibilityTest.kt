@@ -10,7 +10,7 @@ import java.io.File
  *
  * The launcher icon carried `contentDescription="@string/app_name"` and the
  * TextView directly beneath it renders that same string as visible text, so
- * traversing the splash screen said "VSCodroid" twice before reaching the status
+ * traversing the splash screen said "Pocode" twice before reaching the status
  * line that says what the app is actually doing. The icon is decorative: the name
  * is already on screen.
  *

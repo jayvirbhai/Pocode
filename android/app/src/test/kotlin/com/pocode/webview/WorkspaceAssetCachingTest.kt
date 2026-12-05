@@ -38,13 +38,13 @@ import java.io.File
 class WorkspaceAssetCachingTest {
 
     private val source =
-        File("src/main/kotlin/com/pocode/webview/VSCodroidWebViewClient.kt").readText()
+        File("src/main/kotlin/com/pocode/webview/PocodeWebViewClient.kt").readText()
 
     /** The body of a `private fun name(` declaration, to its closing brace. */
     private fun body(name: String): String {
         val start = source.indexOf("private fun $name(")
         assertTrue(start >= 0) {
-            "$name is gone from VSCodroidWebViewClient.kt, so this test is measuring " +
+            "$name is gone from PocodeWebViewClient.kt, so this test is measuring " +
                 "nothing. If it moved or was renamed, point this at the new site rather " +
                 "than deleting it."
         }
@@ -59,7 +59,7 @@ class WorkspaceAssetCachingTest {
             }
             i += 1
         }
-        throw AssertionError("Could not find the end of $name in VSCodroidWebViewClient.kt")
+        throw AssertionError("Could not find the end of $name in PocodeWebViewClient.kt")
     }
 
     /**

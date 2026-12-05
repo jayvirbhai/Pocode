@@ -8,7 +8,7 @@
 
 ## Reporting a Vulnerability
 
-We take security seriously. If you discover a security vulnerability in VSCodroid, please report it responsibly.
+We take security seriously. If you discover a security vulnerability in Pocode, please report it responsibly.
 
 ### How to Report
 
@@ -44,7 +44,7 @@ Please report it by email:
 
 ### Security Considerations
 
-VSCodroid runs code locally on your device. Key security areas:
+Pocode runs code locally on your device. Key security areas:
 
 - **Local editor transport**: the application reserves `127.0.0.1` for the WebView origin throughout its process lifetime, except a port taken only because the usual one was busy at start, which a Stop from the notification gives up. `EditorGateway` relays HTTP and WebSocket traffic to a per-run filesystem socket under app-private storage. Stopping the editor keeps the public port reserved and returns HTTP 503 until a backend is selected
 - **Connection token**: the server requires one on every route except `/version`, `/delay-shutdown`, `/callback` and `/vscodroid-server-proof/<nonce>` (`ProcessManager.connectionToken`). The run-proof endpoint signs a fresh challenge with a private per-run key so the app can authenticate an adopted listener without sending its connection token. The server creates the token on its first start, in app-private storage with mode 0600. The app replaces it before every server start that is not an adoption, and sends it only while its own server reports ready; the WebView URL carries it

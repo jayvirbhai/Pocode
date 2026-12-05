@@ -1,6 +1,6 @@
 # Security Design Document
 
-**Project**: VSCodroid
+**Project**: Pocode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 
@@ -182,7 +182,7 @@ without an embedded signing public key fall back to HTTPS-pinned SHA-256 verific
 ### 3.7 Origins Inside the WebView
 
 One WebView renders documents from three different origin shapes, and most of what follows is
-enforced in `VSCodroidWebViewClient.shouldInterceptRequest` because nothing else is in a position
+enforced in `PocodeWebViewClient.shouldInterceptRequest` because nothing else is in a position
 to: patch 0005 disables the service worker upstream uses to scope each webview to its own
 `localResourceRoots`, so the interception is the only place a resource request is judged.
 
@@ -263,7 +263,7 @@ Native responses on the workbench origin require `EditorGateway` to own the clie
   `parentOrigin` and pass untouched.
 - **Cross-port `127.0.0.1` requests are isolated from the workbench cookie jar.** Because RFC 6265
   cookies (including `vscode-tkn`, which workbench scripts read via `document.cookie`) are shared
-  across ports on the same host, `VSCodroidWebViewClient.interceptCrossPortLoopback` intercepts
+  across ports on the same host, `PocodeWebViewClient.interceptCrossPortLoopback` intercepts
   every request to `127.0.0.1` on any port other than the active editor port, as well as
   non-canonical IPv4 and IPv6-mapped or IPv6-translated `127.0.0.1` aliases on any port. Safe
   subframe HTTP `GET` document navigations to canonical `127.0.0.1:<otherPort>` receive a `200 OK`
@@ -335,8 +335,8 @@ until 2026-08-20; the rest have never been in scope.
 | **User Code**   | Source files in workspace             | App-scoped storage, see 5.2. The app uploads none of it. **One shipped component does**: GitHub Copilot Chat, once the user has signed in to GitHub and used it, sends the prompt and the source it attaches as context. Nothing else in this build sends a workspace file anywhere, and a git push is the user's own instruction |
 | **Credentials** | Git passwords, SSH keys, OAuth tokens | App-private internal storage. Not included in backups.                |
 | **Settings**    | VS Code settings, preferences         | App-private internal storage. No sync store is configured in `product.json`, so Settings Sync has nowhere to send them. |
-| **Cache**       | WebView cache, extension cache        | Clearable. The app drops the WebView's cache on the first launch after each update; beyond that only Android's own Clear cache or Clear storage reach it, not `VSCodroid: Clear Caches`. No sensitive data. |
-| **Telemetry**   | None from VSCodroid or the editor build | Nothing is collected or transmitted by this app. The bundled chat extension carries senders of its own, gated on the editor's telemetry level; see 3.1 |
+| **Cache**       | WebView cache, extension cache        | Clearable. The app drops the WebView's cache on the first launch after each update; beyond that only Android's own Clear cache or Clear storage reach it, not `Pocode: Clear Caches`. No sensitive data. |
+| **Telemetry**   | None from Pocode or the editor build | Nothing is collected or transmitted by this app. The bundled chat extension carries senders of its own, gated on the editor's telemetry level; see 3.1 |
 
 ### 5.2 Data at Rest
 

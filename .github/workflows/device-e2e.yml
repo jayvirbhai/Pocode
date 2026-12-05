@@ -169,7 +169,7 @@ jobs:
               -validity 1 \
               -storepass "$SMOKE_PASS" \
               -keypass "$SMOKE_PASS" \
-              -dname "CN=VSCodroid Smoke,OU=CI,O=VSCodroid,L=Local,ST=Local,C=US"
+              -dname "CN=Pocode Smoke,OU=CI,O=Pocode,L=Local,ST=Local,C=US"
             export VSCODROID_KEYSTORE_FILE="$SMOKE_KEYSTORE"
             export VSCODROID_KEYSTORE_PASSWORD="$SMOKE_PASS"
             export VSCODROID_KEY_ALIAS="vscodroid-smoke"
@@ -222,7 +222,7 @@ jobs:
           # Budget 360s to cover first-run asset extraction (up to 300s) plus server startup.
           READY=0
           for _ in $(seq 1 180); do
-            LOG=$("${ADB[@]}" logcat -d -s VSCodroid.NodeService:I VSCodroid.ProcessManager:I AndroidRuntime:E 2>/dev/null || true)
+            LOG=$("${ADB[@]}" logcat -d -s Pocode.NodeService:I Pocode.ProcessManager:I AndroidRuntime:E 2>/dev/null || true)
             if printf '%s\n' "$LOG" | grep -qE "FATAL EXCEPTION|ClassNotFoundException|NoSuchMethodError|VerifyError|IncompatibleClassChangeError"; then
               echo "::error::R8-minified APK crashed during boot smoke check."
               printf '%s\n' "$LOG"

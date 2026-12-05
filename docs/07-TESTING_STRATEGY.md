@@ -1,6 +1,6 @@
 # Testing Strategy
 
-**Project**: VSCodroid
+**Project**: Pocode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 
@@ -8,7 +8,7 @@
 
 ## 1. Testing Philosophy
 
-VSCodroid has unique testing challenges: it's a hybrid app (Kotlin + WebView + Node.js) that cross-compiles native binaries. Testing must cover all layers and their integration points.
+Pocode has unique testing challenges: it's a hybrid app (Kotlin + WebView + Node.js) that cross-compiles native binaries. Testing must cover all layers and their integration points.
 
 **Principles**:
 - Test the integration boundaries (Kotlin ↔ WebView ↔ Node.js); that's where bugs hide
@@ -44,7 +44,7 @@ flowchart TD
 | ToolchainManager / ToolchainRegistry | Catalog, download and install state, digests, retirement sweep | `ToolchainRegistryTest`, `ToolchainInstallTest`, `ToolchainDigestTest`, `RetiredToolchainTest` |
 | FirstRunSetup | Asset extraction, symlinks, `settings.json` contents, storage preflight | `SettingsPathsTest`, `StoragePreflightTest`, `SymlinkPredicateTest` |
 | SafSyncEngine | Mirror reconciliation, write-back filtering, rename pairing | `SafSyncEngineTest`, `SafWriteBackFilterTest`, `SafRenamePairingTest` |
-| VSCodroidWebViewClient | CDN interception, `vscode-remote` resource serving, downloads | `ResourceInterceptionWiringTest`, `WebviewResourceResolutionTest`, `WebviewOriginTrustTest`, `DownloadCoordinatorTest` |
+| PocodeWebViewClient | CDN interception, `vscode-remote` resource serving, downloads | `ResourceInterceptionWiringTest`, `WebviewResourceResolutionTest`, `WebviewOriginTrustTest`, `DownloadCoordinatorTest` |
 
 Use a fresh run to determine the suite result and size. Both
 figures, tests and classes, come from the XML a run writes under
@@ -118,7 +118,7 @@ temporary directory where it needs files, and is executed directly by `node`.
 | Server startup patches | That patches 0018 (a debug terminal command without `/usr/bin/env`), 0036 (the editor exits on a listener error before it is listening) and 0037 (current startup state retained) do what they say, applied to fixtures of the files they change | `scripts/test-server-startup.js` |
 | Welcome | That the walkthrough and side bar markers are written only after the command they record actually ran | `scripts/test-welcome.js` |
 | xdg-open | The `openExternal` message `xdg-open.js` sends over the editor's CLI socket, and that anything but an `http` or `https` address is refused rather than sent | `scripts/test-xdg-open.js` |
-| Page script syntax | That every JavaScript raw string in the Android shell (`MainActivity.kt`, `VSCodroidWebView.kt`, `KeyInjector.kt`) compiles cleanly as a classic script under `vm.Script` after Kotlin template substitution | `scripts/test-page-scripts.js` |
+| Page script syntax | That every JavaScript raw string in the Android shell (`MainActivity.kt`, `PocodeWebView.kt`, `KeyInjector.kt`) compiles cleanly as a classic script under `vm.Script` after Kotlin template substitution | `scripts/test-page-scripts.js` |
 | Static file serving | That `patches/0043-serve-only-regular-files.patch` applied to `webClientServer.ts` validates the opened file, preserves ETag and 304 cache behavior, and refuses special files even when a path is replaced during opening | `scripts/test-server-serve-file.js` |
 | SAF mirror workspace claims | That `patches/0035-claim-device-folder-copies-before-use.patch`, `patches/0038-publish-workspace-resource-roots.patch`, and `patches/0042-tolerate-non-list-workspace-folders.patch` claim and publish SAF mirror workspace roots, keep opening a saved workspace when a device-folder copy is missing, and tolerate non-array `folders` values in `.code-workspace` files | `scripts/test-saf-mirror-usage.js` |
 | Composing keyboard patches | That `nativeEditContext.ts` as patches 0046 to 0054 leave it applies, refuses and fans out a keyboard's updates as the patches say: the buffer filled when the editor is built, a word written over itself making no edit, an edit across an open composition restarting input, typed text and one Backspace at every cursor and anything else at the primary one, each refusal of 0050 with the update that looks like it and must still be applied, the bound of six forced restarts for one version of the model, ended by half a minute with no forced restart and shared by every rule, the letter that follows a refusal replayed with a composition that starts again and with none, and the buffer kept while a single caret stays; also 0052's touch outside the suggestion list, 0053's refilter while composing and 0054's quick suggestion armed by a word typed while composing. It runs the patched file and upstream's composition command against fakes of the EditContext, the editing host and the model, and models no keyboard: what a keyboard sends after a restart of input is a device question | `scripts/check-editcontext-ime.js <patched source root>`, run by `build-vscode-oss.sh` on the tree it has just patched and nowhere else, since no other job has that tree |
@@ -240,7 +240,7 @@ Manual test scenarios that verify the full user experience:
 | E2E-06 | **Git operations** | Terminal → `git init` → create file → `git add` → `git commit` | Git operations succeed |
 | E2E-07 | **Background/foreground** | Open editor → Home button → Wait 5 min → Return | Session preserved, server still running |
 | E2E-08 | **Rotation** | Edit code → Rotate to landscape → Rotate back | No data loss, layout adapts |
-| E2E-09 | **Copy/paste** | Copy text in Chrome → Paste in VSCodroid editor | Text pastes correctly |
+| E2E-09 | **Copy/paste** | Copy text in Chrome → Paste in Pocode editor | Text pastes correctly |
 | E2E-10 | **Large file** | Open 10,000-line file → Scroll → Search → Edit | No crash, responsive scrolling |
 | E2E-11 | **Phantom process count** | Open editor + 3 terminals + 1 extension with LSP → check `adb shell ps` | The idle count plus one per terminal and one for the language server, well under the 14 at which the monitor calls it a problem |
 | E2E-12 | **Python terminal** | Open terminal → `python3 --version` → `pip install requests` | Correct version, pip works |

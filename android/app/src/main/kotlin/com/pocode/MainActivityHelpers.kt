@@ -23,7 +23,7 @@ import com.pocode.storage.SafFolderInfo
 import com.pocode.storage.SafStorageManager
 import com.pocode.storage.SafSyncEngine
 import com.pocode.util.Logger
-import com.pocode.webview.VSCodroidWebChromeClient
+import com.pocode.webview.PocodeWebChromeClient
 import com.pocode.webview.isWorkbenchPath
 import com.pocode.webview.redactToken
 import org.json.JSONArray
@@ -940,12 +940,12 @@ internal fun connectionHealthProbe(): String =
         try {
             var req = indexedDB.open('vscode-web-db');
             req.onerror = function() {
-                console.warn('[VSCodroid] IndexedDB broken, reloading');
+                console.warn('[Pocode] IndexedDB broken, reloading');
                 window.location.reload();
             };
             req.onsuccess = function() { req.result.close(); };
         } catch(e) {
-            console.warn('[VSCodroid] IndexedDB exception, reloading');
+            console.warn('[Pocode] IndexedDB exception, reloading');
             window.location.reload();
             return 'reload:idb-exception';
         }
@@ -954,7 +954,7 @@ internal fun connectionHealthProbe(): String =
     """.trimIndent()
 
 /**
- * Applies the size chosen with **VSCodroid: UI Scale** to every workbench page,
+ * Applies the size chosen with **Pocode: UI Scale** to every workbench page,
  * as the page is parsed.
  *
  * Nothing in the workbench scales its own chrome: `editor.fontSize` and the
@@ -1050,7 +1050,7 @@ internal fun uiScaleScript(): String =
             requestAnimationFrame(function() {
                 requestAnimationFrame(function() {
                     if (s === current && s !== 1 && !tookEffect(s)) {
-                        console.warn('[VSCodroid] UI scale ' + s + ' did not take effect, back to 100%');
+                        console.warn('[Pocode] UI scale ' + s + ' did not take effect, back to 100%');
                         localStorage.removeItem(KEY);
                         current = 1;
                         apply(1);
@@ -1205,7 +1205,7 @@ internal fun treeUriLabel(lastPathSegment: String?): String {
 /**
  * The record of a navigation this app started, good for one answer.
  *
- * [VSCodroidWebChromeClient.onJsBeforeUnload] answers a `beforeunload` for the
+ * [PocodeWebChromeClient.onJsBeforeUnload] answers a `beforeunload` for the
  * user only when this says the navigation is the app's own. A `beforeunload`
  * reaches that callback only when the workbench vetoed leaving, and it vetoes
  * only while it holds work it has not yet written a backup of, so a wrong "yes"

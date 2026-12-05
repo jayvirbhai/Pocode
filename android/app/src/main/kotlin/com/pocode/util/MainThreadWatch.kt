@@ -7,7 +7,7 @@ import com.pocode.BuildConfig
  * Makes main-thread disk I/O visible in a debug build, and only after launch.
  *
  * Installed from the tail of `MainActivity.onCreate`, deliberately not from
- * `VSCodroidApp.onCreate`. What runs before that point still touches the filesystem
+ * `PocodeApp.onCreate`. What runs before that point still touches the filesystem
  * on the main thread in places, and says so where it does. A policy installed at
  * process start would log those on every single launch, against code that already
  * documents why each one is there, and a diagnostic that noisy is one that gets
@@ -86,7 +86,7 @@ import com.pocode.BuildConfig
  * arriving on the WebView's JavaBridge thread, on Dispatchers.IO, on the
  * `saf-writeback` thread or on the resource interceptor's thread is covered, and
  * neither is anything that runs before this call. For a launch-time inventory,
- * move the [install] call to `VSCodroidApp.onCreate` for one run and put it back.
+ * move the [install] call to `PocodeApp.onCreate` for one run and put it back.
  */
 object MainThreadWatch {
 

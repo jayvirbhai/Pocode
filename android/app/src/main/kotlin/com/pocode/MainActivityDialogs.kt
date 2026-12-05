@@ -248,7 +248,7 @@ internal suspend fun MainActivity.copyBugReport() {
         CrashReporter.generateBugReport(this@copyBugReport)
     }
     val clipboard = getSystemService(android.content.ClipboardManager::class.java)
-    val clip = android.content.ClipData.newPlainText("VSCodroid Bug Report", report)
+    val clip = android.content.ClipData.newPlainText("Pocode Bug Report", report)
     // Marked sensitive before it goes anywhere, because of what this clip
     // holds: [CrashReporter.generateBugReport] gathers the last 200 lines of
     // server output and the text of the three most recent crash logs. Android
@@ -319,14 +319,14 @@ internal fun MainActivity.checkPreviousCrash() {
  * Warns the user if available storage is critically low (<100 MB).
  *
  * The command name is quoted exactly as the palette lists it
- * (`VSCodroid: Manage Device Folder Storage`, contributed by the bundled
+ * (`Pocode: Manage Device Folder Storage`, contributed by the bundled
  * Android bridge extension), because the reader's next action is to type it.
  * This said "Clear caches in Settings" until 2026-08-14, and there is no
  * Settings screen: the manifest declares Splash, Main and Toolchain
  * activities and nothing else, so the sentence sent a user who was out of
  * space looking for a place that does not exist.
  *
- * It then named `VSCodroid: Clear Caches`, which exists but cannot free the
+ * It then named `Pocode: Clear Caches`, which exists but cannot free the
  * directory that is usually the largest. `clearCaches` empties the npm cache,
  * the temporary directory, the crash logs and the editor's logs, and none of
  * those is `saf-mirrors`, where a copy of every device folder the user has
@@ -385,7 +385,7 @@ internal fun MainActivity.checkWebViewVersion() {
     Logger.w(tag, "WebView $version is below the tested minimum ${WebViewVersion.MINIMUM_CHROME_MAJOR}")
     // A dialog, where this was a toast: Android 12 and later cut a text toast
     // to two lines, which showed "Android System WebView is version
-    // 113.0.5672.136. VSCodroid is tested a..." and never what to do about it
+    // 113.0.5672.136. Pocode is tested a..." and never what to do about it
     // (measured on an API 34 image).
     if (!WebViewVersion.shouldWarn(version, workspacePrefs.getString(KEY_WEBVIEW_WARNED, null))) return
     // Remembered when the dialog is answered, not before it is shown: a screen that ends under it, or a

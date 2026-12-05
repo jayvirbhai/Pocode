@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# VSCodroid Device Test Suite
+# Pocode Device Test Suite
 # Automated tests run against a connected Android device via adb.
 # macOS bash 3.2 compatible (no associative arrays, no `timeout` command).
 #
@@ -413,7 +413,7 @@ NATIVE_LIB_DIR=""
 DATA_DIR=""  # resolved after device check via run-as pwd
 
 # ── Header ─────────────────────────────────────────────────────────
-printf "\n${BOLD}${CYAN}=== VSCodroid Device Test Suite ===${RESET}\n\n"
+printf "\n${BOLD}${CYAN}=== Pocode Device Test Suite ===${RESET}\n\n"
 
 # ═══════════════════════════════════════════════════════════════════
 # --self-check: can this suite still read what it asserts?
@@ -861,7 +861,7 @@ ELAPSED=0
 SETUP_OK=false
 
 while [ $ELAPSED -lt $SETUP_TIMEOUT ]; do
-    LOGCAT=$($ADB logcat -d -s VSCodroid.SplashActivity:I VSCodroid.FirstRunSetup:I 2>/dev/null)
+    LOGCAT=$($ADB logcat -d -s Pocode.SplashActivity:I Pocode.FirstRunSetup:I 2>/dev/null)
     if echo "$LOGCAT" | grep -qF -e "$SETUP_DONE_FIRST_RUN" -e "$SETUP_DONE_LATER_RUN"; then
         SETUP_OK=true
         break
@@ -914,7 +914,7 @@ READY_OK=false
 GAVE_UP=false
 
 while [ -n "$READY_TIMEOUT" ] && [ $ELAPSED -lt "$READY_TIMEOUT" ]; do
-    LOGCAT=$($ADB logcat -d -s VSCodroid.NodeService:I VSCodroid.ProcessManager:I 2>/dev/null)
+    LOGCAT=$($ADB logcat -d -s Pocode.NodeService:I Pocode.ProcessManager:I 2>/dev/null)
     # Extract port from "Server is ready on port NNNN"
     PORT_LINE=$(echo "$LOGCAT" | grep -o "$SERVER_READY_ON_PORT [0-9]*" | tail -1)
     if [ -n "$PORT_LINE" ]; then

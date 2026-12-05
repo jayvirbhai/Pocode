@@ -619,7 +619,7 @@ class ForegroundPromotionCallSiteTest {
  * The defect this pins is what a failed start used to leave behind. Both failure
  * branches recorded a notice and returned, and neither cleared the flag
  * `onStartCommand` guards on, so the service went on believing it was running,
- * every later launch was a no-op, and the notification still said "VSCodroid is
+ * every later launch was a no-op, and the notification still said "Pocode is
  * running" over a Stop button for a server that did not exist. The failure was
  * permanent for the life of the process; the only way out was that Stop button,
  * or force-stopping the app.

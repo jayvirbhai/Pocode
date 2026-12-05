@@ -1288,7 +1288,7 @@ internal fun wheelhouseUrl(pythonMinor: String) =
 
 
 /** First line of the pip.conf this app owns; a file without it is the user's. */
-internal const val PIP_CONF_HEADER = "# Written by VSCodroid on every launch."
+internal const val PIP_CONF_HEADER = "# Written by Pocode on every launch."
 
 
 internal fun pipConfigContent(pythonMinor: String): String = """$PIP_CONF_HEADER
@@ -1311,7 +1311,7 @@ prefer-binary = true
  * first two lines are for whoever finds the file and wonders why it exists.
  */
 internal val OPENSSL_CONF_CONTENT = """
-    # Written by VSCodroid on every launch; edits here do not survive one.
+    # Written by Pocode on every launch; edits here do not survive one.
     # Named by OPENSSL_CONF because the bundled libcrypto's compiled-in default
     # is another app's directory, which this app may not read.
     openssl_conf = openssl_init

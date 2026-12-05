@@ -1,6 +1,6 @@
 # Implementation Plan
 
-**Project**: VSCodroid
+**Project**: Pocode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 
@@ -27,7 +27,7 @@
 > Three capabilities below are plans the app does not ship, so read them as plan rather
 > than description:
 >
-> - **"Open with VSCodroid" file-type intent filters** (M2-T6). `AndroidManifest.xml` declares no
+> - **"Open with Pocode" file-type intent filters** (M2-T6). `AndroidManifest.xml` declares no
 >   VIEW filter for `file://` or `content://`, and says why in their place: a `content://` URI has
 >   no POSIX path and the server only ever sees POSIX paths, so the file has to be materialised
 >   locally, at which point saving writes to a copy and the edits never reach the file that was
@@ -52,7 +52,7 @@
 
 ## 1. Overview
 
-This document translates the VSCodroid documentation suite (PRD, SRS, Architecture, Technical Spec, Milestones) into an actionable, week-by-week implementation plan with explicit task dependencies, file inventories, and validation checkpoints.
+This document translates the Pocode documentation suite (PRD, SRS, Architecture, Technical Spec, Milestones) into an actionable, week-by-week implementation plan with explicit task dependencies, file inventories, and validation checkpoints.
 
 ### 1.1 Guiding Principles
 
@@ -71,7 +71,7 @@ This document translates the VSCodroid documentation suite (PRD, SRS, Architectu
 
 ```mermaid
 gantt
-  title VSCodroid Implementation Timeline
+  title Pocode Implementation Timeline
   dateFormat YYYY-MM-DD
   axisFormat %b %d
   tickInterval 1month
@@ -282,7 +282,7 @@ android/
 │       └── main/
 │           ├── AndroidManifest.xml     (permissions, services, activities)
 │           ├── kotlin/com/pocode/
-│           │   ├── VSCodroidApp.kt     (Application class)
+│           │   ├── PocodeApp.kt     (Application class)
 │           │   └── MainActivity.kt     (WebView host, placeholder)
 │           ├── res/
 │           │   ├── layout/
@@ -320,7 +320,7 @@ android/
    - `INTERNET`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS` permissions
    - `MainActivity` declaration
    - `NodeService` declaration (placeholder)
-4. Create `VSCodroidApp.kt` with `WebView.setDataDirectorySuffix("vscodroid")` in `onCreate()`
+4. Create `PocodeApp.kt` with `WebView.setDataDirectorySuffix("vscodroid")` in `onCreate()`
 5. Create `MainActivity.kt` with basic WebView setup
 6. Create `activity_main.xml` with WebView filling the layout
 
@@ -329,7 +329,7 @@ android/
 - [ ] `./gradlew assembleDebug` succeeds
 - [ ] APK installs on ARM64 device
 - [ ] App launches and shows blank WebView
-- [ ] Logcat shows "VSCodroid" tag
+- [ ] Logcat shows "Pocode" tag
 
 ---
 
@@ -517,13 +517,13 @@ android/app/src/main/kotlin/com/pocode/
 android/app/src/main/kotlin/com/pocode/
 ├── MainActivity.kt              (add WebView configuration + loadUrl)
 └── webview/
-    ├── VSCodroidWebView.kt      (WebView settings configuration)
-    └── VSCodroidWebViewClient.kt (URL loading, error handling)
+    ├── PocodeWebView.kt      (WebView settings configuration)
+    └── PocodeWebViewClient.kt (URL loading, error handling)
 ```
 
 **Implementation steps**:
 
-1. **VSCodroidWebView.kt** (configure WebView settings):
+1. **PocodeWebView.kt** (configure WebView settings):
 
    ```kotlin
    fun configure(webView: WebView) {
@@ -540,7 +540,7 @@ android/app/src/main/kotlin/com/pocode/
    }
    ```
 
-2. **VSCodroidWebViewClient.kt** (handle page load errors):
+2. **PocodeWebViewClient.kt** (handle page load errors):
    - `onReceivedError()`: show retry UI
    - `onReceivedHttpError()`: log
 
@@ -691,7 +691,7 @@ server/                             (git submodule → code-server fork)
 
 patches/
 ├── code-server/
-│   ├── product.diff                (branding → "VSCodroid", Open VSX URLs)
+│   ├── product.diff                (branding → "Pocode", Open VSX URLs)
 │   ├── disable-telemetry.diff
 │   ├── disable-update-check.diff
 │   ├── marketplace.diff            (Open VSX integration)
@@ -719,11 +719,11 @@ scripts/
 
 2. **Day 2 (apply and customize patches)**:
    - Run `./ci/dev/patch-vscode.sh` to apply code-server patches
-   - Create `patches/code-server/product.diff` with VSCodroid branding:
+   - Create `patches/code-server/product.diff` with Pocode branding:
      ```json
      {
-       "nameShort": "VSCodroid",
-       "nameLong": "VSCodroid",
+       "nameShort": "Pocode",
+       "nameLong": "Pocode",
        "applicationName": "vscodroid",
        "dataFolderName": ".vscodroid",
        "extensionsGallery": {
@@ -1226,7 +1226,7 @@ android/app/src/main/res/
 android/app/src/main/kotlin/com/pocode/
 ├── MainActivity.kt              (soft input mode)
 └── webview/
-    └── VSCodroidWebView.kt      (viewport handling)
+    └── PocodeWebView.kt      (viewport handling)
 
 patches/vscodroid/
 └── keyboard-aware.diff           (VS Code viewport fixes)
@@ -1275,7 +1275,7 @@ patches/vscodroid/
 
 2. **ClipboardBridge.kt**:
    - `copyToClipboard(text)`, `readFromClipboard(authToken)`, `hasClipboardText()`
-   - Test: copy in Chrome → paste in VSCodroid and vice versa
+   - Test: copy in Chrome → paste in Pocode and vice versa
 
 3. **IntentBridge.kt**:
    - `openExternalUrl(url, authToken)`: planned as a scheme allowlist (https, mailto only); shipped without one. The token is checked, and the one URL refused is this app's own sign-in callback (`vscodroid://callback`, `isExtensionCallback`), so a page cannot hand itself a sign-in return
@@ -1289,7 +1289,7 @@ patches/vscodroid/
 
 **Acceptance criteria**:
 
-- [ ] Copy/paste works between VSCodroid and other apps
+- [ ] Copy/paste works between Pocode and other apps
 - [ ] Back button closes panels/dialogs before minimizing
 - [ ] External URLs open in system browser (https only)
 - [ ] Long-press selects text in editor (not WebView default)
@@ -1372,10 +1372,10 @@ android/app/src/main/
 └── kotlin/com/pocode/
     ├── MainActivity.kt             (intent handling, crash recovery)
     └── webview/
-        └── VSCodroidWebViewClient.kt  (onRenderProcessGone)
+        └── PocodeWebViewClient.kt  (onRenderProcessGone)
 
 patches/vscodroid/
-└── android-intent.diff             ("Open with VSCodroid")
+└── android-intent.diff             ("Open with Pocode")
 ```
 
 **Implementation steps**:
@@ -1389,7 +1389,7 @@ patches/vscodroid/
 
 **Acceptance criteria**:
 
-- [ ] ~~"Open with VSCodroid" appears in Android share/open menus for code files~~ **Withdrawn**, and
+- [ ] ~~"Open with Pocode" appears in Android share/open menus for code files~~ **Withdrawn**, and
       not to be restored as written: see the M2-T6 note at the top of this document
 - [ ] File opens in editor after intent
 - [ ] WebView crash → recovery → editor reloads (no data loss)
@@ -1410,7 +1410,7 @@ patches/vscodroid/
 | 6   | Portrait, landscape, split-screen work                | Rotation test                |
 | 7   | TalkBack works for native controls                    | TalkBack navigation test     |
 | 8   | Touch targets ≥ 48dp                                  | Layout Inspector measurement |
-| 9   | ~~"Open with VSCodroid" works~~ **withdrawn, see M2-T6 note** | n/a: the app registers no file filter |
+| 9   | ~~"Open with Pocode" works~~ **withdrawn, see M2-T6 note** | n/a: the app registers no file filter |
 | 10  | Crash recovery works (WebView + Node.js)              | Kill process tests           |
 | 11  | Validated on at least 2 device models                 | Test on Pixel + Samsung      |
 
@@ -1564,7 +1564,7 @@ android/app/src/main/assets/
    - Download 6 VSIX files from Open VSX: Material Icon Theme, Prettier, ESLint, Python, GitLens, Tailwind CSS
    - Extract to `assets/extensions/` directory
 
-2. **Day 2** (develop 3 custom VSCodroid extensions):
+2. **Day 2** (develop 3 custom Pocode extensions):
    - `vscodroid-welcome`: Welcome tab with quick actions ("Open Folder", "Clone Repo", "New File", tool versions)
    - `vscodroid-saf-bridge`: VS Code UI for SAF folder management (used in M4)
    - `vscodroid-process-monitor`: Phantom process monitoring UI (used in M4)
@@ -1683,7 +1683,7 @@ android/app/src/main/kotlin/com/pocode/
 **Implementation steps**:
 
 1. **CrashReporter.kt**:
-   - Initialize in `VSCodroidApp.onCreate()` (app-level, catches all crashes)
+   - Initialize in `PocodeApp.onCreate()` (app-level, catches all crashes)
    - Local-only, privacy-respecting (no remote telemetry)
    - Capture uncaught exceptions + ANR detection
    - Store crash logs in app-private directory
@@ -1692,7 +1692,7 @@ android/app/src/main/kotlin/com/pocode/
    - Tag-based logging with level filtering (DEBUG, INFO, WARN, ERROR)
    - Debug logging toggle in settings
    - "Report a Bug" option in settings → generates log bundle
-   - All VSCodroid components use Logger instead of raw `Log.d()`
+   - All Pocode components use Logger instead of raw `Log.d()`
 
 3. **User-facing error messages**:
    - Map common error codes (E001-E305 from API Spec §7) to human-readable messages
@@ -1715,7 +1715,7 @@ android/app/src/main/kotlin/com/pocode/
 **Files to modify**:
 
 ```
-# Note: the VSCodroid patches (extension host, ptyHost, and the rest) are
+# Note: the Pocode patches (extension host, ptyHost, and the rest) are
 # numbered unified diffs in patches/, applied with git apply by
 # scripts/build-vscode-oss.sh before the Code - OSS build.
 
@@ -2119,7 +2119,7 @@ android/app/src/main/res/layout/
    instead, and there is no Settings entry anywhere in the app:
    - `ToolchainPickerAdapter(ToolchainCardMode.MANAGER)`: shows installed/available/downloading state
    - Action buttons: Install, Remove (with confirmation dialog), Cancel, Retry
-   - Opened from the launcher shortcut `SplashActivity.publishToolchainShortcut()` pushes, or from the Command Palette: the bundled SAF bridge extension registers **VSCodroid: Manage Toolchains**, which sends `openToolchainSettings` over the relay to `AndroidBridge`
+   - Opened from the launcher shortcut `SplashActivity.publishToolchainShortcut()` pushes, or from the Command Palette: the bundled SAF bridge extension registers **Pocode: Manage Toolchains**, which sends `openToolchainSettings` over the relay to `AndroidBridge`
    - Refreshes installed state on `onStart()`
 
 4. **Day 5** (polish):
@@ -2212,7 +2212,7 @@ flowchart TD
 **Implementation steps**:
 
 1. **Extension OAuth callback relay**: Chrome Custom Tabs → Android Intent → WebView (`vscodroid://callback`)
-2. **Persist extension secrets across app restarts**: the workbench's `LocalStorageSecretStorageProvider`, switched on by the `vscode-secret-key-path` cookie, with its key answered by `VSCodroidWebViewClient`. Patching `isEncryptionAvailable()` → `true` (0007) was tried first and never took effect: `BrowserSecretStorageService` passes `useInMemoryStorage=true`, so `isEncryptionAvailable()` is never read, and without an embedder provider its secrets stay in memory
+2. **Persist extension secrets across app restarts**: the workbench's `LocalStorageSecretStorageProvider`, switched on by the `vscode-secret-key-path` cookie, with its key answered by `PocodeWebViewClient`. Patching `isEncryptionAvailable()` → `true` (0007) was tried first and never took effect: `BrowserSecretStorageService` passes `useInMemoryStorage=true`, so `isEncryptionAvailable()` is never read, and without an embedder provider its secrets stay in memory
 3. **White screen on app reopen**: `isServerHealthy()` (synchronous HTTP) threw `NetworkOnMainThreadException` on the main thread when reconnecting to an already-running server. What shipped is `NodeService.isServerReady()`, which reports what the health probe already found and costs no I/O. Not a process-liveness check: `Process.isAlive` is true from the moment the process is spawned and for the whole of a post-crash restart, so navigating on it points the WebView at a port with nothing listening. The liveness wrapper has been removed from `NodeService` and `ServerReadinessCallSiteTest` fails the build if it comes back
 4. **Mobile menu CSS**: touch-friendly hamburger dropdown (44px touch targets, 14px font, 280px min-width) appended to workbench.css
 5. **Keyboard/ExtraKeyRow positioning**: fix double-compensation (adjustResize + bottomMargin). Switch to edge-to-edge (`setDecorFitsSystemWindows=false`) with manual insets padding for consistent behavior on Android 13-16
@@ -2432,14 +2432,14 @@ docs/
 
 **Implementation steps**:
 
-1. Design VSCodroid icon/logo (original, not VS Code's)
+1. Design Pocode icon/logo (original, not VS Code's)
 2. Adaptive icon for Android 13+ (foreground + background layers)
 3. App screenshots for Play Store (phone + tablet)
 4. Feature graphic (1024×500)
 
 **Acceptance criteria**:
 
-- [ ] Original VSCodroid icon designed (not VS Code's blue icon)
+- [ ] Original Pocode icon designed (not VS Code's blue icon)
 - [ ] Adaptive icon layers created
 - [ ] Phone + tablet screenshots generated
 - [ ] Feature graphic ready
@@ -2533,7 +2533,7 @@ android/app/src/main/res/
 
 **Implementation steps**:
 
-1. Title: "VSCodroid"
+1. Title: "Pocode"
 2. Short description + full description with feature list
 3. Screenshots: phone + tablet (from M6-T8)
 4. Category: Developer Tools
@@ -2674,7 +2674,7 @@ Total new files created across all milestones:
 | **Kotlin sources**         | ~30 files    | MainActivity, NodeService, ProcessManager, AndroidBridge, ExtraKeyRow, GestureTrackpad, ToolchainManager, SafStorageManager, SshKeyBridge, CrashReporter, etc.                                                               |
 | **Layouts (XML)**          | 6 files      | activity_main, activity_splash, activity_toolchain, layout_toolchain_picker, layout_toolchain_progress, item_toolchain_card. ExtraKeyRow builds its views in code, so it has no layout file                                          |
 | **Build/download scripts** | ~13 files    | download-node.sh, download-python.sh, download-go.sh, download-ruby.sh, download-java.sh, build-git.sh, build-bash.sh, build-tmux.sh, build-node-pty.sh, download-termux-tools.sh, build-all.sh, apply-patches.sh, deploy.sh |
-| **VS Code patches**        | ~19 files    | 9 code-server patches + 10 VSCodroid patches (incl. ext-host-worker, pty-host-worker, android-fs)                                                                                                                            |
+| **VS Code patches**        | ~19 files    | 9 code-server patches + 10 Pocode patches (incl. ext-host-worker, pty-host-worker, android-fs)                                                                                                                            |
 | **Gradle configs**         | ~6 files     | root + app + 3 asset pack modules (Go, Ruby, Java) + settings                                                                                                                                                                |
 | **CI workflows**           | 4 files      | build.yml, lint.yml, release.yml, pages.yml                                                                                                                                                                                  |
 | **Test files**             | ~15+ files   | Unit tests (JUnit), integration tests (Espresso), E2E tests, test fixtures                                                                                                                                                   |

@@ -228,7 +228,7 @@ android {
 
         // Translated interface bundles are the one part of the tree that is not
         // unpacked at all. The page is served them straight out of the APK by
-        // VSCodroidWebViewClient, and nothing else reads them: FirstRunSetup's
+        // PocodeWebViewClient, and nothing else reads them: FirstRunSetup's
         // extraction targets are named one by one and none of them is `nls`.
         // Charging the tree for them would ask a first run for 16 MiB it never
         // writes, so they come off the total and nothing goes back.

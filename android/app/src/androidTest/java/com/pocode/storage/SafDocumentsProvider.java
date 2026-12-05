@@ -66,7 +66,7 @@ public final class SafDocumentsProvider extends DocumentsProvider {
         cursor.newRow()
             .add(Root.COLUMN_ROOT_ID, ROOT_ID)
             .add(Root.COLUMN_DOCUMENT_ID, ROOT_ID)
-            .add(Root.COLUMN_TITLE, "VSCodroid test documents")
+            .add(Root.COLUMN_TITLE, "Pocode test documents")
             .add(Root.COLUMN_FLAGS, Root.FLAG_LOCAL_ONLY | Root.FLAG_SUPPORTS_CREATE)
             .add(Root.COLUMN_MIME_TYPES, "*/*");
         return cursor;
@@ -258,7 +258,7 @@ public final class SafDocumentsProvider extends DocumentsProvider {
         boolean directory = root || file.isDirectory();
         cursor.newRow()
             .add(Document.COLUMN_DOCUMENT_ID, id)
-            .add(Document.COLUMN_DISPLAY_NAME, root ? "VSCodroid test documents" : file.getName())
+            .add(Document.COLUMN_DISPLAY_NAME, root ? "Pocode test documents" : file.getName())
             .add(Document.COLUMN_MIME_TYPE, directory ? Document.MIME_TYPE_DIR : "text/plain")
             .add(Document.COLUMN_FLAGS, directory ? Document.FLAG_DIR_SUPPORTS_CREATE | Document.FLAG_SUPPORTS_DELETE
                 : Document.FLAG_SUPPORTS_WRITE | Document.FLAG_SUPPORTS_DELETE)

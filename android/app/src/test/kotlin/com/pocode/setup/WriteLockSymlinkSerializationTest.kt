@@ -234,7 +234,7 @@ class WriteLockSymlinkSerializationTest {
     fun `dotfile appenders serialize on symlinked bashrc under holdingWriteLock`() {
         val real = File(filesDir, "dotfiles/.bashrc").apply {
             parentFile!!.mkdirs()
-            writeText("# VSCodroid bash configuration\nexport PROJECTS_DIR='/p'\n")
+            writeText("# Pocode bash configuration\nexport PROJECTS_DIR='/p'\n")
         }
         val bashrc = File(filesDir, "home/.bashrc").apply { parentFile!!.mkdirs() }
         Files.createSymbolicLink(bashrc.toPath(), real.toPath())

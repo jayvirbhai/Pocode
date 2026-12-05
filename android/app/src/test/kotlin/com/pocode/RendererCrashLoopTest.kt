@@ -274,7 +274,7 @@ class RendererCrashLoopTest {
         assertTrue(asks >= 0) {
             "navigateToFolder loads the workbench without asking for the bridge, so a " +
                 "folder opened after the crash page comes up with no JS interface: every " +
-                "VSCodroid command does nothing and CDN requests leave the device"
+                "Pocode command does nothing and CDN requests leave the device"
         }
         assertTrue(loads >= 0) {
             "navigateToFolder no longer loads anything, so this case is measuring nothing"

@@ -92,19 +92,19 @@ class AlertDialogContrastTest {
         }
 
         // Theme wires both AppCompat and Material3 AlertDialog overlays to the AA button style
-        val appTheme = styleItems("src/main/res/values/themes.xml", "Theme.VSCodroid")
-        assertEquals("@style/ThemeOverlay.VSCodroid.AlertDialog", appTheme["alertDialogTheme"])
-        assertEquals("@style/ThemeOverlay.VSCodroid.MaterialAlertDialog", appTheme["materialAlertDialogTheme"])
+        val appTheme = styleItems("src/main/res/values/themes.xml", "Theme.Pocode")
+        assertEquals("@style/ThemeOverlay.Pocode.AlertDialog", appTheme["alertDialogTheme"])
+        assertEquals("@style/ThemeOverlay.Pocode.MaterialAlertDialog", appTheme["materialAlertDialogTheme"])
 
-        for (overlayName in listOf("ThemeOverlay.VSCodroid.AlertDialog", "ThemeOverlay.VSCodroid.MaterialAlertDialog")) {
+        for (overlayName in listOf("ThemeOverlay.Pocode.AlertDialog", "ThemeOverlay.Pocode.MaterialAlertDialog")) {
             val overlay = styleItems("src/main/res/values/themes.xml", overlayName)
             assertEquals("@color/colorDialogButtonText", overlay["colorPrimary"])
-            assertEquals("@style/Widget.VSCodroid.Button.Dialog", overlay["buttonBarPositiveButtonStyle"])
-            assertEquals("@style/Widget.VSCodroid.Button.Dialog", overlay["buttonBarNegativeButtonStyle"])
-            assertEquals("@style/Widget.VSCodroid.Button.Dialog", overlay["buttonBarNeutralButtonStyle"])
+            assertEquals("@style/Widget.Pocode.Button.Dialog", overlay["buttonBarPositiveButtonStyle"])
+            assertEquals("@style/Widget.Pocode.Button.Dialog", overlay["buttonBarNegativeButtonStyle"])
+            assertEquals("@style/Widget.Pocode.Button.Dialog", overlay["buttonBarNeutralButtonStyle"])
         }
 
-        val buttonStyle = styleItems("src/main/res/values/themes.xml", "Widget.VSCodroid.Button.Dialog")
+        val buttonStyle = styleItems("src/main/res/values/themes.xml", "Widget.Pocode.Button.Dialog")
         assertEquals("@color/colorDialogButtonText", buttonStyle["android:textColor"])
     }
 }

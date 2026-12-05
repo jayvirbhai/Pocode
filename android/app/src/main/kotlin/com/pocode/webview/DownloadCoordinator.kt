@@ -237,7 +237,7 @@ interface DownloadHost {
  * made off the object it holds, anything else with `fetch`, under a `connect-src` of
  * `'self' ws: wss: https:`. So it reads a blob of its own origin, a file of its own origin, and
  * a file of the resource authority, which the interceptor answers for this origin with CORS
- * (`VSCodroidWebViewClient.resourceHeaders`). It cannot read a blob another frame made (a
+ * (`PocodeWebViewClient.resourceHeaders`). It cannot read a blob another frame made (a
  * webview's, the Simple Browser's), because the policy does not list `blob:` and the object is
  * not the page's; nor a `data:` URL; nor a file on another origin, which plain `http:` the
  * policy refuses and `https:` only a CORS answer could admit.

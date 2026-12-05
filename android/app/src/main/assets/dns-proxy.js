@@ -50,7 +50,7 @@
  * per-app isolated -- any installed app can connect to another app's loopback
  * port -- so an unauthenticated forwarder here is reachable by every app on the
  * device, and would let any of them make arbitrary outbound connections that
- * appear to come from VSCodroid. The random port only raises the cost of
+ * appear to come from Pocode. The random port only raises the cost of
  * finding it. Hence Basic proxy auth with a token minted per boot: the
  * credentials ride in the proxy URL, which is how every standard proxy client
  * already learns them, so nothing downstream needs to know this exists.

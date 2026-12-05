@@ -202,9 +202,9 @@ const SECONDARY_SIDE_BAR = 'workbench.secondarySideBar.defaultVisibility';
 // The object the app gives the page to post its colour to, read from the Kotlin
 // side, so that a page script posting under another name fails here.
 const PAGE_COLOR_OBJECT = (() => {
-    const kotlin = path.resolve(__dirname, '../android/app/src/main/kotlin/com/pocode/webview/VSCodroidWebView.kt');
+    const kotlin = path.resolve(__dirname, '../android/app/src/main/kotlin/com/pocode/webview/PocodeWebView.kt');
     const found = /internal const val PAGE_COLOR_OBJECT = "([^"]+)"/.exec(fs.readFileSync(kotlin, 'utf8'));
-    assert.ok(found, 'PAGE_COLOR_OBJECT is gone from VSCodroidWebView.kt, so nothing says what the page posts to');
+    assert.ok(found, 'PAGE_COLOR_OBJECT is gone from PocodeWebView.kt, so nothing says what the page posts to');
     return found[1];
 })();
 
@@ -231,7 +231,7 @@ const UPSTREAM = JSON.stringify({ nameShort: 'Code - OSS', version: '1.133.0', q
     assert.strictEqual(run.status, 0, `a valid product.json should boot cleanly:\n${run.output}`);
 
     const product = JSON.parse(fs.readFileSync(path.join(dir, 'vscode-reh', 'product.json'), 'utf8'));
-    assert.strictEqual(product.nameShort, 'VSCodroid', 'the overrides were not applied');
+    assert.strictEqual(product.nameShort, 'Pocode', 'the overrides were not applied');
     assert.strictEqual(product.version, '1.133.0', 'an upstream key was lost');
     assert.strictEqual(
         product.extensionsGallery.serviceUrl,

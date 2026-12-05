@@ -31,7 +31,7 @@ class LaunchRepairsConcurrencyTest {
     lateinit var root: File
 
     private val legacyBashrc = """
-        # VSCodroid bash configuration
+        # Pocode bash configuration
         # Prompt via PROMPT_COMMAND
         __vscodroid_prompt() {
             echo -n "${'$'}PWD ${'$'} "

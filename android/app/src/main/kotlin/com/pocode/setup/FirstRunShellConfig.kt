@@ -2159,7 +2159,7 @@ internal fun FirstRunSetup.createTmuxConfImpl() {
 /** The guardless half of [createTmuxConf], through a link at the path. */
 internal fun FirstRunSetup.writeTmuxConf(): Boolean {
     val content = """
-        # VSCodroid tmux configuration
+        # Pocode tmux configuration
         set -g mouse on
         set -g default-terminal "xterm-256color"
         set -g history-limit 10000
@@ -2196,7 +2196,7 @@ internal const val LINKED_SETTINGS_UNWRITTEN =
  * this line with nothing that should follow it, and if the writer's wording
  * moved the repair would silently stop recognising its own output.
  */
-private const val BASHRC_HEADER = "# VSCodroid bash configuration"
+private const val BASHRC_HEADER = "# Pocode bash configuration"
 
 
 /**
@@ -2215,7 +2215,7 @@ private val DEVICE_NPMRC_LINE =
  * `.bashrc` beside it is the opposite: appended to, never regenerated, so a user
  * may edit that one freely.
  */
-private const val BASH_ENV_HEADER = """# VSCodroid: sourced by NON-INTERACTIVE bash through BASH_ENV.
+private const val BASH_ENV_HEADER = """# Pocode: sourced by NON-INTERACTIVE bash through BASH_ENV.
 # Generated at every launch -- edit ~/.bashrc instead, which is yours.
 #
 # npm, npx, pip, claude and the toolchain binaries are shell functions because

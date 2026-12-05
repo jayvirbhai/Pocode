@@ -1,6 +1,6 @@
 # API & Interface Specification
 
-**Project**: VSCodroid
+**Project**: Pocode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 
@@ -8,7 +8,7 @@
 
 ## 1. Internal APIs Overview
 
-VSCodroid has three interface boundaries:
+Pocode has three interface boundaries:
 
 ```mermaid
 flowchart TD
@@ -223,21 +223,21 @@ list of **17** command names. Grep `d.cmd ===` in `MainActivity.kt` for the curr
 Two of them reach no bridge method. `getUiScale` and `setUiScale` are answered by the
 page itself, since the UI scale is the page's own viewport kept in its localStorage:
 the document-start script `addUiScaleScript` registers leaves the hook they call, and
-**VSCodroid: UI Scale** sends both.
+**Pocode: UI Scale** sends both.
 
 A method absent from that list is unreachable from any extension however correctly it is
 registered, which is why the toolchain install, removal and cancel calls have no callers.
 `openToolchainSettings` is on the list and now has a sender as well: the bundled
-saf-bridge extension contributes **VSCodroid: Manage Toolchains**, so the Toolchains
+saf-bridge extension contributes **Pocode: Manage Toolchains**, so the Toolchains
 screen has a route from inside the editor and the launcher long-press shortcut is one of
 two ways in rather than the only one. `generateBugReport` has one too:
-**VSCodroid: Copy Bug Report** opens its answer in an untitled editor and copies what that
+**Pocode: Copy Bug Report** opens its answer in an untitled editor and copies what that
 editor holds when the user chooses Copy.
 
 Adding a method to `AndroidBridge` does not publish it; the relay branch is a second,
 separate edit. Forgetting it is now reported rather than silent: the chain's final branch
 answers an unrecognised command with `ok:false` and the text
-`VSCodroid does not know the command <name>`. Before that, the caller's promise died on
+`Pocode does not know the command <name>`. Before that, the caller's promise died on
 its own deadline and blamed the platform with "Bridge timeout: is the app running on
 Android?", after five seconds, or after two minutes for a storage command.
 
@@ -313,7 +313,7 @@ fun openExternalUrl(url: String, authToken: String): String  // note: token LAST
 // 127.0.0.1 and localhost, and a plain VIEW intent for the rest, loopback https
 // included, which is what a dev server on this device needs.
 // Used by: every http(s) URL the workbench opens outside itself, extension
-// sign-ins included, and the bundled "VSCodroid: Open in Browser" command
+// sign-ins included, and the bundled "Pocode: Open in Browser" command
 // through the relay. The workbench's default external opener calls
 // window.open, and MainActivity.injectWindowOpenOverride routes that call here.
 //
@@ -326,7 +326,7 @@ fun openExternalUrl(url: String, authToken: String): String  // note: token LAST
 // scheme, and refused before any request id is armed. Its VIEW filter is
 // exported, so launching it would deliver a sign-in payload of the caller's
 // choosing straight into `MainActivity.onNewIntent`; the WebView's own
-// navigation route in `VSCodroidWebViewClient.shouldOverrideUrlLoading` refuses
+// navigation route in `PocodeWebViewClient.shouldOverrideUrlLoading` refuses
 // it the same way. Nothing else is filtered by scheme or host, so a LAN address,
 // a custom scheme and a typo are all simply handed to Android.
 //
@@ -556,7 +556,7 @@ fun getThemeMode(authToken: String): String
 #### Page Colour
 
 One more object reaches the page outside `AndroidBridge`: `vscodroidPageColor`, which
-`addPageColorListener` in `VSCodroidWebView.kt` adds with
+`addPageColorListener` in `PocodeWebView.kt` adds with
 `WebViewCompat.addWebMessageListener` before the first load, for every origin. The page
 script `server.js` adds to the workbench page (`INITIAL_THEME_MARKER`) posts it the colour
 it paints the page with, and the app gives that colour to the window behind the WebView,
@@ -763,7 +763,7 @@ fun cancelToolchainInstall(name: String, authToken: String)  // note: token LAST
 fun openToolchainSettings(authToken: String)
 // Starts ToolchainActivity. Reachable over the relay as `openToolchainSettings`,
 // and the bundled saf-bridge extension sends it: the command palette entry
-// "VSCodroid: Manage Toolchains". The launcher long-press shortcut that
+// "Pocode: Manage Toolchains". The launcher long-press shortcut that
 // SplashActivity.publishToolchainShortcut publishes is the other route.
 // ToolchainActivity is still not exported, so those two are all of them.
 ```
@@ -794,14 +794,14 @@ fun toggleExtraKeyRow(authToken: String): Boolean
 // choice across restarts. Returns true when the row is now hidden; false when the
 // token is refused, which reads as "shown". Reachable over the relay as
 // `toggleExtraKeyRow`; the bundled saf-bridge extension sends it from
-// VSCodroid: Toggle Extra Key Row.
+// Pocode: Toggle Extra Key Row.
 ```
 
 ---
 
 ## 3. (B) VS Code Remote Protocol
 
-This is VS Code's built-in protocol. VSCodroid uses it as-is (no modifications needed).
+This is VS Code's built-in protocol. Pocode uses it as-is (no modifications needed).
 
 ### 3.1 HTTP Endpoints (Served by VS Code Server)
 
@@ -1001,7 +1001,7 @@ thread(name = "node-watchdog") {
 **The restart is bounded, which this sketch does not show.** `NodeService` allows
 `MAX_RESTARTS = 5` (`hasRestartBudget`), with exponential backoff from
 `RESTART_DELAY_MS = 2000` shifted up to `MAX_BACKOFF_SHIFT = 4`. When the budget is
-spent the app stops trying and says so: the notification switches to "VSCodroid server
+spent the app stops trying and says so: the notification switches to "Pocode server
 stopped" / "Server crashed repeatedly. Please restart the app." and loses its Stop
 action, because there is no longer anything to stop. A reader taking the loop above at
 face value would expect an unlimited restart loop and would not know that user-visible
@@ -1088,7 +1088,7 @@ flowchart TD
   T --> T3["ms-python.python"]
   T --> T4["dbaeumer.vscode-eslint"]
   T --> T5["bradlc.vscode-tailwindcss"]
-  O --> O1["vscodroid.vscodroid-saf-bridge (the 14 VSCodroid: commands)"]
+  O --> O1["vscodroid.vscodroid-saf-bridge (the 14 Pocode: commands)"]
   O --> O2["vscodroid.vscodroid-welcome (Get Started walkthrough)"]
   O --> O3["vscodroid.vscodroid-process-monitor"]
   O --> O4["vscodroid.vscodroid-serve-network (LAN address of a dev server on this device)"]

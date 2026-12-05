@@ -24,7 +24,7 @@ import sys
 AARCH64 = 0xB7
 MACHINES = {0x3E: "x86-64", AARCH64: "aarch64", 0x28: "arm", 0xF3: "riscv"}
 
-# The paths VSCodroid loads by name. server.js:57 forks the first, rewrites the
+# The paths Pocode loads by name. server.js:57 forks the first, rewrites the
 # second on every start, and the Search service execs into the third.
 REQUIRED = [
     "out/server-main.js",
@@ -564,7 +564,7 @@ def main(tree):
     except (OSError, ValueError) as e:
         check(False, "product.json is readable JSON", str(e))
     if product is not None:
-        check(product.get("nameLong") == "VSCodroid", "product.json is branded",
+        check(product.get("nameLong") == "Pocode", "product.json is branded",
               f"nameLong = {product.get('nameLong')!r}")
         # workbench.js hardcodes *.vscode-cdn.net and the WebView cannot reach it;
         # the template being absent is what makes the Kotlin-side interception the
@@ -587,7 +587,7 @@ def main(tree):
         # app supplies that key itself: assets/server.js rewrites product.json on
         # every start with an nlsCoreBaseUrl pointing at a path on this app's own
         # origin, which the WebView answers from the bundles inside the APK
-        # (VSCodroidWebViewClient.nlsBundleRequested, util/EditorLocale.kt). The
+        # (PocodeWebViewClient.nlsBundleRequested, util/EditorLocale.kt). The
         # interface therefore follows the device's language, and the built tree
         # must carry no nls URL of its own: upstream's names Microsoft's CDN, and
         # a value the runtime override does not happen to replace by name points
@@ -609,7 +609,7 @@ def main(tree):
               f"product.json now carries {', '.join(nls)}, pointing the page at "
               "Microsoft's CDN over the network. Interface strings come from the "
               "bundles in the APK instead: assets/server.js sets nlsCoreBaseUrl at "
-              "every start and VSCodroidWebViewClient.nlsBundleRequested answers "
+              "every start and PocodeWebViewClient.nlsBundleRequested answers "
               "it. Add the key to the \"remove\" list in branding/product.json so "
               "the build drops it rather than serving it.")
 
@@ -826,7 +826,7 @@ def main(tree):
     except OSError as e:
         check(False, "workbench.css is readable", str(e))
     if css is not None:
-        check("VSCodroid: Mobile-friendly" in css,
+        check("Pocode: Mobile-friendly" in css,
               "workbench.css carries the mobile menu overrides",
               "the Mobile CSS append did not run")
         check('aria-label="Manage"' not in css,
@@ -976,7 +976,7 @@ def main(tree):
     # webviewContentExternalBaseUrlTemplate default in workbench.js, and the bare
     # host that builds `vscode-resource.vscode-cdn.net` in workbench.js and in
     # both extension host bundles. Those are the addresses
-    # VSCodroidWebViewClient's shouldInterceptRequest answers locally; the
+    # PocodeWebViewClient's shouldInterceptRequest answers locally; the
     # workbench hardcodes them and product.json cannot reach them, so a tree
     # stripped of them would render no webview at all. Widening this walk to
     # every `vscode-cdn.net` would fail every build there is.

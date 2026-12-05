@@ -328,9 +328,9 @@ def wheelhouse(source, root):
                 page_text = actual_out.read_text()
                 expected_page = (
                     '<!DOCTYPE html>\n<html><head><meta charset="utf-8">\n'
-                    '<title>VSCodroid wheelhouse</title></head>\n<body>\n'
-                    '<h1>VSCodroid wheelhouse</h1>\n'
-                    '<p>Prebuilt Android wheels mirrored for the Python VSCodroid bundles.\n'
+                    '<title>Pocode wheelhouse</title></head>\n<body>\n'
+                    '<h1>Pocode wheelhouse</h1>\n'
+                    '<p>Prebuilt Android wheels mirrored for the Python Pocode bundles.\n'
                     'Not compiled here, cffi excepted; the manifest records where each one came from.</p>\n'
                     f'    <a href="https://github.com/rmyndharis/VSCodroid/releases/download/fixture-wheels-3.14-1/{filename}#sha256={digest}">{filename}</a><br>'
                     '\n</body></html>\n'
@@ -1910,10 +1910,10 @@ termux_download_packages fixture
                       f"import sys\nprint('rg refused' if {elf_status} else 'rg ok')\nsys.exit({elf_status})\n")
                 write(case / "VSCODE_VERSION", "1.139.1\n")
                 write(case / "VSCODE_COMMIT", "pinned-commit\n")
-                write(case / "branding/product.json", json.dumps({"set": {"nameShort": "VSCodroid"}, "remove": []}))
+                write(case / "branding/product.json", json.dumps({"set": {"nameShort": "Pocode"}, "remove": []}))
                 write(case / "server/vscode-reh/left-by-an-earlier-fetch", "an older tree\n")
                 tree = self.root / (case.name + "-tree")
-                write(tree / "product.json", json.dumps({"commit": commit, "version": "1.139.1", "nameShort": "VSCodroid"}))
+                write(tree / "product.json", json.dumps({"commit": commit, "version": "1.139.1", "nameShort": "Pocode"}))
                 write(tree / rg, "rg\n", executable=True)
                 tarball = self.root / (case.name + ".tar.gz")
                 subprocess.run(["tar", "-czf", str(tarball), "-C", str(tree), "."], check=True,
@@ -2038,7 +2038,7 @@ class BuildAndDeviceScriptsTest(unittest.TestCase):
         shutil.copyfile(SOURCE / "scripts/build-nls-bundles.py", script)
         write(repo / "VSCODE_LOC_COMMIT", "0123456789abcdef\n")
         out = repo / "android/app/src/main/assets/vscode-reh/out"
-        write(out / "nls.messages.json", json.dumps(["Welcome to VSCodroid", "Open"]))
+        write(out / "nls.messages.json", json.dumps(["Welcome to Pocode", "Open"]))
         write(out / "nls.keys.json", json.dumps([["vs/fixture", ["welcome", "open"]]]))
         payload = json.dumps({"contents": {"vs/fixture": {"welcome": welcome, "open": "Offen"}}}).encode()
         stdout = io.StringIO()
@@ -2056,7 +2056,7 @@ class BuildAndDeviceScriptsTest(unittest.TestCase):
     def test_translated_bundles_keep_the_product_name_in_every_branded_string(self):
         exited, _, dest = self.nls_run("matched", "Willkommen bei Visual Studio Code")
         self.assertIsNone(exited)
-        self.assertEqual("Willkommen bei VSCodroid", json.loads((dest / "de.json").read_text())[0])
+        self.assertEqual("Willkommen bei Pocode", json.loads((dest / "de.json").read_text())[0])
         # A translation spelling the name in a form the pattern does not know, or
         # dropping it, leaves a branded string without the brand: the build stops
         # and writes nothing rather than shipping it.
@@ -2246,7 +2246,7 @@ class BuildAndDeviceScriptsTest(unittest.TestCase):
     # -- write-build-manifest.py -----------------------------------------
 
     def test_build_manifest_records_the_commit_of_a_checkout_whose_path_has_a_space(self):
-        repo = self.root / "a checkout" / "VSCodroid"
+        repo = self.root / "a checkout" / "Pocode"
         script = repo / "scripts/write-build-manifest.py"
         script.parent.mkdir(parents=True)
         shutil.copyfile(SOURCE / "scripts/write-build-manifest.py", script)
@@ -2375,8 +2375,8 @@ case "$*" in
         if [ -f "$STATE/answered" ]; then printf '<hierarchy/>\n'
         else printf '<hierarchy><node text="Skip" bounds="[10,20][30,40]"/></hierarchy>\n'; fi ;;
     'shell input tap 20 30') : > "$STATE/answered" ;;
-    'logcat -d -s VSCodroid.NodeService:I VSCodroid.ProcessManager:I')
-        [ -f "$STATE/answered" ] && printf 'I VSCodroid.NodeService: Server is ready on port 41234\n' ;;
+    'logcat -d -s Pocode.NodeService:I Pocode.ProcessManager:I')
+        [ -f "$STATE/answered" ] && printf 'I Pocode.NodeService: Server is ready on port 41234\n' ;;
     *) printf 'Unexpected stub call: %s\n' "$*" >&2; exit 97 ;;
 esac
 exit 0

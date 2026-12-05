@@ -7,7 +7,7 @@
 R8 failing is caught by Gradle; R8 succeeding while stripping or renaming a
 reflectively invoked member is silent until the minified APK runs on a device.
 This script parses AndroidManifest.xml, the @JavascriptInterface bridge
-methods, VSCodroidApp, and every Throwable subclass under com.pocode, then
+methods, PocodeApp, and every Throwable subclass under com.pocode, then
 verifies against R8's seeds.txt and mapping.txt that every expected class and
 bridge method survived unstripped and unrenamed.
 """
@@ -415,8 +415,8 @@ def verify(
         return 1
 
     app_fqcn, components = parse_manifest_components(manifest_path)
-    if app_fqcn != f"{APP_NAMESPACE}.VSCodroidApp":
-        report(False, "AndroidManifest.xml declares com.pocode.VSCodroidApp",
+    if app_fqcn != f"{APP_NAMESPACE}.PocodeApp":
+        report(False, "AndroidManifest.xml declares com.pocode.PocodeApp",
                f"found {app_fqcn!r}")
     else:
         ok, why = class_kept_unrenamed(app_fqcn, seed_classes, class_map)
@@ -496,7 +496,7 @@ def self_test() -> int:
         manifest.write_text(
             '<?xml version="1.0" encoding="utf-8"?>\n'
             '<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n'
-            '  <application android:name=".VSCodroidApp">\n'
+            '  <application android:name=".PocodeApp">\n'
             '    <activity android:name=".MainActivity" />\n'
             '    <service android:name=".service.NodeService" />\n'
             '    <provider android:name=".storage.FixtureProvider" />\n'
@@ -534,7 +534,7 @@ def self_test() -> int:
         )
 
         good_seeds = "\n".join([
-            "com.pocode.VSCodroidApp",
+            "com.pocode.PocodeApp",
             "com.pocode.MainActivity",
             "com.pocode.service.NodeService",
             "com.pocode.storage.FixtureProvider",
@@ -545,8 +545,8 @@ def self_test() -> int:
             "com.pocode.setup.TopFailure",
         ]) + "\n"
         good_mapping = "\n".join([
-            "com.pocode.VSCodroidApp -> com.pocode.VSCodroidApp:",
-            '# {"id":"sourceFile","fileName":"VSCodroidApp.kt"}',
+            "com.pocode.PocodeApp -> com.pocode.PocodeApp:",
+            '# {"id":"sourceFile","fileName":"PocodeApp.kt"}',
             "com.pocode.MainActivity -> com.pocode.MainActivity:",
             "com.pocode.service.NodeService -> com.pocode.service.NodeService:",
             "com.pocode.storage.FixtureProvider -> com.pocode.storage.FixtureProvider:",
@@ -606,13 +606,13 @@ def self_test() -> int:
                 "NodeService",
             ),
             (
-                "renamed VSCodroidApp",
+                "renamed PocodeApp",
                 good_seeds,
                 good_mapping.replace(
-                    "com.pocode.VSCodroidApp -> com.pocode.VSCodroidApp:",
-                    "com.pocode.VSCodroidApp -> x0:",
+                    "com.pocode.PocodeApp -> com.pocode.PocodeApp:",
+                    "com.pocode.PocodeApp -> x0:",
                 ),
-                "VSCodroidApp",
+                "PocodeApp",
             ),
             (
                 "renamed Throwable subclass",

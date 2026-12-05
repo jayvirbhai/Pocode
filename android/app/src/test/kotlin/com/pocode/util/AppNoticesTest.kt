@@ -1000,7 +1000,7 @@ class AppNoticesTest {
         val secondHost = FakeNoticeHost()
         val secondCoordinator = NoticeDialogCoordinator()
 
-        val message = "Storage low (50 MB available). Run \"VSCodroid: Manage Device Folder Storage\" from the Command Palette."
+        val message = "Storage low (50 MB available). Run \"Pocode: Manage Device Folder Storage\" from the Command Palette."
         showNoticeWithPolicy(
             message = message,
             fontScale = 1.0f,
@@ -1047,7 +1047,7 @@ class AppNoticesTest {
         val processFlags = mutableSetOf<String>()
         val host = FakeNoticeHost()
         val coordinator = NoticeDialogCoordinator()
-        val message = "This workspace spans multiple device folders. Only one device folder syncs at a time; edits in the others stay inside VSCodroid until those folders are opened directly."
+        val message = "This workspace spans multiple device folders. Only one device folder syncs at a time; edits in the others stay inside Pocode until those folders are opened directly."
 
         showNoticeWithPolicy(
             message = message,

@@ -1,6 +1,6 @@
 # Development Guide
 
-**Project**: VSCodroid
+**Project**: Pocode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 

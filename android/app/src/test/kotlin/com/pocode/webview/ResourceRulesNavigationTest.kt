@@ -77,7 +77,7 @@ class ResourceRulesNavigationTest {
     @AfterEach
     fun tearDown() = unmockkAll()
 
-    private fun client() = VSCodroidWebViewClient(
+    private fun client() = PocodeWebViewClient(
         allowedPort = { PORT },
         resourceRules = rules,
         openFolder = { null },
@@ -99,7 +99,7 @@ class ResourceRulesNavigationTest {
         return request
     }
 
-    private fun navigate(client: VSCodroidWebViewClient) =
+    private fun navigate(client: PocodeWebViewClient) =
         client.onPageStarted(view, "http://127.0.0.1:$PORT/?folder=%2Fprojects", null)
 
     @Test
@@ -143,7 +143,7 @@ class ResourceRulesNavigationTest {
         rules = ResourceRules.of(context)
         val client = client()
         val holder = rules
-        VSCodroidWebViewClient.setupServiceWorkerInterception(
+        PocodeWebViewClient.setupServiceWorkerInterception(
             { PORT }, { holder.roots }, { holder.sensitive }, { null }, { null }, { holder.staticRoots },
         ) { null }
         registered.captured.shouldInterceptRequest(request())
@@ -170,7 +170,7 @@ class ResourceRulesNavigationTest {
         mockkConstructor(ServiceWorkerClient::class)
         var sensitive: List<String>? = listOf(File(home, ".ssh").canonicalPath)
         val folder = kept.parentFile.path
-        VSCodroidWebViewClient.setupServiceWorkerInterception(
+        PocodeWebViewClient.setupServiceWorkerInterception(
             { PORT }, { emptyList() }, { sensitive }, { folder }, { null }, { emptyList() },
         ) { null }
         registered.captured.shouldInterceptRequest(request())

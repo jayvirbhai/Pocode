@@ -12,7 +12,7 @@ import com.pocode.util.redactSecrets
  * @param openFileChooser starts the device file picker and reports whether it
  *   actually got dispatched. `allowMultiple` carries what the page asked for.
  */
-class VSCodroidWebChromeClient(
+class PocodeWebChromeClient(
     private val navigationIsOurs: () -> Boolean,
     private val openFileChooser: (allowMultiple: Boolean) -> Boolean,
 ) : WebChromeClient() {

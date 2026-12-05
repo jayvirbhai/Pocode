@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * VSCodroid Server Bootstrap
- * Launches VS Code Server (vscode-reh) with VSCodroid configuration.
+ * Pocode Server Bootstrap
+ * Launches VS Code Server (vscode-reh) with Pocode configuration.
  */
 
 const path = require('path');
@@ -42,7 +42,7 @@ if (SOCKET_PATH) {
 // package a previous start pinned into it, for the same idempotence.
 const CALLBACK_INTENT = /#Intent;scheme=vscodroid;(?:package=[A-Za-z0-9._]+;)?end/;
 
-// Which external addresses open without the "Do you want VSCodroid to open the
+// Which external addresses open without the "Do you want Pocode to open the
 // external website?" confirmation.
 //
 // github.com is not a convenience. The GitHub sign-in this build tries first is the
@@ -103,7 +103,7 @@ const INITIAL_THEME_MARKER = 'vscodroid-initial-theme';
 const CONFIGURATION_DEFAULTS_MARKER = 'vscodroid-configuration-defaults';
 
 // The object the app gives the page to post the colour it paints itself with,
-// PAGE_COLOR_OBJECT in VSCodroidWebView.kt; see the block that adds the script.
+// PAGE_COLOR_OBJECT in PocodeWebView.kt; see the block that adds the script.
 const PAGE_COLOR_OBJECT = 'vscodroidPageColor';
 
 // The theme type for each base theme, as the workbench names it in its splash
@@ -274,8 +274,8 @@ const CHILD_KILL_AFTER_SIGTERM_MS = 700;
 // is built from the port, and why it has to be is written beside it; nothing else
 // here depends on it, and the comment used to say that of the whole object.
 const productOverrides = {
-    nameShort: 'VSCodroid',
-    nameLong: 'VSCodroid',
+    nameShort: 'Pocode',
+    nameLong: 'Pocode',
     applicationName: 'vscodroid',
     dataFolderName: '.vscodroid',
     quality: 'stable',
@@ -296,7 +296,7 @@ const productOverrides = {
     // src when the key is missing, which is why the interface used to be English
     // whatever language the device was in. The address is a path on the app's own
     // origin, and nothing serves it over HTTP: the Android WebView answers it
-    // from the bundles in the APK. See VSCodroidWebViewClient.NLS_PATH_PREFIX,
+    // from the bundles in the APK. See PocodeWebViewClient.NLS_PATH_PREFIX,
     // which is the other half of this contract.
     //
     // Only ever requested when the locale does not start with "en", so an
@@ -590,7 +590,7 @@ if (!fs.existsSync(rehEntryPoint)) {
     // nothing of its own until the 18 MB workbench.js has loaded and applied a
     // theme, about a second on an API 36 emulator, and the WebView's own
     // background shows through, which is the colour the page before it painted
-    // (lastPageColor in VSCodroidWebView.kt): wrong whenever this page is to
+    // (lastPageColor in PocodeWebView.kt): wrong whenever this page is to
     // show another theme, as a folder with a theme of its own does. And a load
     // that cannot use the theme the workbench stored starts on the web default,
     // the light one, for the one to three seconds until the extensions register.
@@ -676,7 +676,7 @@ if (!fs.existsSync(rehEntryPoint)) {
     // holds until the next page paints, what shows is the window behind the
     // view, so each colour the root is given is also posted to the app, which
     // gives that window the colour and the bars on it icons that read on it
-    // (addPageColorListener in VSCodroidWebView.kt). A theme change adds,
+    // (addPageColorListener in PocodeWebView.kt). A theme change adds,
     // removes, or rewrites a style or link element in the head, so the observer
     // ignores other head mutations such as window title updates and only reads
     // the workbench's colours when a stylesheet element changes. Storage is

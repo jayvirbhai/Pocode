@@ -6,8 +6,8 @@ import android.webkit.WebResourceResponse
 import com.pocode.service.mockEditorGateway
 import com.pocode.SourceScan
 import com.pocode.util.Logger
-import com.pocode.webview.VSCodroidWebViewClient.Companion.SECRET_KEY_PATH
-import com.pocode.webview.VSCodroidWebViewClient.Companion.secretKeyRequest
+import com.pocode.webview.PocodeWebViewClient.Companion.SECRET_KEY_PATH
+import com.pocode.webview.PocodeWebViewClient.Companion.secretKeyRequest
 import io.mockk.ConstantMatcher
 import io.mockk.EqMatcher
 import io.mockk.FunctionMatcher
@@ -101,7 +101,7 @@ class SecretKeyRequestTest {
         val activity = SourceScan.withoutComments(SourceScan.read("src/main/kotlin/com/pocode/MainActivity.kt"))
         assertTrue(
             activity.contains("secretStorageKey ="),
-            "MainActivity no longer hands VSCodroidWebViewClient its key; the default throws",
+            "MainActivity no longer hands PocodeWebViewClient its key; the default throws",
         )
         val load = SourceScan.body(activity, "private fun loadVSCode(")
         val cookie = load.indexOf("applySecretStorage()")
@@ -110,7 +110,7 @@ class SecretKeyRequestTest {
             "loadVSCode must set the secret storage cookie before it navigates",
         )
         val client = SourceScan.withoutComments(
-            SourceScan.read("src/main/kotlin/com/pocode/webview/VSCodroidWebViewClient.kt")
+            SourceScan.read("src/main/kotlin/com/pocode/webview/PocodeWebViewClient.kt")
         )
         val intercept = SourceScan.body(client, "override fun shouldInterceptRequest(view: WebView")
         val decided = intercept.indexOf("secretKeyRequest(")
@@ -124,13 +124,13 @@ class SecretKeyRequestTest {
     fun `the cookie names the path the arm answers`() {
         assertEquals(
             "vscode-secret-key-path=$SECRET_KEY_PATH; path=/",
-            VSCodroidWebViewClient.secretStorageCookie(),
+            PocodeWebViewClient.secretStorageCookie(),
         )
     }
 }
 
 /**
- * Runtime responses of [VSCodroidWebViewClient.shouldInterceptRequest] for the
+ * Runtime responses of [PocodeWebViewClient.shouldInterceptRequest] for the
  * secret storage key path (`200` with `no-store` and key bytes, `403` without
  * reading the key on refused method or origin, `503` when the key supplier
  * fails, and `null` for unrelated paths).
@@ -225,7 +225,7 @@ class SecretKeyInterceptorResponseTest {
     }
 
     private fun client(supplier: () -> ByteArray = { keyReads += 1; keyBytes.copyOf() }) =
-        VSCodroidWebViewClient(
+        PocodeWebViewClient(
             allowedPort = { port },
             resourceRules = noResourceRules(),
             openFolder = { null },

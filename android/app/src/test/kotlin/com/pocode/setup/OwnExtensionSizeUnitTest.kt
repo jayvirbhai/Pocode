@@ -71,7 +71,7 @@ class OwnExtensionSizeUnitTest {
                     "${file.parentFile.name}/extension.js divides by a power of two at " +
                         "${hits.joinToString("; ")}. If that is a byte divisor, this screen " +
                         "now prints a smaller MB than the rest of the app: the storage total " +
-                        "stops matching Settings > Apps > VSCodroid > Storage, and the " +
+                        "stops matching Settings > Apps > Pocode > Storage, and the " +
                         "free-space figure stops matching what the app asks the user to free. " +
                         "See StorageManager.formatSize for the convention",
                 )

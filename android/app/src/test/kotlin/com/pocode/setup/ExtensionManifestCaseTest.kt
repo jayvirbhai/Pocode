@@ -114,7 +114,7 @@ class ExtensionManifestCaseTest {
         val dir = "vscodroid.vscodroid-welcome-1.2.0"
         writeExtensionPackage(dir, publisher = "vscodroid", name = "vscodroid-welcome", version = "1.2.0")
         manifestFile.writeText(
-            """[{"identifier":{"id":"VSCodroid.vscodroid-welcome"},"relativeLocation":"$dir","metadata":{"isBuiltin":true}}]""",
+            """[{"identifier":{"id":"Pocode.vscodroid-welcome"},"relativeLocation":"$dir","metadata":{"isBuiltin":true}}]""",
         )
 
         reconcile(

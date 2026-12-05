@@ -881,7 +881,7 @@ if [ ! -f "$WORKBENCH_CSS" ]; then
 fi
 cat >> "$WORKBENCH_CSS" << 'CSSEOF'
 
-/* VSCodroid: Mobile-friendly hamburger menu overrides */
+/* Pocode: Mobile-friendly hamburger menu overrides */
 .menubar-menu-items-holder { min-width: 280px !important; }
 .monaco-menu .monaco-action-bar.vertical .action-item { min-height: 44px !important; }
 .monaco-menu .monaco-action-bar.vertical .action-menu-item { height: auto !important; min-height: 44px !important; }
@@ -909,7 +909,7 @@ cat >> "$WORKBENCH_CSS" << 'CSSEOF'
 .settings-editor .setting-item-control.select-container,
 .settings-editor .setting-item-control select { max-width: 100%; }
 CSSEOF
-grep -q "VSCodroid: Mobile-friendly" "$WORKBENCH_CSS" || { echo "  ERROR: append did not land" >&2; exit 1; }
+grep -q "Pocode: Mobile-friendly" "$WORKBENCH_CSS" || { echo "  ERROR: append did not land" >&2; exit 1; }
 echo "  appended mobile menu overrides to workbench.css"
 
 step "Debug adapter"
@@ -993,7 +993,7 @@ def check(label, ok, detail=""):
 # product.json's own branding is checked by verify-server-tree.py, which runs on
 # both sides of the pivot. What is left here needs the branding directory, so it
 # can only run at build time.
-check("manifest.json is branded", manifest.get("name") == "VSCodroid",
+check("manifest.json is branded", manifest.get("name") == "Pocode",
       f"name = {manifest.get('name')!r}")
 
 # Locks the key set. A VS Code bump that adds, drops or renames a product.json

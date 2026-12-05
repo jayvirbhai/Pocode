@@ -57,7 +57,7 @@ import kotlin.concurrent.thread
  * see [keepsDeviceDocument].
  * External changes are picked up the next time the folder is opened, which is
  * the only refresh that exists: there is no "Refresh from device" action, and the one
- * in-app action on a mirror, "VSCodroid: Manage Device Folder Storage", removes the
+ * in-app action on a mirror, "Pocode: Manage Device Folder Storage", removes the
  * copy rather than refreshing it. Reopening also removes mirror files for documents
  * deleted on the device, under the conditions [reconcileDeletions] spells out, and
  * puts onto the device the files only the mirror has, under the conditions
@@ -936,7 +936,7 @@ class SafSyncEngine(internal val context: Context) {
      * Its own seam rather than a reuse of [onWriteBackFailed], because the two say
      * opposite things. That one means the app holds the only copy; this one means the
      * DEVICE does and the editor simply does not have the file, so a notice worded "the
-     * only copy is inside VSCodroid" would send the user looking after a file that is
+     * only copy is inside Pocode" would send the user looking after a file that is
      * safe where it is. A no-op by default for the reason that one is: no screen here.
      */
     internal var onDocumentsNotCopied: (Int, Boolean) -> Unit = { _, _ -> }
@@ -1158,7 +1158,7 @@ class SafSyncEngine(internal val context: Context) {
      * point: something is deleted once per deletion, and a user who recreates it and
      * deletes it again is owed the notice again. Spending that budget here also costs
      * the notice its owner needs, since the next save of a recreated name is refused
-     * as a write and is the one occasion on which "the only copy is inside VSCodroid"
+     * as a write and is the one occasion on which "the only copy is inside Pocode"
      * is both true and urgent.
      */
     internal fun keepUnread(

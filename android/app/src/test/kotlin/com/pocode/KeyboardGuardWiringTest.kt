@@ -573,11 +573,11 @@ class KeyboardGuardWiringTest {
             dismissal != null && dismissal.groupValues[1].contains("endTextEditorHold()"),
             "a keyboard the person put away no longer ends the hold of the editor answer.",
         )
-        val webViewClient = SourceScan.withoutComments(SourceScan.read("src/main/kotlin/com/pocode/webview/VSCodroidWebViewClient.kt"))
+        val webViewClient = SourceScan.withoutComments(SourceScan.read("src/main/kotlin/com/pocode/webview/PocodeWebViewClient.kt"))
         assertTrue(
             SourceScan.body(webViewClient, "override fun onPageStarted(").contains("textEditorHold?.end()") &&
                 SourceScan.body(webViewClient, "override fun onReceivedError(").contains("textEditorHold?.end()"),
-            "VSCodroidWebViewClient must end an armed TextEditorHold on same-WebView page navigation or main-frame load error.",
+            "PocodeWebViewClient must end an armed TextEditorHold on same-WebView page navigation or main-frame load error.",
         )
         assertTrue(
             Regex("""private val keyboardDismissal = KeyboardDismissal\([\s\S]*?onExplicitDismissed = \{\s*ageMs\s*->[\s\S]*?System\.currentTimeMillis\(\)\s*-\s*ageMs[\s\S]*?__vscodroidKeyboardDismissed\(true,\s*\${'$'}gestureAtMs\)""")

@@ -1,6 +1,6 @@
 # Technical Specification
 
-**Project**: VSCodroid
+**Project**: Pocode
 **Version**: 1.0-draft
 **Date**: 2026-11-13
 
@@ -298,7 +298,7 @@ android {
 ```mermaid
 flowchart TD
   ROOT["com.pocode/"] --> APP["app/"]
-  APP --> A1["VSCodroidApp.kt (Application class)"]
+  APP --> A1["PocodeApp.kt (Application class)"]
   APP --> A2["MainActivity.kt (Main activity with WebView)"]
   APP --> A3["SplashActivity.kt (First-run setup)"]
   APP --> A4["ToolchainActivity.kt (Toolchain picker and manage screen)"]
@@ -306,9 +306,9 @@ flowchart TD
   SVC --> SVC1["NodeService.kt (Foreground Service for Node.js)"]
   SVC --> SVC2["ProcessManager.kt (Node.js process lifecycle)"]
   APP --> WEB["webview/"]
-  WEB --> WEB1["VSCodroidWebView.kt (WebView configuration)"]
-  WEB --> WEB2["VSCodroidWebViewClient.kt (request interception, URL loading, errors)"]
-  WEB --> WEB3["VSCodroidWebChromeClient.kt (console, file picker, permissions)"]
+  WEB --> WEB1["PocodeWebView.kt (WebView configuration)"]
+  WEB --> WEB2["PocodeWebViewClient.kt (request interception, URL loading, errors)"]
+  WEB --> WEB3["PocodeWebChromeClient.kt (console, file picker, permissions)"]
   WEB --> WEB4["DownloadCoordinator.kt, DownloadNaming.kt (downloads out of the WebView)"]
   APP --> BR["bridge/"]
   BR --> BR1["AndroidBridge.kt (@JavascriptInterface methods)"]
@@ -345,7 +345,7 @@ flowchart TD
   RES --> XML["xml/"]
   XML --> X1["locales_config.xml (what android:localeConfig publishes to Android's per-app language picker)"]
   RES --> DRAW["drawable/"]
-  DRAW --> D1["ic_launcher.xml (VSCodroid icon)"]
+  DRAW --> D1["ic_launcher.xml (Pocode icon)"]
 
   ROOT --> ASSET["assets/"]
   ASSET --> AS1["vscode-reh/ (Code - OSS server, and the web client it serves)"]
@@ -687,7 +687,7 @@ path under `filesDir/saf-mirrors` and no `content://` URI is ever loaded. Restor
 video without a tap, and the flag is all or nothing, so a user who turns
 `mediaPreview.video.autoPlay` on gets nothing.
 
-Read `VSCodroidWebView.configure` for the live set. Three notes on what is **not** here:
+Read `PocodeWebView.configure` for the live set. Three notes on what is **not** here:
 
 - **No `userAgentString`.** Nothing in the app assigns one; the WebView reports Chromium's default.
 - **No `setSoftInputMode` call.** The resize behaviour comes from
@@ -733,7 +733,7 @@ it (`lastPageColor`): the windows of `SplashActivity` and `MainActivity` with th
 screen's text, the view and the "Starting server..." page. Under a light theme a cold start had been
 dark until the workbench painted, 2.3 s on the emulator, and the first launch after an update for
 the whole of setup. The system draws its starting window from a theme before any of the app runs, so
-while the colour is light it is pointed at `Theme.VSCodroid.LightStart` through
+while the colour is light it is pointed at `Theme.Pocode.LightStart` through
 `SplashScreen.setSplashScreenTheme`, which the system keeps for later launches, and back at the
 manifest's theme when it is dark. The system keeps that theme by its name and looks it up on each
 launch, falling back to the manifest's without an error when the name no longer resolves, and the
@@ -770,7 +770,7 @@ colour of its own gets no curtain, since a guessed dark one is a flash under a l
 another scheme goes to another app, and a path on the editor's own origin that is not the workbench
 is refused. The workbench itself is untouched by those, since its opener assigns `location.href`
 inside `withExpectedShutdown` with the shutdown handling disabled, so only the curtain is left, and
-over a screen that answers nothing for as long as it stands. `VSCodroidWebViewClient` says so
+over a screen that answers nothing for as long as it stands. `PocodeWebViewClient` says so
 through `onNavigationDeclined` whenever `shouldOverrideUrlLoading` takes a main-frame navigation
 (handed away, or refused), `MainActivity.liftLeaveCurtain` dispatches `vscodroid-navigation-declined`
 into the page, and the script lowers on it: on API 33 the curtain stood for 11 ms over a `mailto:`
@@ -790,7 +790,7 @@ the sources.
 ### 4.2 Crash Recovery
 
 ```kotlin
-// VSCodroidWebViewClient, and bootstrapClient() until that client is installed
+// PocodeWebViewClient, and bootstrapClient() until that client is installed
 override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
     Logger.e(tag, "Render process gone! didCrash=${detail.didCrash()}")
     onCrash()    // MainActivity.recreateWebView()
@@ -1651,7 +1651,7 @@ The row decides whether to show in one place, the inset listener installed by
 `ExtraKeyRow.setupWithRootView`, and shows only when all four hold: the soft keyboard
 is visible, the page has height to spare (`suppressedForHeight`), the user has not
 hidden it (`hiddenByUser`, which `MainActivity` persists under `extra_key_row_hidden`
-and flips through **VSCodroid: Toggle Extra Key Row**), and no character has been
+and flips through **Pocode: Toggle Extra Key Row**), and no character has been
 typed on a hardware keyboard since a finger last left the screen
 (`hiddenForHardwareKeyboard`, which is not persisted). Any new reason to hide it
 belongs in that decision rather than in a direct write to `visibility`, because the
@@ -1832,7 +1832,7 @@ Example rows, one per shape:
 
 ```
 0004 extHost worker|out/server-main.js|worker_thread Extension Host
-0011 walkthrough brand|out/nls.messages.js|Get Started with VSCodroid
+0011 walkthrough brand|out/nls.messages.js|Get Started with Pocode
 0022 editcontext pre-edit text|out/vs/code/browser/workbench/workbench.js x2|_previousEditContextText.substring(
 0010 moduleignore keep|-|edits build/.moduleignore, so its proof is the file surviving into the tree
 ```
@@ -2089,7 +2089,7 @@ vscodroid pkg update
 
 The design reuses the Termux package repository rather than hosting one: `arm64` deb packages and
 a standard dpkg `Packages` index, which is already what `scripts/lib/termux-packages.sh` resolves
-and what `scripts/verify-termux-index.sh` anchors to Termux's signing key. No VSCodroid package
+and what `scripts/verify-termux-index.sh` anchors to Termux's signing key. No Pocode package
 host exists.
 
 > **Constraint that shapes it**: on a Play install every binary the app installs has to arrive
@@ -2106,7 +2106,7 @@ host exists.
 ### 9.1 Version Scheme
 
 ```
-VSCodroid version: X.Y.Z
+Pocode version: X.Y.Z
   X = Major (breaking changes, new architecture)
   Y = Minor (new features, VS Code upstream update)
   Z = Patch (bug fixes, security patches)
@@ -2120,7 +2120,7 @@ Mapping to VS Code version:
 
 ### 9.2 Update Cadence
 
-- VS Code releases monthly → VSCodroid targets monthly upstream sync
+- VS Code releases monthly → Pocode targets monthly upstream sync
 - Patch releases as needed for critical bugs
 - Toolchain updates ride the release: the asset packs in the AAB and the ZIPs attached to the
   GitHub Release must be built from the same download, or the two delivery channels ship

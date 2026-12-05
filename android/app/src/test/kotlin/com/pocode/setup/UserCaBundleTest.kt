@@ -536,7 +536,7 @@ class UserCaBundleTest {
         override fun toString(): String = "certificateOf(${der?.size ?: "unreadable"})"
     }
 
-    /** A self-signed CA, `O=VSCodroid Test, CN=Test CA`, valid to 2036. */
+    /** A self-signed CA, `O=Pocode Test, CN=Test CA`, valid to 2036. */
     private fun realCertificate(): Certificate =
         CertificateFactory.getInstance("X.509").generateCertificate(
             Base64.getDecoder().decode(TEST_CA_DER).inputStream(),

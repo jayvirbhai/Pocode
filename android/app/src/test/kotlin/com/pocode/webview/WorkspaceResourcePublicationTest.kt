@@ -133,7 +133,7 @@ class WorkspaceResourcePublicationTest {
         mockResourceFileOpening()
 
         var members: List<String>? = listOf(projectA.path)
-        val client = VSCodroidWebViewClient(
+        val client = PocodeWebViewClient(
             allowedPort = { 41234 },
             resourceRules = ResourceRules.of(context),
             openFolder = { projectA.path },

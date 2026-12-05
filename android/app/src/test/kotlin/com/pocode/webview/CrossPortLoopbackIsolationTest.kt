@@ -134,11 +134,11 @@ class CrossPortLoopbackIsolationTest {
     private fun expectRedirectDocument(expectedTargetUrlEscaped: String) {
         val expectedBody = "<!doctype html>" +
             "<meta name=\"vscodroid-target\" content=\"$expectedTargetUrlEscaped\">" +
-            "<script>${VSCodroidWebViewClient.LOCALHOST_REDIRECT_SCRIPT}</script>" +
+            "<script>${PocodeWebViewClient.LOCALHOST_REDIRECT_SCRIPT}</script>" +
             "<noscript><meta http-equiv=\"refresh\" content=\"0;url=$expectedTargetUrlEscaped\"></noscript>"
         val expectedHeaders = mapOf(
             "Cache-Control" to "no-store",
-            "Content-Security-Policy" to VSCodroidWebViewClient.LOCALHOST_REDIRECT_CSP,
+            "Content-Security-Policy" to PocodeWebViewClient.LOCALHOST_REDIRECT_CSP,
             "Referrer-Policy" to "no-referrer",
             "X-Content-Type-Options" to "nosniff",
         )
@@ -173,7 +173,7 @@ class CrossPortLoopbackIsolationTest {
         } returns "REDIRECT_DOC_OK"
     }
 
-    private fun client(port: Int = EDITOR_PORT) = VSCodroidWebViewClient(
+    private fun client(port: Int = EDITOR_PORT) = PocodeWebViewClient(
         allowedPort = { port },
         resourceRules = noResourceRules(),
         openFolder = { null },
@@ -190,7 +190,7 @@ class CrossPortLoopbackIsolationTest {
         mockkStatic(ServiceWorkerController::class)
         every { ServiceWorkerController.getInstance() } returns controller
         mockkConstructor(ServiceWorkerClient::class)
-        VSCodroidWebViewClient.setupServiceWorkerInterception(
+        PocodeWebViewClient.setupServiceWorkerInterception(
             allowedPort = { port },
             resourceRoots = { emptyList() },
             sensitiveLocations = { emptyList() },
@@ -441,22 +441,22 @@ class CrossPortLoopbackIsolationTest {
     @Test
     fun `redirect script CSP hash matches SHA-256 of static script and never reads cookies`() {
         val digest = MessageDigest.getInstance("SHA-256")
-            .digest(VSCodroidWebViewClient.LOCALHOST_REDIRECT_SCRIPT.toByteArray(StandardCharsets.UTF_8))
+            .digest(PocodeWebViewClient.LOCALHOST_REDIRECT_SCRIPT.toByteArray(StandardCharsets.UTF_8))
         val expectedHash = Base64.getEncoder().encodeToString(digest)
         assertEquals(
             "default-src 'none'; script-src 'sha256-$expectedHash'; base-uri 'none'",
-            VSCodroidWebViewClient.LOCALHOST_REDIRECT_CSP,
+            PocodeWebViewClient.LOCALHOST_REDIRECT_CSP,
         )
         assertFalse(
-            VSCodroidWebViewClient.LOCALHOST_REDIRECT_CSP.contains("unsafe-inline"),
+            PocodeWebViewClient.LOCALHOST_REDIRECT_CSP.contains("unsafe-inline"),
             "redirect CSP must never allow unsafe-inline",
         )
         assertFalse(
-            VSCodroidWebViewClient.LOCALHOST_REDIRECT_SCRIPT.contains("cookie"),
+            PocodeWebViewClient.LOCALHOST_REDIRECT_SCRIPT.contains("cookie"),
             "redirect script must never access document.cookie",
         )
         assertTrue(
-            VSCodroidWebViewClient.LOCALHOST_REDIRECT_SCRIPT.contains("location.replace"),
+            PocodeWebViewClient.LOCALHOST_REDIRECT_SCRIPT.contains("location.replace"),
             "redirect script must navigate via location.replace",
         )
     }
@@ -495,7 +495,7 @@ class CrossPortLoopbackIsolationTest {
                 assertForbidden(c.shouldInterceptRequest(view, req), "WebView ipv4 alias '$host' port=$port")
                 assertForbidden(sw.shouldInterceptRequest(req), "SW ipv4 alias '$host' port=$port")
                 assertForbidden(
-                    VSCodroidWebViewClient.interceptCrossPortLoopback(req, EDITOR_PORT, allowDocumentRedirect = true),
+                    PocodeWebViewClient.interceptCrossPortLoopback(req, EDITOR_PORT, allowDocumentRedirect = true),
                     "helper ipv4 alias '$host' port=$port",
                 )
             }
@@ -526,7 +526,7 @@ class CrossPortLoopbackIsolationTest {
                 assertForbidden(c.shouldInterceptRequest(view, req), "WebView ipv6 alias '$host' port=$port")
                 assertForbidden(sw.shouldInterceptRequest(req), "SW ipv6 alias '$host' port=$port")
                 assertForbidden(
-                    VSCodroidWebViewClient.interceptCrossPortLoopback(req, EDITOR_PORT, allowDocumentRedirect = true),
+                    PocodeWebViewClient.interceptCrossPortLoopback(req, EDITOR_PORT, allowDocumentRedirect = true),
                     "helper ipv6 alias '$host' port=$port",
                 )
             }
@@ -564,7 +564,7 @@ class CrossPortLoopbackIsolationTest {
             assertNull(c.shouldInterceptRequest(view, req), "WebView falsely blocked '$host'")
             assertNull(sw.shouldInterceptRequest(req), "SW falsely blocked '$host'")
             assertNull(
-                VSCodroidWebViewClient.interceptCrossPortLoopback(req, EDITOR_PORT),
+                PocodeWebViewClient.interceptCrossPortLoopback(req, EDITOR_PORT),
                 "helper falsely blocked '$host'",
             )
         }
@@ -617,23 +617,23 @@ class CrossPortLoopbackIsolationTest {
             headers = mapOf("sec-fetch-mode" to "Navigate"),
         )
         assertRedirectDocument(
-            VSCodroidWebViewClient.interceptCrossPortLoopback(caseInsensitiveReq, EDITOR_PORT),
+            PocodeWebViewClient.interceptCrossPortLoopback(caseInsensitiveReq, EDITOR_PORT),
             "direct helper safe subframe GET",
         )
         assertForbidden(
-            VSCodroidWebViewClient.interceptCrossPortLoopback(
+            PocodeWebViewClient.interceptCrossPortLoopback(
                 caseInsensitiveReq, EDITOR_PORT, allowDocumentRedirect = false,
             ),
             "direct helper with document redirect disabled",
         )
         assertNull(
-            VSCodroidWebViewClient.interceptCrossPortLoopback(
+            PocodeWebViewClient.interceptCrossPortLoopback(
                 request(host = "127.0.0.1", port = EDITOR_PORT), EDITOR_PORT,
             ),
             "direct helper active editor port",
         )
         assertNull(
-            VSCodroidWebViewClient.interceptCrossPortLoopback(
+            PocodeWebViewClient.interceptCrossPortLoopback(
                 request(host = "localhost", port = 3000), EDITOR_PORT,
             ),
             "direct helper localhost",

@@ -145,7 +145,7 @@ private const val MAX_TRACKED_SIGN_INS = 32
  * that id with the same secret ([AuthTabWindow.register]), so a URL this app was
  * asked to open cannot choose which identities the relay accepts. Of the two
  * askers, [openExternalUrl] refuses a caller without the session token, and
- * `VSCodroidWebViewClient`'s `shouldOverrideUrlLoading`, which has no token to
+ * `PocodeWebViewClient`'s `shouldOverrideUrlLoading`, which has no token to
  * check, arms only for a main-frame navigation: the main frame is our own page,
  * while the other frames carry content this app does not vouch for.
  */
@@ -760,7 +760,7 @@ class AndroidBridge(
      * Opens a URL outside the editor. Any URL. Says whether it did.
      *
      * There is no allow-list, and its absence is the product decision rather than
-     * an omission. VSCodroid is a development environment: a link can point at a
+     * an omission. Pocode is a development environment: a link can point at a
      * LAN dev server on plain http, a private registry, a staging host, or a
      * scheme belonging to another tool on the device. A list of permitted shapes
      * refuses the work this app exists for, and it did -- `http://192.168.1.50:5173`
@@ -768,7 +768,7 @@ class AndroidBridge(
      * two routes had different rules and the workbench chooses the route: VS Code
      * sends "Open in Browser" through `window.open`, which `MainActivity` relays
      * to this method, while an ordinary link navigation reaches
-     * `VSCodroidWebViewClient.shouldOverrideUrlLoading`, which filtered nothing.
+     * `PocodeWebViewClient.shouldOverrideUrlLoading`, which filtered nothing.
      * Same click, same URL, two outcomes, one of them silent. Both routes now
      * refuse exactly one address, this app's own `vscodroid://callback`, for the
      * reason given at the refusal below; nothing else is judged on either.
@@ -1222,7 +1222,7 @@ class AndroidBridge(
 
     /**
      * The bug report [CrashReporter.generateBugReport] builds, which the bundled
-     * saf-bridge extension opens in an editor for **VSCodroid: Copy Bug Report**.
+     * saf-bridge extension opens in an editor for **Pocode: Copy Bug Report**.
      * Empty only when the session token is refused: a report always has its header.
      */
     @JavascriptInterface

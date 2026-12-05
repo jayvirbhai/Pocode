@@ -145,7 +145,7 @@ class ConnectionTokenLoggingTest {
             ).reasonPhrase
         } returns "PROXY200"
         Loopback(200).use { server ->
-            val response = VSCodroidWebViewClient.interceptCdnRequest(
+            val response = PocodeWebViewClient.interceptCdnRequest(
                 cdnRequest("abc123.vscode-cdn.net", "/stable/deadbeef/out/vs/workbench/workbench.js"),
                 server.port, { token }, emptyList(), emptyList(), { null },
             )
@@ -171,7 +171,7 @@ class ConnectionTokenLoggingTest {
     fun `the proxy does not log the token when the rewrite fails`() {
         val deadPort = ServerSocket(0, 0, InetAddress.getByName("127.0.0.1")).use { it.localPort }
 
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             cdnRequest("abc123.vscode-cdn.net", "/stable/deadbeef/out/vs/workbench/workbench.js"),
             deadPort, { token }, emptyList(), emptyList(), { null },
         )
@@ -195,7 +195,7 @@ class ConnectionTokenLoggingTest {
     fun `an https resource host is refused rather than forwarded`() {
         val deadPort = ServerSocket(0, 0, InetAddress.getByName("127.0.0.1")).use { it.localPort }
 
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             cdnRequest("https+example.test.vscode-resource.vscode-cdn.net", "/probe.txt"),
             deadPort, { token }, emptyList(), emptyList(), { null },
         )
@@ -236,7 +236,7 @@ class ConnectionTokenLoggingTest {
         // produce a WebResourceResponse, and its getters throw "not mocked" under the
         // stub android.jar -- the same limitation that made `resourceOutcome` a value
         // rather than a branch. The log is what distinguishes the two here.
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             cdnRequest("custom+authority.vscode-resource.vscode-cdn.net", "/some/asset.css"),
             deadPort, { token }, emptyList(), emptyList(), { null },
         )
@@ -261,7 +261,7 @@ class ConnectionTokenLoggingTest {
      */
     @Test
     fun `an unrewritable CDN URL is not reported with its query intact`() {
-        VSCodroidWebViewClient.interceptCdnRequest(
+        PocodeWebViewClient.interceptCdnRequest(
             cdnRequest("abc123.vscode-cdn.net", "/onlyonesegment", query = "tkn=$token"),
             41234, { token }, emptyList(), emptyList(), { null },
         )
@@ -278,7 +278,7 @@ class ConnectionTokenLoggingTest {
      */
     @Test
     fun `the page lifecycle callbacks do not log the token`() {
-        val client = VSCodroidWebViewClient(
+        val client = PocodeWebViewClient(
             allowedPort = { 41234 },
             resourceRules = noResourceRules(),
             openFolder = { null },
@@ -347,7 +347,7 @@ class ConnectionTokenLoggingTest {
         every { request.url } returns uri
         every { request.isForMainFrame } returns true
 
-        val client = VSCodroidWebViewClient(
+        val client = PocodeWebViewClient(
             allowedPort = { 41234 },
             resourceRules = noResourceRules(),
             openFolder = { null },
@@ -396,7 +396,7 @@ class ConnectionTokenLoggingTest {
      */
     @Test
     fun `a console message carrying the token is not logged with it`() {
-        val client = VSCodroidWebChromeClient(navigationIsOurs = { false }) { _ -> false }
+        val client = PocodeWebChromeClient(navigationIsOurs = { false }) { _ -> false }
 
         listOf(
             ConsoleMessage.MessageLevel.ERROR,
@@ -420,7 +420,7 @@ class ConnectionTokenLoggingTest {
     fun `console credentials are scrubbed from source and message at every level`() {
         val sourceSecret = "dummy-script-credential"
         val messageSecret = "dummy-console-credential"
-        val client = VSCodroidWebChromeClient(navigationIsOurs = { false }) { false }
+        val client = PocodeWebChromeClient(navigationIsOurs = { false }) { false }
         listOf(
             ConsoleMessage.MessageLevel.ERROR, ConsoleMessage.MessageLevel.WARNING,
             ConsoleMessage.MessageLevel.LOG, ConsoleMessage.MessageLevel.DEBUG, ConsoleMessage.MessageLevel.TIP,
@@ -448,7 +448,7 @@ class ConnectionTokenLoggingTest {
     @Test
     fun `redacting the log does not redact the page-loaded callback`() {
         var seen: String? = null
-        val client = VSCodroidWebViewClient(
+        val client = PocodeWebViewClient(
             allowedPort = { 41234 },
             resourceRules = noResourceRules(),
             openFolder = { null },

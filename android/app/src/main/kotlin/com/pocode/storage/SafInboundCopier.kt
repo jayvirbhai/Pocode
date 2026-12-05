@@ -1097,7 +1097,7 @@ internal fun SafSyncEngine.initialSyncHoldingMirror(
  * Deliberately not routed through [announceLost]. The set-aside copy is a candidate
  * for [uploadMirrorOnlyDocuments] in this same sync, so it usually reaches the device
  * folder a moment later, and the notice that seam owns says the opposite ("the only
- * copy is inside VSCodroid"). What tells the user is stronger than a toast anyway:
+ * copy is inside Pocode"). What tells the user is stronger than a toast anyway:
  * the file sits in the explorer beside the one it was set aside from. The
  * announcement is left to the upload, which fires it only when the copy really did
  * stay inside the app.

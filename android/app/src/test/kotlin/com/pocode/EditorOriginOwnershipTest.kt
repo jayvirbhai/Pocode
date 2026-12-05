@@ -12,7 +12,7 @@ import com.pocode.storage.SafStorageManager
 import com.pocode.util.Logger
 import com.pocode.webview.DownloadCoordinator
 import com.pocode.webview.SecretStorageKey
-import com.pocode.webview.VSCodroidWebViewClient
+import com.pocode.webview.PocodeWebViewClient
 import io.mockk.ConstantMatcher
 import io.mockk.EqMatcher
 import io.mockk.FunctionMatcher
@@ -59,9 +59,9 @@ class EditorOriginOwnershipTest {
         every { Logger.i(any(), any()) } just Runs
         every { Logger.w(any(), any(), any()) } just Runs
         every { Logger.e(any(), any()) } just Runs
-        mockkObject(VSCodroidWebViewClient.Companion)
+        mockkObject(PocodeWebViewClient.Companion)
         every {
-            VSCodroidWebViewClient.setupServiceWorkerInterception(any(), any(), any(), any(), any(), any(), any())
+            PocodeWebViewClient.setupServiceWorkerInterception(any(), any(), any(), any(), any(), any(), any())
         } just Runs
         server = ServerSocket(0, 0, InetAddress.getByName("127.0.0.1"))
         address = "http://127.0.0.1:${server.localPort}/"

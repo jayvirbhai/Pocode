@@ -741,7 +741,7 @@ class FirstRunSetup(
      * directory, for encrypted f2fs) was checked against one measurement taken by hand, and what it
      * asks for moves with every pin. Every first run is a measurement of it, on a filesystem this
      * project does not have in its test devices, and the line below is how one is read off a
-     * device: it names the filesystem and goes to logcat (`adb logcat -s VSCodroid.FirstRunSetup`),
+     * device: it names the filesystem and goes to logcat (`adb logcat -s Pocode.FirstRunSetup`),
      * which Copy Bug Report does not carry. [before] is the free space the pre-flight read, after
      * its cache reclaim, and what is read here is a device that other apps were also writing to,
      * so a run that wrote less than [MEASURABLE_PAYLOAD_BYTES] says nothing and is not reported.

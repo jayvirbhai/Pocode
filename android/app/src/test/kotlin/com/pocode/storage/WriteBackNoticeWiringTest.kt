@@ -145,7 +145,7 @@ class WriteBackNoticeWiringTest {
     /**
      * The inbound direction, which is the one where the wording matters most and the
      * one a shared seam would have got wrong: these documents are on the device and did
-     * not reach the editor, so "the only copy is inside VSCodroid" is the opposite of
+     * not reach the editor, so "the only copy is inside Pocode" is the opposite of
      * true for them. Running out of room is its own wording again, because that one the
      * user can act on.
      *

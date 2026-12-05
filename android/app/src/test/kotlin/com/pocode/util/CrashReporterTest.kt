@@ -408,7 +408,7 @@ class CrashReporterTest {
                     "Thread: main (id=1)\n\n" +
                     "java.io.IOException: GET " +
                     "http://127.0.0.1:41234/vscode-remote-resource?tkn=$token failed\n" +
-                    "\tat com.pocode.webview.VSCodroidWebViewClient.proxy(VSCodroidWebViewClient.kt:554)\n"
+                    "\tat com.pocode.webview.PocodeWebViewClient.proxy(PocodeWebViewClient.kt:554)\n"
             )
             // Without this the test would be green against a report that simply
             // never reached the crash log, which is the failure it exists to rule out.
@@ -428,7 +428,7 @@ class CrashReporterTest {
             )
             assertTrue(
                 report.contains(
-                    "at com.pocode.webview.VSCodroidWebViewClient.proxy(VSCodroidWebViewClient.kt:554)"
+                    "at com.pocode.webview.PocodeWebViewClient.proxy(PocodeWebViewClient.kt:554)"
                 ),
                 "this is the only diagnostic channel there is; the trace has to survive:\n$report",
             )

@@ -39,10 +39,10 @@ import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 
 /**
- * Real Android WebView verification of [VSCodroidWebViewClient.interceptCrossPortLoopback].
+ * Real Android WebView verification of [PocodeWebViewClient.interceptCrossPortLoopback].
  *
- * Exercises the production [VSCodroidWebView.configure] settings (leaving third-party
- * cookies disabled) and a three-level frame tree mirroring VSCodroid's extension webviews
+ * Exercises the production [PocodeWebView.configure] settings (leaving third-party
+ * cookies disabled) and a three-level frame tree mirroring Pocode's extension webviews
  * (`http://127.0.0.1:<editorPort>` -> `https://test-webview.vscode-cdn.net` -> subframe
  * targeting `http://127.0.0.1:<otherPort>`). Proves on a real Chromium WebView that:
  * - the SHA-256-CSP redirect script preserves `#fragment` values (including special
@@ -566,7 +566,7 @@ class CrossPortLoopbackWebViewTest {
                 scenario.onActivity { activity ->
                     val view = WebView(activity)
                     webView = view
-                    VSCodroidWebView.configure(view)
+                    PocodeWebView.configure(view)
                     onWebViewConfigured?.invoke(view)
                     if (!javaScriptEnabled) {
                         view.settings.javaScriptEnabled = false
@@ -581,7 +581,7 @@ class CrossPortLoopbackWebViewTest {
                             if (uri?.host == "127.0.0.1" && uri.port == otherPort) {
                                 onInterceptedCrossPort?.invoke(request)
                             }
-                            VSCodroidWebViewClient.interceptCrossPortLoopback(request, editorPort)?.let { return it }
+                            PocodeWebViewClient.interceptCrossPortLoopback(request, editorPort)?.let { return it }
                             if (uri?.host == "test-webview.vscode-cdn.net" && uri.path == "/host.html") {
                                 return WebResourceResponse(
                                     "text/html",

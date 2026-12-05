@@ -54,7 +54,7 @@ import org.junit.jupiter.params.provider.CsvSource
 class TlsFailureNoticeTest {
 
     private lateinit var view: WebView
-    private lateinit var client: VSCodroidWebViewClient
+    private lateinit var client: PocodeWebViewClient
 
     /** Every refusal the client announced, in order. */
     private val announced = mutableListOf<TlsFailure>()
@@ -69,7 +69,7 @@ class TlsFailureNoticeTest {
 
         view = mockk(relaxed = true)
 
-        client = VSCodroidWebViewClient(
+        client = PocodeWebViewClient(
             allowedPort = { 13337 },
             resourceRules = noResourceRules(),
             openFolder = { null },

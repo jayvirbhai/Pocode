@@ -346,7 +346,7 @@ internal class ToolchainHttpDownloader(private val manager: ToolchainManager) {
                 conn.connectTimeout = HTTP_TIMEOUT_MS
                 conn.readTimeout = HTTP_TIMEOUT_MS
                 conn.instanceFollowRedirects = false
-                conn.setRequestProperty("User-Agent", "VSCodroid")
+                conn.setRequestProperty("User-Agent", "Pocode")
                 conn.setRequestProperty("Accept-Encoding", "identity")
                 requestHeaders.forEach { (name, value) -> conn.setRequestProperty(name, value) }
 
@@ -473,7 +473,7 @@ internal class ToolchainHttpDownloader(private val manager: ToolchainManager) {
                 conn.readTimeout = HTTP_TIMEOUT_MS
                 conn.instanceFollowRedirects = false
                 conn.requestMethod = "HEAD"
-                conn.setRequestProperty("User-Agent", "VSCodroid")
+                conn.setRequestProperty("User-Agent", "Pocode")
                 val code = conn.responseCode
                 val location = if (code in 300..399) conn.getHeaderField("Location") else null
                 location?.let { releaseTagFromLocation(it) }?.let { pinnedAssetUrl(zipUrl, it) }
@@ -523,7 +523,7 @@ internal class ToolchainHttpDownloader(private val manager: ToolchainManager) {
             conn.readTimeout = HTTP_TIMEOUT_MS
             conn.instanceFollowRedirects = false
             conn.requestMethod = "HEAD"
-            conn.setRequestProperty("User-Agent", "VSCodroid")
+            conn.setRequestProperty("User-Agent", "Pocode")
             conn.responseCode in 200..399
         } finally {
             clearActiveConnection(download, conn)

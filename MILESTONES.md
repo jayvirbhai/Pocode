@@ -1,4 +1,4 @@
-# VSCodroid: Development Milestones
+# Pocode: Development Milestones
 
 ## Overview
 
@@ -41,7 +41,7 @@ M6 (Release)   → Play Store release
 
 1. **Setup Android project**
    - [x] New Kotlin Android project (Gradle, minSdk 33, targetSdk 36)
-   - [x] MainActivity with WebView (`VSCodroidWebView` configuration)
+   - [x] MainActivity with WebView (`PocodeWebView` configuration)
    - [x] SplashActivity for first-run extraction
 
 2. **Cross-compile Node.js for ARM64 Android**
@@ -107,7 +107,7 @@ M6 (Release)   → Play Store release
    > name belong to that milestone rather than to the tree.
 
    - [x] Download pre-built VS Code Server (vscode-reh) for Linux ARM64
-   - [x] Apply VSCodroid branding patch (`patches/code-server/product.diff`)
+   - [x] Apply Pocode branding patch (`patches/code-server/product.diff`)
    - [x] Branding covers: nameShort, nameLong, applicationName, dataFolderName, Open VSX gallery, telemetry off
 
 2. **Bundle VS Code server in APK**
@@ -196,7 +196,7 @@ M6 (Release)   → Play Store release
    - [x] WebView viewport resizes when keyboard appears
    - [x] Cursor scrolls into view via VS Code's built-in behavior
 
-3. **Touch optimization** (`VSCodroidWebView.kt`)
+3. **Touch optimization** (`PocodeWebView.kt`)
    - [x] Disable WebView zoom (`setSupportZoom(false)`, `textZoom = 100`)
    - [x] Long-press handled via WebView settings (`isLongClickable = false`)
    - [x] Touch scroll behavior via WebView defaults
@@ -220,13 +220,13 @@ M6 (Release)   → Play Store release
    - [x] `GestureTrackpad` has a `contentDescription`, `R.string.trackpad_description` ("Arrow key trackpad. Drag to move cursor.")
    - [x] Button min height enforced by ExtraKeyRow layout
 
-8. **Android Intent: "Open with VSCodroid"** (`AndroidManifest.xml`) **- withdrawn, see below**
+8. **Android Intent: "Open with Pocode"** (`AndroidManifest.xml`) **- withdrawn, see below**
    - [ ] ~~Intent filter registered for broad code file types (text/\*, application/json, etc.)~~ **withdrawn**
    - [ ] ~~File reception handled in `MainActivity.handleOpenFileIntent()`~~ **never existed; see the note below**
 
    > **This no longer ships, and must not be restored as written.** The filters advertised this app
    > for about twenty source-file extensions and nothing ever opened one: the receiving hook had no
-   > consumer, so choosing VSCodroid from "Open with" brought up the editor on the default folder
+   > consumer, so choosing Pocode from "Open with" brought up the editor on the default folder
    > with no file and no message. `handleOpenFileIntent()` is named above but exists in no commit;
    > it was only ever written down here.
    >
@@ -237,7 +237,7 @@ M6 (Release)   → Play Store release
    > Folders still open through the SAF picker, which has the sync engine that makes write-back
    > work. `AndroidManifest.xml` carries this reasoning where the filters used to sit.
 
-9. **Crash recovery** (`VSCodroidWebViewClient.kt`, `MainActivity.kt`)
+9. **Crash recovery** (`PocodeWebViewClient.kt`, `MainActivity.kt`)
    - [x] `onRenderProcessGone`: calls `recreateWebView()` (removes crashed WebView, creates new, re-setups, reloads VS Code)
    - [x] Node.js death: auto-restart via `NodeService` + foreground service (`ProcessManager`)
    - [x] `onTrimMemory`: writes memory pressure file + notifies JS via `window.__vscodroid?.onLowMemory?.(level)`
@@ -246,10 +246,10 @@ M6 (Release)   → Play Store release
 
 - [x] Can comfortably type code using soft keyboard + Extra Key Row (multi-page with GestureTrackpad)
 - [x] Ctrl+S, Ctrl+P, Ctrl+Shift+P work via Extra Key Row modifier interceptor
-- [x] Copy/paste works between VSCodroid and other apps (`ClipboardBridge`)
+- [x] Copy/paste works between Pocode and other apps (`ClipboardBridge`)
 - [x] App works in portrait, landscape, split-screen
 - [x] Accessibility: contentDescription on all Extra Key Row controls + GestureTrackpad
-- [x] "Open with VSCodroid" works from file manager (intent filter registered) **- withdrawn, see item 8**
+- [x] "Open with Pocode" works from file manager (intent filter registered) **- withdrawn, see item 8**
 - [x] App recovers from WebView crash (`recreateWebView`) and Node.js death (auto-restart)
 
 ### Estimated Effort: 2-3 weeks
@@ -288,7 +288,7 @@ M6 (Release)   → Play Store release
 4. **Pre-bundled extensions** (`FirstRunSetup.extractBundledExtensions`)
    - [x] 4 marketplace extensions bundled offline in `assets/extensions/`:
      - ESLint, Prettier, Python, Tailwind CSS
-   - [x] 5 custom VSCodroid extensions:
+   - [x] 5 custom Pocode extensions:
      - `vscodroid.vscodroid-welcome-1.9.6`, welcome tab with quick actions
      - `vscodroid.vscodroid-saf-bridge-1.12.7`, SAF storage integration
      - `vscodroid.vscodroid-process-monitor-1.4.7`, phantom process monitoring
@@ -342,7 +342,7 @@ M6 (Release)   → Play Store release
    - [x] `onTrimMemory` handler: writes memory pressure file + notifies VS Code JS layer
    - [x] WebView data directory isolated via `WebView.setDataDirectorySuffix("vscodroid")`
 
-3. **Startup time optimization** (`VSCodroidApp.kt`, `SplashActivity.kt`)
+3. **Startup time optimization** (`PocodeApp.kt`, `SplashActivity.kt`)
    - [x] WebView pre-warm in `Application.onCreate`: creates and destroys throwaway WebView to trigger Chromium library preload (~200-400ms savings)
    - [x] `CrashReporter.init(this)` initialized in Application
    - [x] Node.js server starts during `SplashActivity` extraction
@@ -427,7 +427,7 @@ M6 (Release)   → Play Store release
 
 4. **Language Picker UI** (`SplashActivity.kt`, `ToolchainActivity.kt`, `ToolchainPickerAdapter.kt`)
    - [x] First-run UI: "What do you code in?" with language checkboxes (`SplashActivity.showToolchainPicker()`, `layout_toolchain_picker.xml`)
-   - [x] Toolchains screen for adding/removing languages post-install (`ToolchainActivity` with MANAGER mode, `activity_toolchain.xml`). Reached by long-pressing the launcher icon and choosing **Manage toolchains** (`SplashActivity.publishToolchainShortcut()`), or from the Command Palette entry **VSCodroid: Manage Toolchains**, which the bundled SAF bridge extension sends as the `openToolchainSettings` bridge command; there is no Settings entry and the activity is not exported
+   - [x] Toolchains screen for adding/removing languages post-install (`ToolchainActivity` with MANAGER mode, `activity_toolchain.xml`). Reached by long-pressing the launcher icon and choosing **Manage toolchains** (`SplashActivity.publishToolchainShortcut()`), or from the Command Palette entry **Pocode: Manage Toolchains**, which the bundled SAF bridge extension sends as the `openToolchainSettings` bridge command; there is no Settings entry and the activity is not exported
    - [x] Download progress UI, error handling, retry (`SplashActivity.startDownloads()`, `layout_toolchain_progress.xml`, `Action.RETRY/CANCEL`)
    - [x] Size display per toolchain before download (`ToolchainPickerAdapter` shows `~${formatSize(info.estimatedSize)}`)
 
@@ -463,7 +463,7 @@ _Ordered by dependency: fix bugs → verify features → harden → brand → sh
 
 1. **Stability & auth fixes** _(discovered during device testing)_
    - [x] Extension OAuth callback relay: Chrome Custom Tabs → Android Intent → WebView (`vscodroid://callback`)
-   - [x] Persist extension secrets across app restarts: the workbench's `LocalStorageSecretStorageProvider`, switched on by the `vscode-secret-key-path` cookie, with its key answered by `VSCodroidWebViewClient`. The first attempt, patching `isEncryptionAvailable()` → `true` (0007), never took effect: `BrowserSecretStorageService` passes `useInMemoryStorage=true`, so `isEncryptionAvailable()` is never read, and without an embedder provider its secrets stay in memory
+   - [x] Persist extension secrets across app restarts: the workbench's `LocalStorageSecretStorageProvider`, switched on by the `vscode-secret-key-path` cookie, with its key answered by `PocodeWebViewClient`. The first attempt, patching `isEncryptionAvailable()` → `true` (0007), never took effect: `BrowserSecretStorageService` passes `useInMemoryStorage=true`, so `isEncryptionAvailable()` is never read, and without an embedder provider its secrets stay in memory
    - [x] White screen on app reopen: `isServerHealthy()` (synchronous HTTP) threw `NetworkOnMainThreadException` on the main thread when reconnecting to an already-running server. The activity now asks `NodeService.isServerReady()`, which reports what the health probe already found and costs no I/O. Do not read this as an endorsement of a process-liveness check: the wrapper that first replaced it forwarded `Process.isAlive`, which is true from the moment the process is spawned and for the whole of a post-crash restart, so navigating on it points the WebView at a port with nothing listening. That wrapper is gone, and `ServerReadinessCallSiteTest` fails the build if it comes back
    - [x] Mobile menu CSS: touch-friendly hamburger dropdown (44px touch targets, 14px font, 280px min-width) appended to workbench.css
    - [x] Keyboard/ExtraKeyRow positioning: fix double-compensation (adjustResize + bottomMargin). Switch to edge-to-edge (`setDecorFitsSystemWindows=false`) with manual insets padding for consistent behavior on Android 13-16
@@ -494,7 +494,7 @@ _Order: audit code → configure release build → test on devices → validate 
    - [x] Validate that every `@JavascriptInterface` method checks the session token (`BridgeTokenUniformityTest` fails the build if one is added without it)
    - [x] Decided against a URL allowlist, and removed the one that existed: this is a development tool, so any protocol and any address must open, including a wrong one. It had refused `http://192.168.1.x:PORT`, a LAN dev server, the most ordinary thing the product is for. `UrlAllowlistWiringTest` now pins the absence so a filter cannot return unnoticed
    - [x] Decided against restricting cleartext, for the same reason: a dev server answers over plain HTTP at whatever address the device's network gives it, and `network-security-config` matches hostnames only; it can spell neither CIDR nor an address unknown at build time
-   - [x] Exact host matching keeps the WebView inside its own origin: `VSCodroidWebViewClient.isLocalhost` compares `uri.host` against `127.0.0.1`/`localhost` and requires the allocated port, so `localhost.evil.com` is handed to the browser instead of being served as if it were the local server, which would put a remote page inside the origin holding the session token. Still in force, and deliberately NOT a URL filter: it decides which navigations the WebView keeps, not which addresses may be opened
+   - [x] Exact host matching keeps the WebView inside its own origin: `PocodeWebViewClient.isLocalhost` compares `uri.host` against `127.0.0.1`/`localhost` and requires the allocated port, so `localhost.evil.com` is handed to the browser instead of being served as if it were the local server, which would put a remote page inside the origin holding the session token. Still in force, and deliberately NOT a URL filter: it decides which navigations the WebView keeps, not which addresses may be opened
    - [x] Execute bits on extracted files, with the limit stated rather than ticked. Nothing written by Kotlin grants execute except two bounded owner-only setters (`FirstRunSetup` for `usr/lib/git-core`, `ToolchainManager` for the paths a toolchain manifest lists); every other write lands with no execute at all, and the toolchain ZIP unpacker discards the archive's modes rather than applying them. The server does not: `vscode-reh`'s VSIX unpacker derives a mode from the entry's external attributes and carries the owner, group AND other triads, so a marketplace extension shipped 0755 lands 0755 under `home/.vscodroid/extensions/`. "Owner-only" is therefore not a property of the whole tree. It costs nothing today (SELinux refuses `execve` under `filesDir` whatever the mode, which is why binaries ship in `nativeLibraryDir`), but nothing asserts on the bits either: `ExecutableRepairTest` checks `canExecute()`, which cannot tell 0700 from 0755, so 0700 and 0755 take the same branch everywhere. The blindness is in the predicate, not in the coverage: the suite exercises `markExecutablesIn`, the repair pass for toolchains left behind by an OLDER version, and that path is live. No guard is proposed for the bits themselves: nothing in production branches on a mode, so a test pinning owner-only would have to be maintained forever to prevent a non-event
 
 5. **Release build & signing**
@@ -538,7 +538,7 @@ _Order: audit code → configure release build → test on devices → validate 
 #### Phase 3: Branding & Store Presence
 
 8. **Branding**
-   - [x] Design VSCodroid icon/logo (original, not VS Code's): Android bot + VS Code X mark
+   - [x] Design Pocode icon/logo (original, not VS Code's): Android bot + VS Code X mark
    - [x] Adaptive icon for Android 13+ (foreground + background layers)
    - [x] App screenshots for Play Store (5 screenshots: welcome, terminal, code editor, extensions, explorer)
    - [x] Feature graphic (1024x500): blue gradient with logo and feature highlights
@@ -567,7 +567,7 @@ _Order: audit code → configure release build → test on devices → validate 
 #### Phase 4: Ship
 
 12. **Play Store listing** _(requires Google Play Developer account)_
-    - [x] Title: "VSCodroid"
+    - [x] Title: "Pocode"
     - [x] Short description + full description with feature list
     - [x] Screenshots: phone + tablet (from task 8)
     - [x] Category: Developer Tools
@@ -648,7 +648,7 @@ Features planned for after Play Store launch, prioritized by user demand.
 - Lightweight CLI for installing additional tools from Termux repository (2000+ packages)
 - `vscodroid pkg install <package>`: download, extract, configure PATH
 - `vscodroid pkg list` / `vscodroid pkg remove <package>` / `vscodroid pkg search <query>`
-- Curated installer UI inside VSCodroid (not just terminal-based)
+- Curated installer UI inside Pocode (not just terminal-based)
 - Targets: PHP, Perl, Lua, and other tools beyond bundled/on-demand toolchains
 
 ### Additional On-demand Toolchains

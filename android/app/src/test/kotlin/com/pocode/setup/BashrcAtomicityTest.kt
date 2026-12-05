@@ -55,7 +55,7 @@ class BashrcAtomicityTest {
 
     /** The v1.0.0 prompt shape: no versioned markers, `PS1` left empty. */
     private val legacyBashrc = """
-        # VSCodroid bash configuration
+        # Pocode bash configuration
         # Prompt via PROMPT_COMMAND
         __vscodroid_prompt() {
             echo -n "${'$'}PWD ${'$'} "
@@ -860,7 +860,7 @@ __vscodroid_pip_note() {
     fun `a bashrc cut off after our header is cleared and written again`() {
         // The other shape an interrupted write leaves: our first line, and then
         // nothing that should have followed it.
-        bashrc.writeText("# VSCodroid bash configuration\n# >>> vscodroid prompt")
+        bashrc.writeText("# Pocode bash configuration\n# >>> vscodroid prompt")
 
         FirstRunSetup(context).repairTruncatedSetupFiles()
 
@@ -890,7 +890,7 @@ __vscodroid_pip_note() {
     fun `a plausible-looking partial file is left alone and not guessed at`() {
         // Has our header AND the export, so nothing here can tell it from a
         // complete file that the user later trimmed. Left as it is, on purpose.
-        val partial = "# VSCodroid bash configuration\nexport PROJECTS_DIR='/data/projects'\n"
+        val partial = "# Pocode bash configuration\nexport PROJECTS_DIR='/data/projects'\n"
         bashrc.writeText(partial)
 
         FirstRunSetup(context).repairTruncatedSetupFiles()

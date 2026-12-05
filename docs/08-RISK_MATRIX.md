@@ -1,6 +1,6 @@
 # Risk Assessment & Mitigation Plan
 
-**Project**: VSCodroid
+**Project**: Pocode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 
@@ -55,7 +55,7 @@
 
 | ID | Risk | Prob | Impact | Score | Category |
 |----|------|------|--------|-------|----------|
-| L01 | **Microsoft trademark** claim against "VSCodroid" name | 2 | 4 | **8** | Medium |
+| L01 | **Microsoft trademark** claim against "Pocode" name | 2 | 4 | **8** | Medium |
 | L02 | **Open VSX registry** goes down or changes API | 1 | 3 | **3** | Low |
 | L03 | **License compliance** issue with bundled software | 1 | 4 | **4** | Low |
 
