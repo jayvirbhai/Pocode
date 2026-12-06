@@ -199,7 +199,7 @@ https://github.com/jayvirbhai/Pocode
 
 If you have questions about this privacy policy, please contact us at:
 
-- **Email**: yudhi@rmyndharis.com
+- **Email**: jayvirlabs@gmail.com
 - **GitHub Issues**: https://github.com/jayvirbhai/Pocode/issues
 
 ---
