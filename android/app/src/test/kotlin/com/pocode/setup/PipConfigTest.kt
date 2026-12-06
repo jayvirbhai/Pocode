@@ -120,7 +120,7 @@ class PipConfigTest {
      */
     @Test
     fun `the page named is the one for the bundled interpreter`() {
-        assertEquals("https://rmyndharis.github.io/VSCodroid/wheels/3.14/wheels.html", url)
+        assertEquals("https://jayvirbhai.github.io/Pocode/wheels/3.14/wheels.html", url)
     }
 
     /** What a first write cut short by power loss leaves; skipping it would be forever. */
