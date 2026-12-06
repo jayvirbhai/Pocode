@@ -11,12 +11,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rmyndharis/VSCodroid/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/rmyndharis/VSCodroid/build.yml?style=flat-square&logo=github&label=CI" alt="CI"></a>
-  <a href="https://github.com/rmyndharis/VSCodroid/releases"><img src="https://img.shields.io/github/v/release/rmyndharis/VSCodroid?style=flat-square&logo=github" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/rmyndharis/VSCodroid?style=flat-square" alt="License"></a>
-  <a href="https://github.com/rmyndharis/VSCodroid/stargazers"><img src="https://img.shields.io/github/stars/rmyndharis/VSCodroid?style=flat-square&logo=github" alt="Stars"></a>
-  <a href="https://github.com/rmyndharis/VSCodroid/issues"><img src="https://img.shields.io/github/issues/rmyndharis/VSCodroid?style=flat-square" alt="Issues"></a>
-  <a href="https://buymeacoffee.com/rmyndharis"><img src="https://img.shields.io/badge/Buy_Me_a_Coffee-support-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+  <a href="https://github.com/jayvirbhai/Pocode/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/jayvirbhai/Pocode/build.yml?style=flat-square&logo=github&label=CI" alt="CI"></a>
+  <a href="https://github.com/jayvirbhai/Pocode/releases"><img src="https://img.shields.io/github/v/release/jayvirbhai/Pocode?style=flat-square&logo=github" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/jayvirbhai/Pocode?style=flat-square" alt="License"></a>
+  <a href="https://github.com/jayvirbhai/Pocode/stargazers"><img src="https://img.shields.io/github/stars/jayvirbhai/Pocode?style=flat-square&logo=github" alt="Stars"></a>
+  <a href="https://github.com/jayvirbhai/Pocode/issues"><img src="https://img.shields.io/github/issues/jayvirbhai/Pocode?style=flat-square" alt="Issues"></a>
 </p>
 
 <p align="center">
@@ -195,7 +194,7 @@ flowchart TD
 3. Pick your languages (Ruby, Java 25, C/C++). They install automatically.
 4. Start coding. Editor, terminal, and tools are ready.
 
-> You can also download APKs directly from [GitHub Releases](https://github.com/rmyndharis/VSCodroid/releases).
+> You can also download APKs directly from [GitHub Releases](https://github.com/jayvirbhai/Pocode/releases).
 
 ### What's Included
 
@@ -221,7 +220,7 @@ separate workflow and fetched as a verified tarball by `scripts/fetch-vscode-oss
 
 ```bash
 # Clone the repository
-git clone https://github.com/rmyndharis/VSCodroid.git
+git clone https://github.com/jayvirbhai/Pocode.git
 cd Pocode
 
 # Build the Android app
@@ -287,7 +286,7 @@ We welcome contributions in code, docs, testing, UX feedback, and bug reports. I
 
 ```bash
 # Get started
-git clone https://github.com/rmyndharis/VSCodroid.git
+git clone https://github.com/jayvirbhai/Pocode.git
 cd Pocode
 
 # Read the contributing guide for setup details
@@ -298,8 +297,8 @@ Please read our [Contributing Guide](CONTRIBUTING.md) before submitting a Pull R
 
 Quick links:
 
-- 🐛 [Report a Bug](https://github.com/rmyndharis/VSCodroid/issues/new?template=bug_report.yml)
-- 💡 [Request a Feature](https://github.com/rmyndharis/VSCodroid/issues/new?template=feature_request.yml)
+- 🐛 [Report a Bug](https://github.com/jayvirbhai/Pocode/issues/new?template=bug_report.yml)
+- 💡 [Request a Feature](https://github.com/jayvirbhai/Pocode/issues/new?template=feature_request.yml)
 - 📖 [Documentation](docs/)
 
 ## 📚 Documentation
@@ -321,7 +320,7 @@ Quick links:
 | [Glossary](docs/11-GLOSSARY.md)                                              | Terms and definitions                                      |
 | [Implementation Plan](docs/12-IMPLEMENTATION_PLAN.md)                        | Week-by-week task breakdown with dependencies              |
 | [Third-Party Attribution](NOTICE.md)                                         | Licenses for all bundled software                          |
-| [Privacy Policy](https://rmyndharis.github.io/VSCodroid/privacy-policy.html) | Data collection and privacy practices                      |
+| [Privacy Policy](https://jayvirbhai.github.io/Pocode/privacy-policy.html) | Data collection and privacy practices                      |
 
 ## 🔒 Security
 
@@ -336,13 +335,12 @@ The bundled editor server is built from the MIT-licensed [Code - OSS](https://gi
 - "Visual Studio Code" and "VS Code" are trademarks of Microsoft.
 - Uses [Open VSX](https://open-vsx.org) extension registry, not Microsoft Marketplace.
 - See [NOTICE.md](NOTICE.md) for third-party attribution.
-- See [Privacy Policy](https://rmyndharis.github.io/VSCodroid/privacy-policy.html) for data practices.
+- See [Privacy Policy](https://jayvirbhai.github.io/Pocode/privacy-policy.html) for data practices.
 
 ## ☕ Support
 
 Pocode is free and open source. If it helps you code on the go, you can support its development by buying me a coffee.
 
-<a href="https://buymeacoffee.com/rmyndharis"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"/></a>
 
 ## 📄 License
 
@@ -353,10 +351,10 @@ That licence does not extend to the third-party components Pocode downloads or b
 ---
 
 <p align="center">
-  <a href="https://github.com/rmyndharis/VSCodroid/issues">🐛 Issues</a> •
-  <a href="https://github.com/rmyndharis/VSCodroid/releases">📦 Releases</a>
+  <a href="https://github.com/jayvirbhai/Pocode/issues">🐛 Issues</a> •
+  <a href="https://github.com/jayvirbhai/Pocode/releases">📦 Releases</a>
 </p>
 
 <p align="center">
-  Made with ❤️ for mobile developers everywhere by Yudhi Armyndharis & VSCodroid Community
+  Made with ❤️ for mobile developers everywhere. Pocode is a fork of VSCodroid by Yudhi Armyndharis.
 </p>

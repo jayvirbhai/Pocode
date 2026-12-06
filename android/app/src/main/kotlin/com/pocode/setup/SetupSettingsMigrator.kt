@@ -1284,7 +1284,7 @@ private fun rootBraceIndex(content: String): Int {
  * holding it is withdrawn, whatever `make_latest` said when it was created.
  */
 internal fun wheelhouseUrl(pythonMinor: String) =
-    "https://rmyndharis.github.io/VSCodroid/wheels/$pythonMinor/wheels.html"
+    "https://jayvirbhai.github.io/Pocode/wheels/$pythonMinor/wheels.html"
 
 
 /** First line of the pip.conf this app owns; a file without it is the user's. */

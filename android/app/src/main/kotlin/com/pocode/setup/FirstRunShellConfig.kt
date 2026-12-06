@@ -1613,7 +1613,7 @@ __pocode_pip_explain() {
     if [ -n "${'$'}__tk" ]; then
         echo "pocode: tkinter and turtle are not included, and pip cannot add them;" >&2
         echo "pocode: 'tk' on PyPI is an unrelated package." >&2
-        echo "vscodroid: https://rmyndharis.github.io/VSCodroid/guide.html#python-packages-written-in-c" >&2
+        echo "vscodroid: https://jayvirbhai.github.io/Pocode/guide.html#python-packages-written-in-c" >&2
     fi
     [ "${'$'}__status" -eq 0 ] && return 0
     [ -n "${'$'}{__POCODE_PIP_NOTED-}" ] && return 0
@@ -1622,7 +1622,7 @@ __pocode_pip_explain() {
     echo "pocode: a package failed to build. Native builds may need the optional C/C++ toolchain" >&2
     echo "pocode: and Android-compatible dependencies, or a compatible prebuilt wheel." >&2
     echo "pocode: Check pip's error output for the cause." >&2
-    echo "vscodroid: https://rmyndharis.github.io/VSCodroid/guide.html#python-packages-written-in-c" >&2
+    echo "vscodroid: https://jayvirbhai.github.io/Pocode/guide.html#python-packages-written-in-c" >&2
 }
 """
 

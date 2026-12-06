@@ -635,7 +635,7 @@ Pocode is built using the Android SDK and NDK provided by Google.
 
 ## Google Play Asset Delivery
 
-On Play Store installs, on-demand toolchain packs (Ruby, Java, C/C++, Codex) are delivered via Google Play Asset Delivery, a feature of Google Play. On installs that did not come from the Play Store, the same packs are downloaded as ZIPs from this project's GitHub Releases (https://github.com/rmyndharis/VSCodroid/releases), which the terms below do not govern.
+On Play Store installs, on-demand toolchain packs (Ruby, Java, C/C++, Codex) are delivered via Google Play Asset Delivery, a feature of Google Play. On installs that did not come from the Play Store, the same packs are downloaded as ZIPs from this project's GitHub Releases (https://github.com/jayvirbhai/Pocode/releases), which the terms below do not govern.
 
 - **Terms**: https://play.google.com/about/developer-distribution-agreement.html
 
@@ -820,8 +820,8 @@ All other trademarks are the property of their respective owners. The use of the
 For questions about licenses, trademarks, or legal notices:
 
 - **Email**: yudhi@rmyndharis.com
-- **GitHub**: https://github.com/rmyndharis/VSCodroid
+- **GitHub**: https://github.com/jayvirbhai/Pocode
 
 ---
 
-_This document was last updated on December 5, 2026._
+_This document was last updated on December 6, 2026._
