@@ -819,7 +819,7 @@ All other trademarks are the property of their respective owners. The use of the
 
 For questions about licenses, trademarks, or legal notices:
 
-- **Email**: yudhi@rmyndharis.com
+- **Email**: jayvirlabs@gmail.com
 - **GitHub**: https://github.com/jayvirbhai/Pocode
 
 ---
