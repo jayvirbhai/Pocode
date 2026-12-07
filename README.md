@@ -11,11 +11,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jayvirbhai/Pocode/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/jayvirbhai/Pocode/build.yml?style=flat-square&logo=github&label=CI" alt="CI"></a>
-  <a href="https://github.com/jayvirbhai/Pocode/releases"><img src="https://img.shields.io/github/v/release/jayvirbhai/Pocode?style=flat-square&logo=github" alt="Release"></a>
+  <a href="https://github.com/jayvirbhaii/Pocode/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/jayvirbhai/Pocode/build.yml?style=flat-square&logo=github&label=CI" alt="CI"></a>
+  <a href="https://github.com/jayvirbhaii/Pocode/releases"><img src="https://img.shields.io/github/v/release/jayvirbhai/Pocode?style=flat-square&logo=github" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/jayvirbhai/Pocode?style=flat-square" alt="License"></a>
-  <a href="https://github.com/jayvirbhai/Pocode/stargazers"><img src="https://img.shields.io/github/stars/jayvirbhai/Pocode?style=flat-square&logo=github" alt="Stars"></a>
-  <a href="https://github.com/jayvirbhai/Pocode/issues"><img src="https://img.shields.io/github/issues/jayvirbhai/Pocode?style=flat-square" alt="Issues"></a>
+  <a href="https://github.com/jayvirbhaii/Pocode/stargazers"><img src="https://img.shields.io/github/stars/jayvirbhai/Pocode?style=flat-square&logo=github" alt="Stars"></a>
+  <a href="https://github.com/jayvirbhaii/Pocode/issues"><img src="https://img.shields.io/github/issues/jayvirbhai/Pocode?style=flat-square" alt="Issues"></a>
 </p>
 
 <p align="center">
@@ -194,7 +194,7 @@ flowchart TD
 3. Pick your languages (Ruby, Java 25, C/C++). They install automatically.
 4. Start coding. Editor, terminal, and tools are ready.
 
-> You can also download APKs directly from [GitHub Releases](https://github.com/jayvirbhai/Pocode/releases).
+> You can also download APKs directly from [GitHub Releases](https://github.com/jayvirbhaii/Pocode/releases).
 
 ### What's Included
 
@@ -220,7 +220,7 @@ separate workflow and fetched as a verified tarball by `scripts/fetch-vscode-oss
 
 ```bash
 # Clone the repository
-git clone https://github.com/jayvirbhai/Pocode.git
+git clone https://github.com/jayvirbhaii/Pocode.git
 cd Pocode
 
 # Build the Android app
@@ -286,7 +286,7 @@ We welcome contributions in code, docs, testing, UX feedback, and bug reports. I
 
 ```bash
 # Get started
-git clone https://github.com/jayvirbhai/Pocode.git
+git clone https://github.com/jayvirbhaii/Pocode.git
 cd Pocode
 
 # Read the contributing guide for setup details
@@ -297,8 +297,8 @@ Please read our [Contributing Guide](CONTRIBUTING.md) before submitting a Pull R
 
 Quick links:
 
-- 🐛 [Report a Bug](https://github.com/jayvirbhai/Pocode/issues/new?template=bug_report.yml)
-- 💡 [Request a Feature](https://github.com/jayvirbhai/Pocode/issues/new?template=feature_request.yml)
+- 🐛 [Report a Bug](https://github.com/jayvirbhaii/Pocode/issues/new?template=bug_report.yml)
+- 💡 [Request a Feature](https://github.com/jayvirbhaii/Pocode/issues/new?template=feature_request.yml)
 - 📖 [Documentation](docs/)
 
 ## 📚 Documentation
@@ -320,7 +320,7 @@ Quick links:
 | [Glossary](docs/11-GLOSSARY.md)                                              | Terms and definitions                                      |
 | [Implementation Plan](docs/12-IMPLEMENTATION_PLAN.md)                        | Week-by-week task breakdown with dependencies              |
 | [Third-Party Attribution](NOTICE.md)                                         | Licenses for all bundled software                          |
-| [Privacy Policy](https://jayvirbhai.github.io/Pocode/privacy-policy.html) | Data collection and privacy practices                      |
+| [Privacy Policy](https://jayvirbhaii.github.io/Pocode/privacy-policy.html) | Data collection and privacy practices                      |
 
 ## 🔒 Security
 
@@ -335,7 +335,7 @@ The bundled editor server is built from the MIT-licensed [Code - OSS](https://gi
 - "Visual Studio Code" and "VS Code" are trademarks of Microsoft.
 - Uses [Open VSX](https://open-vsx.org) extension registry, not Microsoft Marketplace.
 - See [NOTICE.md](NOTICE.md) for third-party attribution.
-- See [Privacy Policy](https://jayvirbhai.github.io/Pocode/privacy-policy.html) for data practices.
+- See [Privacy Policy](https://jayvirbhaii.github.io/Pocode/privacy-policy.html) for data practices.
 
 ## ☕ Support
 
@@ -351,8 +351,8 @@ That licence does not extend to the third-party components Pocode downloads or b
 ---
 
 <p align="center">
-  <a href="https://github.com/jayvirbhai/Pocode/issues">🐛 Issues</a> •
-  <a href="https://github.com/jayvirbhai/Pocode/releases">📦 Releases</a>
+  <a href="https://github.com/jayvirbhaii/Pocode/issues">🐛 Issues</a> •
+  <a href="https://github.com/jayvirbhaii/Pocode/releases">📦 Releases</a>
 </p>
 
 <p align="center">

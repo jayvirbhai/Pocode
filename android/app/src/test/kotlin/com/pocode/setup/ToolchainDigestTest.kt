@@ -199,9 +199,9 @@ class ToolchainDigestTest {
     @Test
     fun `the manifest is looked for beside the zip`() {
         assertEquals(
-            "https://github.com/jayvirbhai/Pocode/releases/latest/download/toolchains.sha256",
+            "https://github.com/jayvirbhaii/Pocode/releases/latest/download/toolchains.sha256",
             manifestUrlFor(
-                "https://github.com/jayvirbhai/Pocode/releases/latest/download/toolchain_go.zip"
+                "https://github.com/jayvirbhaii/Pocode/releases/latest/download/toolchain_go.zip"
             ),
         )
     }
@@ -237,12 +237,12 @@ class ToolchainDigestTest {
  */
 class LatestReleasePinningTest {
 
-    private val zip = "https://github.com/jayvirbhai/Pocode/releases/latest/download/toolchain_go.zip"
+    private val zip = "https://github.com/jayvirbhaii/Pocode/releases/latest/download/toolchain_go.zip"
 
     @Test
     fun `the release URL is derived from an asset URL`() {
         assertEquals(
-            "https://github.com/jayvirbhai/Pocode/releases/latest",
+            "https://github.com/jayvirbhaii/Pocode/releases/latest",
             latestReleaseUrlFor(zip),
         )
     }
@@ -253,7 +253,7 @@ class LatestReleasePinningTest {
         // what it has.
         assertNull(
             latestReleaseUrlFor(
-                "https://github.com/jayvirbhai/Pocode/releases/download/v1.0.0/toolchain_go.zip"
+                "https://github.com/jayvirbhaii/Pocode/releases/download/v1.0.0/toolchain_go.zip"
             )
         )
     }
@@ -262,13 +262,13 @@ class LatestReleasePinningTest {
     fun `the tag is read out of the redirect GitHub actually sends`() {
         assertEquals(
             "v1.0.0",
-            releaseTagFromLocation("https://github.com/jayvirbhai/Pocode/releases/tag/v1.0.0"),
+            releaseTagFromLocation("https://github.com/jayvirbhaii/Pocode/releases/tag/v1.0.0"),
         )
         // The server release tag is not v-prefixed, and is the one this has to
         // keep out of the app channel rather than mis-parse.
         assertEquals(
             "server-1.133.0",
-            releaseTagFromLocation("https://github.com/jayvirbhai/Pocode/releases/tag/server-1.133.0"),
+            releaseTagFromLocation("https://github.com/jayvirbhaii/Pocode/releases/tag/server-1.133.0"),
         )
     }
 
@@ -285,7 +285,7 @@ class LatestReleasePinningTest {
     @Test
     fun `pinning replaces latest with the tag and keeps the asset`() {
         assertEquals(
-            "https://github.com/jayvirbhai/Pocode/releases/download/v1.0.0/toolchain_go.zip",
+            "https://github.com/jayvirbhaii/Pocode/releases/download/v1.0.0/toolchain_go.zip",
             pinnedAssetUrl(zip, "v1.0.0"),
         )
     }
@@ -313,7 +313,7 @@ class LatestReleasePinningTest {
         val pinned = pinnedAssetUrl(zip, "v1.1.0")!!
 
         assertEquals(
-            "https://github.com/jayvirbhai/Pocode/releases/download/v1.1.0/toolchains.sha256",
+            "https://github.com/jayvirbhaii/Pocode/releases/download/v1.1.0/toolchains.sha256",
             manifestUrlFor(pinned),
         )
     }
@@ -342,12 +342,12 @@ class LatestReleasePinningTest {
         // v1.1.0: an installed v1.0.0 still offers Go, v1.1.0 does not publish
         // that ZIP because the entry was retired, and the two URLs below differ
         // by 404 against 200. The literal is the one that answers 200.
-        val go = "https://github.com/jayvirbhai/Pocode/releases/latest/download/toolchain_go.zip"
+        val go = "https://github.com/jayvirbhaii/Pocode/releases/latest/download/toolchain_go.zip"
 
         val pinned = pinnedAssetUrl(go, appReleaseTag("1.0.0")!!)
 
         assertEquals(
-            "https://github.com/jayvirbhai/Pocode/releases/download/v1.0.0/toolchain_go.zip",
+            "https://github.com/jayvirbhaii/Pocode/releases/download/v1.0.0/toolchain_go.zip",
             pinned,
         )
     }

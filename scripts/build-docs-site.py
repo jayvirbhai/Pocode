@@ -69,7 +69,7 @@ PAGES = [
 NAV = [
     ("guide", "guide.html", "User guide"),
     ("privacy", "privacy-policy.html", "Privacy"),
-    (None, "https://github.com/jayvirbhai/Pocode", "GitHub"),
+    (None, "https://github.com/jayvirbhaii/Pocode", "GitHub"),
 ]
 
 # Filled in by assets/site.js from what the deploy read; hidden until then.
@@ -217,10 +217,10 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
       <nav class="footer-links" aria-label="Footer">
         <a href="guide.html">User guide</a>
         <a href="privacy-policy.html">Privacy policy</a>
-        <a href="https://github.com/jayvirbhai/Pocode">Source{STARS}</a>
+        <a href="https://github.com/jayvirbhaii/Pocode">Source{STARS}</a>
         <a href="changelog.html">Release notes</a>
-        <a href="https://github.com/jayvirbhai/Pocode/releases">Releases</a>
-        <a href="https://github.com/jayvirbhai/Pocode/issues">Report an issue</a>
+        <a href="https://github.com/jayvirbhaii/Pocode/releases">Releases</a>
+        <a href="https://github.com/jayvirbhaii/Pocode/issues">Report an issue</a>
       </nav>
     </div>
     <p class="disclaimer">
