@@ -261,8 +261,8 @@ android {
         applicationId = "com.pocode"
         minSdk = 29
         targetSdk = 36
-        versionCode = 23            // moves every release; read build.gradle.kts, never this block
-        versionName = "1.11.0"     // both are persisted by markSetupComplete() and either one
+        versionCode = 24            // moves every release; read build.gradle.kts, never this block
+        versionName = "1.11.1"     // both are persisted by markSetupComplete() and either one
                                    // changing re-runs the whole of first-run extraction
 
         ndk {
@@ -1858,7 +1858,7 @@ ToolchainInfo(
     descriptionRes = R.string.toolchain_ruby_description,   // "Ruby with irb, gem, bundler"
     estimatedSize = 41_000_000,   // unpacked, what the free-space gate uses; 39.7 MB measured
     downloadSize = 11_000_000,    // the ZIP, what the picker quotes to the user
-    downloadUrl = "https://github.com/jayvirbhai/Pocode/releases/latest/download/toolchain_ruby.zip",
+    downloadUrl = "https://github.com/jayvirbhaii/Pocode/releases/latest/download/toolchain_ruby.zip",
 )
 ```
 

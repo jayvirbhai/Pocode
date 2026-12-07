@@ -17,7 +17,7 @@ We take security seriously. If you discover a security vulnerability in Pocode, 
 Please report it by email:
 
 - 📧 **Email**: jayvirlabs@gmail.com
-- 🔒 **GitHub Security Advisories**: Private vulnerability reporting is also enabled on https://github.com/jayvirbhai/Pocode, and you can send an email alongside a report filed there so we see it right away.
+- 🔒 **GitHub Security Advisories**: Private vulnerability reporting is also enabled on https://github.com/jayvirbhaii/Pocode, and you can send an email alongside a report filed there so we see it right away.
 
 ### What to Include
 

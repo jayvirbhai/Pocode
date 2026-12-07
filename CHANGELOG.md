@@ -7,12 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.1] - 2026-12-07
+
 ### Added
 
 - Bundled OpenSSH `scp` and `sftp` alongside `ssh` and `ssh-keygen`, configured to use `~/.ssh/config` and resolve the bundled `ssh` binary through `PATH`.
 
 ### Fixed
 
+- The pip wheel page and the project links follow the new GitHub username, so pip finds the wheels again.
 - Cross-port `127.0.0.1` subframe redirects to `localhost` now preserve URL fragments and rewrite Antigravity relay `Origin` and `Referer` headers, restoring Antigravity panel authentication.
 
 ## [1.11.0] - 2026-11-24
@@ -1694,7 +1697,8 @@ This release represents the cumulative work across milestones M0 through M5, bri
 - Health check polling for server readiness
 - Android intent handling for "Open with VSCodroid"
 
-[Unreleased]: https://github.com/rmyndharis/VSCodroid/compare/v1.11.0...HEAD
+[Unreleased]: https://github.com/jayvirbhaii/Pocode/compare/v1.11.1...HEAD
+[1.11.1]: https://github.com/jayvirbhaii/Pocode/compare/v1.11.0...v1.11.1
 [1.11.0]: https://github.com/rmyndharis/VSCodroid/compare/v1.10.1...v1.11.0
 [1.10.1]: https://github.com/rmyndharis/VSCodroid/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/rmyndharis/VSCodroid/compare/v1.9.0...v1.10.0
