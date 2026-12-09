@@ -1,4 +1,4 @@
-/* VSCodroid documentation site.
+/* Pocode documentation site.
  *
  * One stylesheet, no external requests. Nothing here reaches a CDN, a font
  * service or an analytics endpoint, which is the same commitment the app itself
@@ -1536,5 +1536,23 @@ pre {
         animation-range: entry 30% entry 80%;
       }
     }
+  }
+}
+
+/* Screen recordings sit in the same row as the screenshots. */
+.shot video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  background: var(--bg-raised);
+}
+
+@media (min-width: 1000px) {
+  .shots-two {
+    grid-template-columns: repeat(2, minmax(0, 22rem));
+    gap: 2.5rem;
   }
 }
